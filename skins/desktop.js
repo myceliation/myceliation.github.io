@@ -1,0 +1,403 @@
+/* Saprophyte 98: a desktop with windows, a Start menu and a compost bin. */
+MYC.register('desktop', {
+  label: 'saprophyte 98',
+  title: 'Saprophyte 98',
+  rotChars: '\u2591\u2592\u2593\u2588\u2584\u2580',
+  rot: function (app, M) {
+    var ic = app.querySelectorAll('.desk > .icons .ic:not(.sag)');
+    if (ic.length) { var i = M.pick(Array.prototype.slice.call(ic)); i.style.setProperty('--sag', (Math.random() * 30 - 15).toFixed(0) + 'deg'); i.classList.add('sag'); }
+    var tt = app.querySelectorAll('.win .tt > span:first-child');
+    tt.forEach(function (t) { if (Math.random() < .3 && t.textContent.indexOf('Not Responding') < 0) t.lastChild.nodeValue += ' (Not Responding)'; });
+  },
+  render: function (app, H, M) {
+    var e = M.esc, z = 10, wins = {}, self = this;
+    var ICON = {
+      folder: '<svg viewBox="0 0 32 32"><path d="M2 8h11l3 3h14v17H2z" fill="#e8c35a" stroke="#000"/><path d="M2 12h28v16H2z" fill="#f5d878" stroke="#000"/></svg>',
+      globe: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#5aa0e8" stroke="#000"/><path d="M3 16h26M16 3c-6 7-6 19 0 26M16 3c6 7 6 19 0 26" fill="none" stroke="#000"/><path d="M8 9c3 2 5 0 7 3s-3 5 0 8M20 6c-1 4 4 5 6 9" fill="none" stroke="#2c6b2c" stroke-width="3"/></svg>',
+      bin: '<svg viewBox="0 0 32 32"><path d="M7 9h18l-2 20H9z" fill="#9b7b4f" stroke="#000"/><path d="M5 7h22v3H5z" fill="#c9a676" stroke="#000"/><path d="M12 13v12M16 13v12M20 13v12" stroke="#000"/><path d="M10 6c2-3 5 0 7-3 2 2 4 1 5 3" fill="#6a8f3a" stroke="#000"/></svg>',
+      note: '<svg viewBox="0 0 32 32"><path d="M6 3h15l5 5v21H6z" fill="#fff" stroke="#000"/><path d="M21 3v5h5" fill="none" stroke="#000"/><path d="M9 12h13M9 16h13M9 20h13M9 24h9" stroke="#36c"/></svg>',
+      mail: '<svg viewBox="0 0 32 32"><path d="M3 8h26v17H3z" fill="#fff" stroke="#000"/><path d="M3 8l13 10L29 8" fill="none" stroke="#000"/></svg>',
+      case: '<svg viewBox="0 0 32 32"><path d="M3 11h26v16H3z" fill="#b5651d" stroke="#000"/><path d="M12 11V7h8v4" fill="none" stroke="#000" stroke-width="2"/><path d="M3 17h26" stroke="#000"/></svg>',
+      app: '<svg viewBox="0 0 32 32"><path d="M4 5h24v22H4z" fill="#c0c0c0" stroke="#000"/><path d="M4 5h24v5H4z" fill="#000080"/><path d="M8 14h16M8 18h12M8 22h14" stroke="#000"/></svg>',
+      ring: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="#000" stroke-width="5"/><circle cx="16" cy="16" r="11" fill="none" stroke="#e8c35a" stroke-width="3"/></svg>',
+      voice: '<svg viewBox="0 0 32 32"><path d="M4 12h6l8-6v20l-8-6H4z" fill="#c0c0c0" stroke="#000"/><path d="M22 11c2 3 2 7 0 10M25 8c4 5 4 11 0 16" fill="none" stroke="#000" stroke-width="2"/></svg>',
+      run: '<svg viewBox="0 0 32 32"><path d="M3 6h26v20H3z" fill="#c0c0c0" stroke="#000"/><path d="M3 6h26v4H3z" fill="#000080"/><path d="M8 20l5-5-5-5" fill="none" stroke="#000" stroke-width="2"/><path d="M15 21h9" stroke="#000" stroke-width="2"/></svg>',
+      spore: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="#6a8f3a" stroke="#000"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7M6 6l5 5M21 21l5 5M26 6l-5 5M11 21l-5 5" stroke="#000"/></svg>',
+      shroom: '<svg viewBox="0 0 32 32"><path d="M3 16C3 8 9 4 16 4s13 4 13 12z" fill="#b33" stroke="#000"/><circle cx="10" cy="11" r="2" fill="#fff"/><circle cx="19" cy="8" r="2" fill="#fff"/><circle cx="23" cy="13" r="1.5" fill="#fff"/><path d="M12 16h8l1 12h-10z" fill="#f2e6cf" stroke="#000"/></svg>'
+    };
+    var wall = M.store.get('desktop.wall', '#3a6e5f');
+
+    function workRows(list) {
+      return '<table class="det"><tr><th>Name</th><th>Type</th><th>Status</th><th>Year</th></tr>' + list.map(function (w) {
+        return '<tr><td>' + M.a(M.href(w), w.title) + '</td><td>' + e(w.kind) + '</td><td>' + e(w.status) + '</td><td>' + w.year + '</td></tr>';
+      }).join('') + '</table>';
+    }
+    var APPS = {
+      works: { title: 'My Works', icon: 'folder', w: 540, body: function () {
+        var list = H.works.filter(function (w) { return w.status !== 'workshop' && w.status !== 'archived'; });
+        return '<div class="tb"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div><div class="icons in">' + list.map(function (w) {
+          return '<a class="ic" href="#" data-prop="' + w.id + '" title="' + e(w.blurb) + '">' + ICON[w.url ? 'app' : 'note'] + '<span>' + e(w.title) + '</span></a>';
+        }).join('') + '</div><div class="status">' + list.length + ' object(s)</div>';
+      } },
+      links: { title: 'Network Neighborhood', icon: 'globe', w: 520, body: function () {
+        return '<div class="tb"><span>File</span><span>View</span><span>Go</span><span>Favorites</span></div><div class="pane">' + H.phyla.map(function (ph) {
+          var ls = H.links.filter(function (l) { return l.phylum === ph.id; });
+          return ls.length ? '<h4>' + e(ph.name) + '</h4><ul>' + ls.map(function (l) { return '<li>' + M.a(l.url, l.title) + ' — ' + e(l.blurb) + '</li>'; }).join('') + '</ul>' : '';
+        }).join('') + '</div>';
+      } },
+      bin: { title: 'Compost Bin', icon: 'bin', w: 520, body: function () {
+        var list = H.works.filter(function (w) { return w.status === 'archived' || w.status === 'workshop'; });
+        return '<div class="tb"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div><div class="pane"><p>These items are archived or unpublished. ' +
+          'They are not deleted. Nothing here is deleted. It is digested.</p>' + workRows(list) +
+          '<p><button data-empty>Empty Compost Bin</button></p></div>';
+      } },
+      readme: { title: 'README.TXT - Notepad', icon: 'note', w: 520, body: function () {
+        return '<div class="tb"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div><textarea class="np" spellcheck="false">' +
+          e(H.site.name.toUpperCase() + '\r\n' + H.site.tagline + '\r\n\r\n' + H.site.about + '\r\n\r\nLICENSE: ' + H.site.license.name + '\r\n' + H.site.license.summary +
+            '\r\n\r\nThis file can be edited. Your edits will not be saved. That is how it was in 1998 too.') + '</textarea>';
+      } },
+      log: { title: 'LOG.TXT - Notepad', icon: 'note', w: 480, body: function () {
+        return '<div class="tb"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div><textarea class="np" spellcheck="false" readonly>' +
+          e(H.log.map(function (l) { return l.date + '  ' + l.text; }).join('\r\n')) + '</textarea>';
+      } },
+      mail: { title: 'Outbox - New Message', icon: 'mail', w: 460, body: function () {
+        return '<div class="pane"><p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' + M.contactForm() + '</div>';
+      } },
+      brief: { title: 'My Briefcase', icon: 'case', w: 420, body: function () {
+        return '<div class="pane"><p>Take a copy of everything listed on this desktop. Keep it on another disk.</p><ul class="exp">' +
+          Object.keys(M.exportMeta).map(function (k) { return '<li><a href="#" data-export="' + k + '">' + ICON.note + e(M.exportMeta[k][0]) + '</a></li>'; }).join('') +
+          '</ul><p><a href="' + e(M.saveUrl(H.site.url)) + '">Save this site to the Wayback Machine</a></p></div>';
+      } },
+      ring: { title: 'Webring.lnk', icon: 'ring', w: 360, body: function () {
+        return '<div class="pane"><p><b>' + e(H.ring.name) + '</b></p><p>' + e(H.ring.blurb) + '</p><p class="btnrow">' +
+          '<a class="btn" href="' + M.ringHref('prev') + '">&lt; Back</a> <a class="btn" href="' + M.ringHref('random') + '">Random</a> <a class="btn" href="' + M.ringHref('next') + '">Next &gt;</a></p></div>';
+      } },
+      fortune: { title: 'fortune.exe', icon: 'shroom', w: 340, body: function () {
+        return '<div class="pane msgbox"><div class="mi">' + ICON.shroom + '</div><p>' + e(M.fortune()) + '</p></div><p class="btnrow"><button data-close>OK</button> <button data-again>Another</button></p>';
+      } }
+    };
+    APPS.retrovox = { title: 'Retrovox', icon: 'voice', w: 400, body: function () {
+      return '<div class="pane rv"><textarea class="np rv-t" spellcheck="false">Hello. I am a decomposer. Everything you own is already being eaten.</textarea>' +
+        '<label>Voice <select class="rv-v"></select></label><label>Speed <input type="range" class="rv-r" min="0.3" max="3" step="0.05" value="0.9"></label>' +
+        '<label>Pitch <input type="range" class="rv-p" min="0" max="2" step="0.05" value="0.5"></label>' +
+        '<p class="btnrow"><button data-say>Speak</button> <button data-hush>Stop</button></p>' +
+        '<p class="small">This preview speaks with the voices installed on your own computer. The full Retrovox, with Applio voice conversion, is still in the workshop.</p></div>';
+    }, init: function (w) {
+      var sel = w.querySelector('.rv-v'), synth = window.speechSynthesis;
+      if (!synth) { w.querySelector('.rv').innerHTML = '<p>This computer has no speech engine. In 1998, neither did most of them.</p>'; return; }
+      function fill() {
+        var vs = synth.getVoices();
+        sel.innerHTML = vs.map(function (v, i) { return '<option value="' + i + '">' + e(v.name) + ' (' + e(v.lang) + ')</option>'; }).join('') || '<option>Default voice</option>';
+      }
+      fill(); synth.onvoiceschanged = fill;
+      w.querySelector('[data-say]').onclick = function () {
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(w.querySelector('.rv-t').value);
+        var v = synth.getVoices()[+sel.value]; if (v) u.voice = v;
+        u.rate = +w.querySelector('.rv-r').value; u.pitch = +w.querySelector('.rv-p').value;
+        synth.speak(u); M.egg('say');
+      };
+      w.querySelector('[data-hush]').onclick = function () { synth.cancel(); };
+    } };
+    APPS.run = { title: 'Run', icon: 'run', w: 360, body: function () {
+      return '<div class="pane msgbox"><div class="mi">' + ICON.run + '</div><p>Type the name of a program, folder, document or view, and Saprophyte will open it for you.</p></div>' +
+        '<form class="runf"><label>Open: <input class="runi" autocomplete="off" spellcheck="false"></label><p class="btnrow"><button type="submit">OK</button> <button type="button" data-close>Cancel</button></p></form>';
+    }, init: function (w) {
+      var f = w.querySelector('.runf'), inp = w.querySelector('.runi');
+      setTimeout(function () { inp.focus(); }, 50);
+      f.onsubmit = function (ev) {
+        ev.preventDefault();
+        var v = inp.value.trim().toLowerCase().replace(/\.(exe|com|bat|sys|vxd|txt|lnk)$/, '');
+        close(w);
+        if (!v) return;
+        if (VIRUSES[v]) return infect(v);
+        if (v === 'notepad') return open('readme');
+        if (v === 'winver' || v === 'ver') return alertBox('About Saprophyte', 'Saprophyte 98, version 0.9 (soil). This product is licensed to: everyone. Physical memory available: as much as rots.');
+        if (v === 'compost') return M.toggleCompost();
+        if (v === 'iexplore' || v === 'ad' || v === 'ads') return popAd(true);
+        if (APPS[v]) return open(v);
+        if (M.skins[v] && (!M.skins[v].hidden || M.store.get('unlocked', false))) return M.setView(v);
+        var wk = M.work(v); if (wk) return open('prop', wk);
+        alertBox(v, 'Cannot find \'' + v + '\'. Make sure you typed the name correctly, and then try again. Or try: cordyceps, semiogen, rhizome, retrovox, winver.');
+      };
+    } };
+    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'fortune'];
+
+    function open(key, extra) {
+      var a = APPS[key];
+      var id = key + (extra ? '-' + extra.id : '');
+      if (wins[id]) { focus(wins[id]); return; }
+      var w = document.createElement('div');
+      w.className = 'win';
+      var n = Object.keys(wins).length;
+      var width = Math.min(a ? a.w : 380, window.innerWidth - 20);
+      w.style.width = width + 'px';
+      w.style.left = Math.max(5, Math.min(110 + n * 26, window.innerWidth - width - 10)) + 'px';
+      w.style.top = (40 + n * 26) + 'px';
+      var title = extra ? extra.title + ' Properties' : a.title;
+      var body = extra ? props(extra) : a.body();
+      w.innerHTML = '<div class="tt"><span>' + ICON[extra ? 'app' : a.icon] + e(title) + '</span><span class="tbtn"><button aria-label="Minimize" data-min>_</button><button aria-label="Close" data-close>×</button></span></div><div class="wb">' + body + '</div>';
+      desk.appendChild(w);
+      wins[id] = w; w._id = id;
+      focus(w);
+      drag(w);
+      w.addEventListener('mousedown', function () { focus(w); });
+      w.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { close(w); }; });
+      w.querySelector('[data-min]').onclick = function () { w.style.display = 'none'; task(); };
+      w.querySelectorAll('[data-prop]').forEach(function (b) {
+        b.onclick = function (ev) { ev.preventDefault(); var wk = M.work(b.getAttribute('data-prop')); open('prop', wk); };
+        b.ondblclick = function (ev) { ev.preventDefault(); var wk = M.work(b.getAttribute('data-prop')); if (M.href(wk)) location.href = M.href(wk); };
+      });
+      if (a && a.init && !extra) a.init(w);
+      if (infected) w.classList.add('infected');
+      var again = w.querySelector('[data-again]');
+      if (again) again.onclick = function () { w.querySelector('.msgbox p').textContent = M.fortune(); };
+      var empty = w.querySelector('[data-empty]');
+      if (empty) empty.onclick = function () { apocalypse(); };
+      task();
+    }
+    function props(wk) {
+      return '<div class="pane"><div class="tabs"><span class="on">General</span></div><div class="propbox">' +
+        '<p class="ph">' + ICON[wk.url ? 'app' : 'note'] + ' <b>' + e(wk.title) + '</b></p><hr>' +
+        '<table class="pt"><tr><td>Type:</td><td>' + e(wk.kind) + '</td></tr><tr><td>Location:</td><td>' + (M.href(wk) ? M.a(M.href(wk), M.href(wk)) : 'none yet') + '</td></tr>' +
+        '<tr><td>Status:</td><td>' + e(wk.status) + '</td></tr><tr><td>Created:</td><td>' + wk.year + '</td></tr><tr><td>Tags:</td><td>' + wk.tags.map(e).join(', ') + '</td></tr></table><hr>' +
+        '<p>' + e(wk.blurb) + '</p>' + (wk.more ? '<p>' + e(wk.more) + '</p>' : '') + '</div>' +
+        '<p class="btnrow">' + (M.href(wk) ? '<a class="btn" href="' + e(M.href(wk)) + '">Open</a> ' : '') + '<button data-close>OK</button></p></div>';
+    }
+    function alertBox(t, msg) {
+      APPS.alert = { title: t, icon: 'app', w: 340, body: function () { return '<div class="pane msgbox"><div class="mi">' + ICON.app + '</div><p>' + e(msg) + '</p></div><p class="btnrow"><button data-close>OK</button></p>'; } };
+      if (wins.alert) close(wins.alert);
+      open('alert');
+    }
+    function close(w) { delete wins[w._id]; w.remove(); task(); }
+    function focus(w) { w.style.zIndex = ++z; w.style.display = ''; Object.keys(wins).forEach(function (k) { wins[k].classList.toggle('active', wins[k] === w); }); task(); }
+    function drag(w) {
+      var tt = w.querySelector('.tt'), sx, sy, ox, oy;
+      tt.addEventListener('pointerdown', function (ev) {
+        if (ev.target.closest('button')) return;
+        sx = ev.clientX; sy = ev.clientY; ox = w.offsetLeft; oy = w.offsetTop;
+        tt.setPointerCapture(ev.pointerId);
+        tt.onpointermove = function (m) {
+          w.style.left = Math.max(-w.offsetWidth + 60, Math.min(window.innerWidth - 60, ox + m.clientX - sx)) + 'px';
+          w.style.top = Math.max(0, oy + m.clientY - sy) + 'px';
+        };
+        tt.onpointerup = function () { tt.onpointermove = null; };
+      });
+    }
+    function task() {
+      var bar = app.querySelector('.tasks');
+      bar.innerHTML = Object.keys(wins).map(function (k) {
+        var w = wins[k];
+        return '<button data-task="' + k + '" class="' + (w.classList.contains('active') && w.style.display !== 'none' ? 'on' : '') + '">' + e(w.querySelector('.tt span').textContent) + '</button>';
+      }).join('');
+      bar.querySelectorAll('[data-task]').forEach(function (b) {
+        b.onclick = function () { var w = wins[b.getAttribute('data-task')]; if (w.style.display === 'none' || !w.classList.contains('active')) focus(w); else { w.style.display = 'none'; task(); } };
+      });
+    }
+    function clock() {
+      var c = app.querySelector('.clock');
+      if (c) c.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    app.innerHTML = '<div class="desk" style="background-color:' + e(wall) + '"><div class="icons">' + DESK.map(function (k) {
+      var a = APPS[k];
+      return '<a class="ic" href="#" data-open="' + k + '">' + ICON[a.icon] + '<span>' + e(a.title.replace(' - Notepad', '').replace('.lnk', '')) + '</span></a>';
+    }).join('') + '</div></div>' +
+      '<div class="taskbar"><button class="start" aria-haspopup="menu">' + ICON.shroom + '<b>Start</b></button><div class="tasks"></div><div class="tray"><span title="No network activity is being tracked">◌</span> <span class="clock"></span></div></div>' +
+      '<div class="startmenu" hidden><div class="side"><b>Saprophyte</b>98</div><ul>' +
+      '<li class="sub">Programs ▸<ul>' + M.visible().map(function (n) { return '<li><a href="?view=' + n + '" data-view="' + n + '">' + e(M.skins[n].title) + '</a></li>'; }).join('') + '</ul></li>' +
+      '<li class="sub">Documents ▸<ul>' + H.works.filter(function (w) { return M.href(w); }).map(function (w) { return '<li>' + M.a(M.href(w), w.title) + '</li>'; }).join('') + '</ul></li>' +
+      '<li><a href="#" data-open="brief">Briefcase</a></li><li><a href="#" data-settings>Settings…</a></li><li><a href="#" data-open="run">Run…</a></li>' +
+      '<li class="sep"></li><li><a href="#" data-shutdown>Shut Down…</a></li></ul></div>' +
+      '<div class="off" hidden><p>It is now safe to turn off<br>your computer.</p><small>(click to turn it back on)</small></div>';
+    var desk = app.querySelector('.desk');
+    var menu = app.querySelector('.startmenu');
+
+    app.querySelectorAll('[data-open]').forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); menu.hidden = true; if (window.innerWidth < 700 || ev.detail === 0 || a.closest('.startmenu')) open(a.getAttribute('data-open')); else a.classList.add('sel'); });
+      a.addEventListener('dblclick', function (ev) { ev.preventDefault(); open(a.getAttribute('data-open')); });
+      a.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') open(a.getAttribute('data-open')); });
+    });
+    desk.addEventListener('click', function (ev) { if (!ev.target.closest('.ic')) app.querySelectorAll('.ic.sel').forEach(function (i) { i.classList.remove('sel'); }); });
+    app.querySelector('.start').onclick = function () { menu.hidden = !menu.hidden; };
+    document.addEventListener('click', function f(ev) {
+      if (!app.querySelector('.startmenu')) { document.removeEventListener('click', f); return; }
+      if (!ev.target.closest('.startmenu') && !ev.target.closest('.start')) menu.hidden = true;
+    });
+    app.querySelector('[data-shutdown]').onclick = function (ev) {
+      ev.preventDefault(); menu.hidden = true; M.egg('shutdown');
+      var off = app.querySelector('.off'); off.hidden = false;
+      off.onclick = function () { off.hidden = true; };
+    };
+    app.querySelector('[data-settings]').onclick = function (ev) {
+      ev.preventDefault(); menu.hidden = true;
+      var cols = [['Teal', '#3a6e5f'], ['Moss', '#4a5e2a'], ['Loam', '#4b3a2a'], ['Spore print', '#2b2b2b'], ['Classic', '#008080'], ['Lichen', '#7c8f72']];
+      APPS.settings = { title: 'Display Properties', icon: 'app', w: 320, body: function () {
+        return '<div class="pane"><div class="tabs"><span class="on">Background</span></div><p>Wallpaper:</p><ul class="walls">' +
+          cols.map(function (c) { return '<li><a href="#" data-wall="' + c[1] + '"><i style="background:' + c[1] + '"></i>' + c[0] + '</a></li>'; }).join('') + '</ul>' +
+          '<p><label><input type="checkbox" class="adsbox"' + (M.adsOn() ? ' checked' : '') + '> Show pop-up ads</label></p></div>';
+      } };
+      open('settings');
+      var ab = app.querySelector('.adsbox'); if (ab) ab.onchange = function () { M.store.set('ads.off', !ab.checked); M.toast(ab.checked ? 'Ads are back. You asked for this.' : 'Ads are off.'); };
+      app.querySelectorAll('[data-wall]').forEach(function (a) {
+        a.onclick = function (e2) { e2.preventDefault(); wall = a.getAttribute('data-wall'); desk.style.backgroundColor = wall; M.store.set('desktop.wall', wall); };
+      });
+    };
+    clock();
+    M.timers.push(setInterval(clock, 10000));
+    /* ---------- emptying the Compost Bin: growth without limit, then the Blue Screen of Peace ---------- */
+    var later = [], infected = false;
+    function T(fn, ms) { later.push(setTimeout(fn, ms)); }
+    self._later = later;
+    var CAPS = [
+      '2×. The bin takes in more than it gives back.',
+      '4×. Sedimentation: loose matter settles into layers.',
+      '8×. Folding: the layers harden into a form.',
+      '16×. The compost becomes a stratum.',
+      '32×. The stratum swallows the desktop.',
+      '64×. The room.',
+      '128×. The town.',
+      '256×. The county.',
+      '512×. The continent.',
+      '1,024×. The bin and the Earth are now the same size.'
+    ];
+    function apocalypse() {
+      M.egg('bsop');
+      Object.keys(wins).forEach(function (k) { close(wins[k]); });
+      var icon = app.querySelector('[data-open="bin"] svg').getBoundingClientRect();
+      var ov = document.createElement('div');
+      ov.className = 'apoc';
+      ov.innerHTML = '<div class="grow">' + ICON.bin + '</div><div class="apcap"><b class="mult">1×</b><span class="cap">The Compost Bin begins to empty itself into the world.</span></div>';
+      document.body.appendChild(ov);
+      self._ov = ov;
+      var g = ov.querySelector('.grow'), mult = ov.querySelector('.mult'), cap = ov.querySelector('.cap');
+      g.style.left = icon.left + 'px'; g.style.top = icon.top + 'px';
+      var n = 0;
+      function dbl() {
+        n++;
+        g.style.transform = 'scale(' + Math.pow(2, n) + ')';
+        mult.textContent = Math.pow(2, n).toLocaleString() + '×';
+        if (n === 6) ov.classList.add('filled');
+        cap.textContent = CAPS[n - 1].replace(/^[\d,]+×\. /, '');
+        if (n < CAPS.length) T(dbl, 900); else T(earth, 1400);
+      }
+      T(dbl, 900);
+      function earth() {
+        var spots = '';
+        for (var i = 0; i < 26; i++) {
+          var a = Math.random() * 6.28, r = Math.random() * 88;
+          spots += '<circle class="spot" cx="' + (100 + Math.cos(a) * r).toFixed(1) + '" cy="' + (100 + Math.sin(a) * r).toFixed(1) + '" r="' + (14 + Math.random() * 26).toFixed(1) + '" style="transition-delay:' + (i * 90) + 'ms"/>';
+        }
+        ov.classList.add('space');
+        ov.innerHTML = '<svg class="earth" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="eclip"><circle cx="100" cy="100" r="92"/></clipPath></defs>' +
+          '<circle cx="100" cy="100" r="92" fill="#1f5fa8"/><g clip-path="url(#eclip)"><path d="M40 60c20-25 55-20 60 0s-20 30-10 45-30 25-45 10-20-35-5-55zM120 40c25 0 45 20 40 40s-25 15-30 35 10 40-15 45-15-30-25-50 5-70 30-70zM60 150c15-5 35 5 30 20s-30 10-30-20z" fill="#3c8a3f"/>' +
+          spots + '</g><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>' +
+          '<div class="apcap"><b class="mult">2,048×</b><span class="cap">The Earth is one compost bin. Every layer laid down by growth is a layer of something that died.</span></div>';
+        T(function () { ov.classList.add('covered'); }, 200);
+        T(function () { ov.querySelector('.cap').textContent = 'Growth without a limit is indistinguishable from death. The strata judge nothing; they only settle.'; }, 4200);
+        T(function () { ov.classList.add('rotting'); ov.querySelector('.cap').textContent = 'Then the stratum itself begins to rot.'; ov.querySelector('.mult').textContent = '0×'; }, 8000);
+        T(bsop, 11000);
+      }
+      function bsop() {
+        ov.className = 'apoc bsop';
+        ov.innerHTML = '<div class="bs"><p class="badge">Saprophyte</p>' +
+          '<p>A peaceful exception 0D has occurred at 0028:C0MP0ST in VXD SOIL(01).<br>Everything that grew has returned to the ground.</p>' +
+          '<p>*&nbsp; Nothing has been lost. It has been digested.<br>*&nbsp; The strata will form again, more slowly.<br>*&nbsp; You are free to go.</p>' +
+          '<p class="any">Press any key to return to the surface <span class="blink">_</span></p>' +
+          '<p class="after">after Deleuze and Guattari, "10,000 B.C.: The Geology of Morals," <i>A Thousand Plateaus</i> (1980)</p></div>';
+        function back() {
+          document.removeEventListener('keydown', back); ov.removeEventListener('click', back);
+          ov.classList.add('shrink');
+          ov.style.transformOrigin = (icon.left + 16) + 'px ' + (icon.top + 16) + 'px';
+          T(function () { ov.remove(); self._ov = null; M.setView('desktop', false); }, 3200);
+        }
+        T(function () { document.addEventListener('keydown', back); ov.addEventListener('click', back); }, 600);
+      }
+    }
+
+    /* ---------- fungal viruses: a random chance on every visit, or Run… by name ---------- */
+    var VIRUSES = {
+      cordyceps: { file: 'CORDYCEPS.EXE', msg: 'CORDYCEPS.EXE has colonized your desktop. Your programs are now fruiting bodies. They will keep working, mostly, and they will spread.', run: function () {
+        app.querySelectorAll('.desk > .icons .ic').forEach(function (ic, i) {
+          T(function () { ic.insertAdjacentHTML('afterbegin', '<span class="sprout">' + ICON.shroom + '</span>'); }, i * 350);
+        });
+      } },
+      semiogen: { file: 'SEMIOGEN.VXD', msg: 'SEMIOGEN.VXD is generating new signs out of old ones. The icons now mean something else. Nobody decided what.', run: function () {
+        var labels = app.querySelectorAll('.desk > .icons .ic span'), syl = [];
+        labels.forEach(function (l) { (l.textContent.match(/[^aeiou\s]*[aeiou]+/gi) || []).forEach(function (x) { syl.push(x.toLowerCase()); }); });
+        var k = 0, id = setInterval(function () {
+          labels.forEach(function (l) {
+            var w = ''; for (var j = 0; j < 2 + (Math.random() * 2 | 0); j++) w += M.pick(syl);
+            l.textContent = w.charAt(0).toUpperCase() + w.slice(1) + (Math.random() < .3 ? '.' + M.pick(['exe', 'sys', 'txt', 'myc']) : '');
+          });
+          if (++k > 14) clearInterval(id);
+        }, 600);
+        M.timers.push(id);
+      } },
+      rhizome: { file: 'RHIZOME.SYS', msg: 'RHIZOME.SYS has no beginning and no end. It is always in the middle of something, and now it is in the middle of your desktop.', run: function () { M.startHyphae(); } }
+    };
+    function infect(name) {
+      var v = VIRUSES[name];
+      if (!v || infected) return;
+      infected = true;
+      M.egg('virus');
+      Object.keys(wins).forEach(function (k) { wins[k].classList.add('infected'); });
+      APPS.virus = { title: v.file, icon: 'spore', w: 380, body: function () {
+        return '<div class="pane msgbox"><div class="mi">' + ICON.spore + '</div><p>' + e(v.msg) + '</p></div><p class="btnrow"><button data-close>Let it grow</button> <button data-quarantine>Quarantine</button></p>';
+      }, init: function (w) {
+        w.querySelector('[data-quarantine]').onclick = function () { close(w); alertBox('Quarantine', 'Quarantine failed. The quarantine folder is now also colonized. Reload the view to start clean, or do not.'); };
+      } };
+      open('virus');
+      v.run();
+    }
+    if (Math.random() < .25) T(function () { infect(M.pick(Object.keys(VIRUSES))); }, 15000 + Math.random() * 25000);
+
+    /* ---------- pop-up ads ---------- */
+    var adN = 0, STYLES = ['gaudy', 'alert', 'punch', 'gaudy', 'cd', 'alert'];
+    function popAd(force) {
+      if (!force && (!M.adsOn() || app.querySelector('.apoc') || document.querySelectorAll('.win.adwin').length >= 2)) return;
+      var ad = M.pick(M.adsFor('desktop')), st = STYLES[adN++ % STYLES.length];
+      var body;
+      if (st === 'punch') {
+        body = '<div class="adunit ad-punch"><p class="ah">PUNCH THE MUSHROOM!</p><p>and WIN a FREE spore print!!</p><div class="track"><button class="target" aria-label="Punch the mushroom">' + ICON.shroom + '</button></div>' +
+          '<p class="small">' + e(ad.head) + ' ' + M.adLink(ad, ad.cta + ' »') + '</p></div>';
+      } else if (st === 'alert') {
+        body = '<div class="adunit ad-alert pane msgbox"><div class="mi">' + ICON.app + '</div><div><p><b>' + e(ad.head) + '</b></p><p>' + e(ad.body) + '</p></div></div>' +
+          '<p class="btnrow adunit">' + M.adLink(ad, ad.cta, 'btn') + ' <button data-close>Cancel</button></p>';
+      } else if (st === 'cd') {
+        body = '<div class="adunit ad-cd"><div class="disc"><span>' + e(ad.head) + '</span></div><p>' + e(ad.body) + '</p><p class="go">' + M.adLink(ad, 'INSTALL NOW!', 'btn') + '</p><p class="small">Free trial. Cancel anytime. There is nothing to cancel.</p></div>';
+      } else {
+        body = '<div class="adunit ad-gaudy"><p class="ah">' + e(ad.head) + '</p><p>' + e(ad.body) + '</p><p class="go">' + M.adLink(ad, '>>> ' + ad.cta + ' <<<', 'big') + '</p>' +
+          '<p class="small">This is an advertisement for something free. <a href="#" data-noads>Never show ads</a></p></div>';
+      }
+      APPS['ad' + adN] = { title: st === 'alert' ? 'Important Message' : st === 'cd' ? 'SETUP.EXE' : 'Special Offer!!! - Hyphal Navigator', icon: st === 'alert' ? 'app' : 'globe', w: st === 'punch' ? 360 : 340,
+        body: function () { return body; }, init: function (w) {
+          w.classList.add('adwin');
+          var vw = window.innerWidth, vh = window.innerHeight;
+          w.style.left = Math.max(5, Math.random() * (vw - w.offsetWidth - 10)) + 'px';
+          w.style.top = Math.max(30, Math.random() * (vh - 360)) + 'px';
+          var x = w.querySelector('.tbtn [data-close]');
+          if (st === 'gaudy') {
+            var dodged = false;
+            x.addEventListener('mouseenter', function () { if (dodged) return; dodged = true; w.style.left = Math.max(5, w.offsetLeft - 120 + Math.random() * 240) + 'px'; w.style.top = Math.max(30, w.offsetTop - 60 + Math.random() * 120) + 'px'; });
+          }
+          var t = w.querySelector('.target');
+          if (t) t.onclick = function () { t.classList.add('hit'); M.toast('You WIN! Your spore print is in the fruiting body view, if you can find it.'); M.egg('ad'); setTimeout(function () { t.classList.remove('hit'); }, 400); };
+          var no = w.querySelector('[data-noads]');
+          if (no) no.onclick = function (ev) { ev.preventDefault(); M.store.set('ads.off', true); close(w); M.toast('Ads are off. Turn them back on in Start → Settings.'); };
+          var act = w.querySelector('[data-ad-action="virus"]');
+          if (act) act.onclick = function (ev) { ev.preventDefault(); close(w); infect(M.pick(Object.keys(VIRUSES))); };
+        } };
+      open('ad' + adN);
+    }
+    function scheduleAd(ms) { T(function () { popAd(); scheduleAd(35000 + Math.random() * 30000); }, ms); }
+    scheduleAd(9000 + Math.random() * 6000);
+
+    open('readme');
+  },
+  destroy: function () {
+    (this._later || []).forEach(clearTimeout);
+    if (this._ov) { this._ov.remove(); this._ov = null; }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+});

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · this hypha withered</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<style>
+  body { background: #0b0a09; color: #e9e1d2; font: 18px/1.6 "Iowan Old Style", Palatino, Georgia, serif; margin: 0; }
+  main { max-width: 36rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  pre { color: #d6a77a; font: 14px/1.15 ui-monospace, Menlo, Consolas, monospace; }
+  a { color: #e9e1d2; }
+  .path { font-family: ui-monospace, Menlo, Consolas, monospace; color: #c9b998; overflow-wrap: anywhere; }
+  .dim { color: #8f8574; font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+<pre id="b"> _ _   __  _ _  
+| | | /  \| | | 
+|_  _| () |_  _|
+  |_| \__/  |_| 
+                </pre>
+<h1>This hypha withered.</h1>
+<p>Nothing grows at <span class="path" id="p"></span>.</p>
+<p>It may have moved, been composted, or never existed. Try one of these:</p>
+<ul>
+  <li><a id="s" href="/?view=search">Search for it</a></li>
+  <li><a id="w" href="https://web.archive.org/">Look for an archived copy</a></li>
+  <li><a href="/">Go to the index</a></li>
+  <li><a href="/ring/?go=random">Follow the ring somewhere random</a></li>
+</ul>
+<p class="dim">If a link brought you here, <a id="r" href="https://github.com/myceliation/myceliation.github.io/issues/new">report the dead link</a>. You also found an easter egg, which is the only reward for getting lost.</p>
+</main>
+<script>
+(function () {
+  var path = location.pathname + location.search;
+  document.getElementById('p').textContent = path;
+  var words = location.pathname.split(/[\/._-]+/).filter(Boolean).join(' ');
+  document.getElementById('s').href = '/?view=search&q=' + encodeURIComponent(words);
+  document.getElementById('w').href = 'https://web.archive.org/web/*/' + location.href;
+  document.getElementById('r').href = 'https://github.com/myceliation/myceliation.github.io/issues/new?title=' + encodeURIComponent('[dead link] ' + path) +
+    '&body=' + encodeURIComponent('Missing: ' + location.href + '\nCame from: ' + (document.referrer || 'unknown') + '\n');
+  try { var e = JSON.parse(localStorage.getItem('myc.eggs') || '{}'); if (!e.lost) { e.lost = Date.now(); localStorage.setItem('myc.eggs', JSON.stringify(e)); } } catch (x) {}
+})();
+</script>
+</body>
+</html>

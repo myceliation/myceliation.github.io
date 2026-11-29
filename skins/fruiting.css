@@ -1,0 +1,26 @@
+/* fruiting body: black paper, white spores. */
+body.skin-fruiting { background: #0b0a09; color: #e9e1d2; font: 16px/1.5 "Iowan Old Style", Palatino, Georgia, serif; }
+.skin-fruiting #bar { background: #0b0a09; color: #a89a82; border-color: #2b2621; }
+.skin-fruiting a { color: #e9e1d2; }
+.skin-fruiting .fb { max-width: 54rem; margin: 0 auto; padding: 2rem 1rem 5rem; text-align: center; }
+.skin-fruiting .msg { font-style: italic; color: #c9b998; }
+.skin-fruiting .cap { display: inline-block; text-align: left; color: #d6a77a; font: 13px/1.1 ui-monospace, Menlo, Consolas, monospace; animation: breathe 6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .65; transform: translateY(-2px); } }
+.skin-fruiting h1 { font-weight: normal; letter-spacing: .3em; text-transform: uppercase; font-size: 1rem; margin-top: 2rem; }
+.skin-fruiting h2 { font-weight: normal; letter-spacing: .2em; text-transform: uppercase; font-size: .9rem; margin-top: 3rem; }
+.skin-fruiting .sub { color: #8f8574; font-size: .9em; }
+.skin-fruiting .print { position: relative; width: min(46rem, 94vw); aspect-ratio: 1; margin: 1rem auto; border-radius: 50%;
+  background: radial-gradient(circle, #1d1916 0 12%, #0b0a09 60%); }
+.skin-fruiting .gill { position: absolute; left: 50%; top: 50%; width: 50%; height: 0; transform-origin: 0 0; transform: rotate(var(--r)); text-decoration: none; }
+.skin-fruiting .gill span { position: absolute; left: 30%; top: -.55em; white-space: nowrap; font: 10.5px/1.1 ui-monospace, Menlo, Consolas, monospace; color: rgba(233,225,210,.55);
+  max-width: 70%; overflow: hidden; text-overflow: ellipsis; }
+.skin-fruiting .gill::before { content: ""; position: absolute; left: 20%; width: 7%; top: 0; border-top: 1px solid rgba(233,225,210,.25); }
+.skin-fruiting .gill:hover span, .skin-fruiting .gill:focus span { color: #fff; text-shadow: 0 0 6px #d6a77a; }
+.skin-fruiting .stipe { position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 3.2rem; margin: -1.6rem; border-radius: 50%; background: #e9e1d2; color: #0b0a09;
+  display: flex; align-items: center; justify-content: center; font: bold 14px ui-monospace, Menlo, monospace; }
+.skin-fruiting .eggs { list-style: none; padding: 0; display: inline-block; text-align: left; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; color: #6d6455; }
+.skin-fruiting .eggs .got { color: #e9e1d2; }
+@media (max-width: 34rem) { .skin-fruiting .gill span { font-size: 7.5px; } .skin-fruiting .cap { font-size: 9px; } }
+
+/* compost mode */
+body.skin-fruiting { --hypha: rgba(233, 225, 210, .4); --hypha-blend: screen; }

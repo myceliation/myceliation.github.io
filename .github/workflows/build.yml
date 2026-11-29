@@ -1,0 +1,36 @@
+# Keeps the site up to date without anyone attending to it.
+# - On every push that changes the data or tools: rebuild hub.js, feed, sitemap, llms.txt.
+# - Every Monday: check every link, save the site's own pages to the Wayback Machine, rebuild.
+name: build
+on:
+  push:
+    branches: [main]
+    paths: ["data/hub.json", "data/banners.json", "tools/**", "index.html"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check links and archive
+        if: github.event_name != 'push'
+        run: python tools/check_links.py --archive
+        continue-on-error: true
+      - name: Build
+        run: python tools/build.py
+      - name: Commit changes
+        run: |
+          git config user.name "myceliation-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data feed.xml sitemap.xml llms.txt index.html
+          if git diff --cached --quiet; then echo "nothing changed"; else git commit -m "Rebuild generated files [bot]" && git push; fi

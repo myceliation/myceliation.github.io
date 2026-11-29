@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
+  <title>myceliation</title>
+  <rect width="88" height="31" fill="#1d1b16"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#9a8f74"/>
+  <path d="M5 17c0-6 4-10 9-10s9 4 9 10z" fill="#c9a676"/>
+  <path d="M11.5 17h5l.8 8h-6.6z" fill="#efe6d2"/>
+  <circle cx="10" cy="12" r="1.2" fill="#1d1b16"/><circle cx="16" cy="10" r="1" fill="#1d1b16"/>
+  <path d="M3 27c6-2 12 1 18-1s14 2 22 0 14-2 22 0 12 1 20-1" stroke="#2f5d3a" fill="none"/>
+  <text x="27" y="15" font-family="Verdana, Geneva, sans-serif" font-size="9.5" font-weight="bold" fill="#f4f1ea" letter-spacing="-.3">myceliation</text>
+  <text x="27" y="24" font-family="Courier New, monospace" font-size="6.5" fill="#9a8f74">all rights reversed</text>
+</svg>

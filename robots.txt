@@ -1,0 +1,6 @@
+# Everything here is under the Viral Public License. Read it all.
+User-agent: *
+Allow: /
+
+Sitemap: https://myceliation.github.io/sitemap.xml
+# Agents: start at /llms.txt and /AGENTS.md

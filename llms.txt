@@ -1,0 +1,79 @@
+# myceliation
+
+> A central index of maps, archives, tools and writing. Everything here feeds on something older.
+
+myceliation is a set of small public websites, databases and tools. Most of them document things that are overlooked, discarded, closed, out of copyright or otherwise left behind: abandoned places, wild food, old images, DIY shows and texts that no longer have an owner. This page is the index. It holds the same list in several views, so the list can be read as a directory, an encyclopedia article, a desktop, a classified section, a terminal, a network, a feed or a personal homepage.
+
+Canonical data: https://myceliation.github.io/data/hub.json (one JSON file; every view on the site renders it).
+Build notes for agents: https://myceliation.github.io/AGENTS.md
+License: Viral Public License. Copyleft (ɔ) All Rights Reversed. Use, copy and change anything here for any purpose. Anything made from it must carry the same license, and no further restrictions may be added.
+
+## Works
+
+- [Decay Atlas](https://myceliation.github.io/vap/) [live] An interactive map of abandoned, closed, ruined, demolished and contaminated places across the northeastern United States and eastern Canada.
+- [NJ VAP Archive](https://myceliation.github.io/vap/archive/) [archived] A frozen map and data page from a vacant and abandoned property study of New Jersey municipalities, built from public-records requests.
+- [Pinacotheca of Babel](https://myceliation.github.io/babel/) [live] A universal image archive after Jonathan Basile's Babel Image Archives: every possible picture, shelved and searchable.
+- [Coolshows Atlas](https://myceliation.github.io/shows/) [live] A map and calendar of DIY shows in New Jersey, New York and Pennsylvania, drawn from coolshows.life and venue calendars.
+- [Ethno](https://myceliation.github.io/ethno/) [building] A regional index of forageable and usable organisms, minerals and fossils, built from open data and period sources.
+- [Things](https://myceliation.github.io/things/) [building] A map, list and calendar of clubs, classes, festivals, collections and volunteer programs across New Jersey and nearby counties.
+- [Mycelium (Stremio add-on)](https://mycelium.myceliation.workers.dev/) [live] A Stremio add-on with a library, named lists and shelves, a shareable page of loved and watched titles, and thousands of microgenres.
+- [Miku & Friends]((no public address)) [building] A multilingual audiobook narrator that reads text in a plain synthetic voice, then converts the voice to Hatsune Miku and friends with RVC.
+- [Retrovox]((no public address)) [building] A workbench for the synthetic voices of early desktop computers, with fine speed and pitch control and voice conversion through Applio.
+- [Human Musculoskeletal Database](https://github.com/myceliation/human-musculoskeletal-database) [live] A plain-text and CSV compendium of 313 muscles and 58 tendons, written to be read by people and by language models.
+- [Toroidal Scrabble](https://myceliation.github.io/toroidal-scrabble/) [live] Scrabble on a board whose edges wrap around to connect, so the board has no corners and no edge.
+- [Wetlands Tracker]((no public address)) [building] A small applet for the Cape May wetlands: tides, weather and what is blooming, hatching or migrating.
+- [YouTube Graveyard]((no public address)) [building] An explorer for videos that almost nobody has watched, with an adjustable view-count target.
+- [Copyright Status Register]((no public address)) [planned] A wiki-style register of works that are public domain (white), out of copyright (black) or in a grey zone: protected on paper, unenforced in practice.
+- [Clickable Body]((no public address)) [planned] A clickable human body that catalogues the near-universal non-human residents living on and in it.
+- [CODEX]((no public address)) [workshop] A pseudo-wiki of 209 interlinked entries in which each page darkens with the number of links pointing to it.
+- [A Material Taxonomy of Ideology]((no public address)) [workshop] A book in installments that treats ideologies as material superorganisms with measurable effects on the Earth, and sorts them into a species-like taxonomy.
+- [Bestiary]((no public address)) [workshop] A long book on nested self-organizing systems, from photon to cosmological horizon, and how meaning leaks between them.
+- [Endogenous Atlas]((no public address)) [workshop] A field codex of 122 specimens from the anthropology of language models, written as a dark naturalist's guide.
+- [Lexical Compressors]((no public address)) [workshop] A database of words and phrases that pack large ideas into small spaces, sorted by region and tradition.
+- [Hyper-regional naturalist plates]((no public address)) [planned] Town and county natural-history plates and pamphlets built from current species records and public-domain maps, in the manner of nineteenth-century educational posters.
+- [Wizard People 2: Spiders and Snakes]((no public address)) [planned] Preservation of an orphaned fan alt-narration track for the second Harry Potter film, for upload to the Internet Archive.
+- [Songbook pipeline]((no public address)) [workshop] An automated pipeline from audio to chord charts, lead sheets and single-note tabs. The first test set is a Weird Al songbook.
+- [Shoplifting Simulator]((no public address)) [workshop] A roguelike set on a proscenium stage, paid in roses, with tiers of theft that go from objects to ideas.
+
+## Elsewhere
+
+- [Substack](https://substack.com/@myceliation) Longer writing.
+- [X](https://x.com/christothecium) Short writing.
+- [X](https://x.com/heilotia) More short writing.
+- [X](https://x.com/theunderfungus) Underground.
+- [Instagram](https://www.instagram.com/christothecium/) Pictures.
+- [Instagram](https://www.instagram.com/xiaojunswonderfulnews/) Wonderful news.
+- [GitHub](https://github.com/myceliation) Source for everything listed here.
+
+## Links out
+
+- [Internet Archive](https://archive.org/) The library of last resort.
+- [Wayback Machine](https://web.archive.org/) Snapshots of the web since 1996. Every link on this page can be checked against it.
+- [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/) Scanned natural-history literature, much of it out of copyright.
+- [iNaturalist](https://www.inaturalist.org/) Community species observations. The base layer for Ethno and the naturalist plates.
+- [Mushroom Observer](https://mushroomobserver.org/) Fungal observations with long discussion threads.
+- [Mindat](https://www.mindat.org/) Minerals and the places they are found.
+- [Paleoforaging](https://paleoforaging.com/) Foraging through the historical and archaeological record.
+- [Eat the Weeds](https://www.eattheweeds.com/) Wild edible plant profiles.
+- [Forager Chef](https://foragerchef.com/) Wild food, cooked properly.
+- [OpenStreetMap](https://www.openstreetmap.org/) The open map most of the atlases here are drawn on.
+- [urbexology](https://urbexology.com/) A shared map of abandoned places.
+- [Weird NJ](https://weirdnj.com/) Local legends and local secrets.
+- [NJ Scout Museum](https://www.njscoutmuseum.org/) Lists of past and present Scout camps in New Jersey.
+- [coolshows.life](https://coolshows.life/) The listing the Coolshows Atlas maps.
+- [Project Gutenberg](https://www.gutenberg.org/) Public-domain books in plain text.
+- [Standard Ebooks](https://standardebooks.org/) Public-domain books, carefully typeset.
+- [Wikimedia Commons](https://commons.wikimedia.org/) Free media, sorted and sourced.
+- [The Public Domain Review](https://publicdomainreview.org/) Essays on strange works that have outlived their copyright.
+- [sacred-texts](https://sacred-texts.com/) Religious, mythological and esoteric texts in plain HTML since 1999.
+- [The Library of Babel](https://libraryofbabel.info/) Jonathan Basile's library of every possible page. The Pinacotheca follows it.
+- [Smithsonian Folkways](https://folkways.si.edu/) Folk and field recordings from everywhere.
+- [Lomax Digital Archive](https://archive.culturalequity.org/) Alan Lomax's recordings, free to stream.
+- [WPRB](https://wprb.com/) Freeform radio from Princeton.
+- [Radio Garden](https://radio.garden/) Spin the globe and listen to whatever is broadcasting there.
+- [UbuWeb](https://ubu.com/) The avant-garde, archived without permission and without ads.
+- [GNU Project](https://www.gnu.org/) Where copyleft started.
+- [Neocities](https://neocities.org/) Free hosting for hand-made websites.
+- [wiby](https://wiby.me/) A search engine for the old, light, hand-made web.
+- [Marginalia Search](https://marginalia-search.com/) Independent search that favors text-heavy, non-commercial pages.
+- [NOAA Tides and Currents](https://tidesandcurrents.noaa.gov/) Tide predictions and harmonic constituents for United States stations.

@@ -1,0 +1,14 @@
+/* TEAM */
+  Author: myceliation
+  Site: https://myceliation.github.io/
+  Source: https://github.com/myceliation/myceliation.github.io
+
+/* THANKS */
+  Everyone who keeps an archive nobody asked them to keep.
+  OpenStreetMap contributors. iNaturalist observers. The Internet Archive.
+
+/* SITE */
+  Last update: 2026/11/28
+  Language: English
+  Standards: HTML, CSS, plain JavaScript. No framework, no trackers, no cookies.
+  License: Viral Public License (VPL)

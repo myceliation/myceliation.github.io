@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>myceliation</title>
+  <subtitle>A central index of maps, archives, tools and writing. Everything here feeds on something older.</subtitle>
+  <link href="https://myceliation.github.io/"/>
+  <link rel="self" href="https://myceliation.github.io/feed.xml"/>
+  <id>https://myceliation.github.io/</id>
+  <updated>2026-11-29T14:49:06Z</updated>
+  <author><name>myceliation</name></author>
+  <rights>Viral Public License</rights>
+  <entry>
+    <title>myceliation</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-29-0</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Compost mode now grows mycelium across the page. The Compost Bin can be emptied, once, at a cost. The ring has a classic banner.</summary>
+  </entry>
+  <entry>
+    <title>myceliation</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-28-1</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>This index went up. Nine views of one list, a webring, a guestbook and export buttons.</summary>
+  </entry>
+  <entry>
+    <title>Decay Atlas</title>
+    <link href="https://myceliation.github.io/vap/"/>
+    <id>https://myceliation.github.io/#log-2026-11-26-2</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>The Decay Atlas replaced the VAP map at /vap/. The old map moved to /vap/archive/.</summary>
+  </entry>
+  <entry>
+    <title>NJ VAP Archive</title>
+    <link href="https://myceliation.github.io/vap/archive/"/>
+    <id>https://myceliation.github.io/#log-2026-11-3</id>
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>The NJ VAP Archive was frozen as a static map and data page.</summary>
+  </entry>
+  <entry>
+    <title>Copyright Status Register</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-01-4</id>
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>The Copyright Status Register was specified: white, grey and black.</summary>
+  </entry>
+  <entry>
+    <title>Coolshows Atlas</title>
+    <link href="https://myceliation.github.io/shows/"/>
+    <id>https://myceliation.github.io/#log-2026-10-5</id>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <summary>The Coolshows Atlas went up at /shows/ and began updating itself.</summary>
+  </entry>
+  <entry>
+    <title>Pinacotheca of Babel</title>
+    <link href="https://myceliation.github.io/babel/"/>
+    <id>https://myceliation.github.io/#log-2026-10-03-6</id>
+    <updated>2026-10-03T00:00:00Z</updated>
+    <summary>The Pinacotheca of Babel was published at /babel/.</summary>
+  </entry>
+  <entry>
+    <title>Mycelium (Stremio add-on)</title>
+    <link href="https://mycelium.myceliation.workers.dev/"/>
+    <id>https://myceliation.github.io/#log-2026-10-7</id>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <summary>Work began on Mycelium, a public Stremio add-on, and a separate Watch History add-on.</summary>
+  </entry>
+  <entry>
+    <title>Ethno</title>
+    <link href="https://myceliation.github.io/ethno/"/>
+    <id>https://myceliation.github.io/#log-2026-04-8</id>
+    <updated>2026-04-01T00:00:00Z</updated>
+    <summary>Ethno began as chained iNaturalist searches for entheogens. It did not stay that small.</summary>
+  </entry>
+</feed>

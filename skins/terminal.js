@@ -1,0 +1,182 @@
+/* terminal: a BBS-style shell over the same data. Type help. */
+MYC.register('terminal', {
+  label: 'terminal',
+  title: 'Terminal',
+  rotChars: '\ufffd#%&$@0123456789abcdef',
+  rot: function (app, M) {
+    var out = app.querySelector('.out');
+    if (!out) return;
+    var hex = Math.floor(Math.random() * 0xffffff).toString(16);
+    var lines = ['segmentation fault (core dumped into the soil)', 'warning: inode 0x' + hex + ' has begun to fruit', 'kernel: hypha detected in /dev/null; it is eating the nothing',
+      'fsck: 3 orphaned files found; adopting them', 'warning: memory is decomposing faster than it is allocated', 'mycelium[' + (Math.random() * 9999 | 0) + ']: connected to ' + M.pick(M.H.works).id];
+    var d = document.createElement('div'); d.className = 'err'; d.textContent = M.pick(lines); out.appendChild(d);
+  },
+  docTitle: 'myceliation: tty1',
+  render: function (app, H, M) {
+    var e = M.esc;
+    var hist = M.store.get('term.hist', []), hpos = hist.length;
+    var color = M.store.get('term.color', 'green');
+    app.innerHTML = '<div class="term c-' + color + '"><div class="out" aria-live="polite"></div>' +
+      '<form class="line"><label><span class="ps">guest@myceliation:~$</span> <input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"></label></form></div>';
+    var term = app.querySelector('.term'), out = app.querySelector('.out'), input = app.querySelector('input');
+    var ids = H.works.map(function (w) { return w.id; });
+
+    function print(html, cls) { var d = document.createElement('div'); d.className = cls || ''; d.innerHTML = html; out.appendChild(d); }
+    function pre(text) { print('<pre>' + e(text) + '</pre>'); }
+    function pad(s, n) { s = String(s); return s.length >= n ? s.slice(0, n - 1) + '…' : s + Array(n - s.length + 1).join(' '); }
+    function lsrow(w) {
+      return '<span class="dim">' + pad(w.status, 10) + '</span>' + pad(w.kind, 10) + '<a href="#" data-cmd="cat ' + w.id + '">' + e(w.id) + '</a>' + pad('', Math.max(1, 22 - w.id.length)) + e(w.title);
+    }
+
+    var CMDS = {
+      help: ['list commands', function () {
+        pre(Object.keys(CMDS).filter(function (k) { return !CMDS[k][2]; }).map(function (k) { return '  ' + pad(k, 12) + CMDS[k][0]; }).join('\n') +
+          '\n\n  Click any underlined word to run it. Tab completes work ids. Up and down recall history.');
+      }],
+      ls: ['list works: ls [live|building|planned|archived|workshop|<subject>]', function (a) {
+        var f = a[0];
+        var list = H.works.filter(function (w) {
+          if (!f) return true;
+          var ph = M.phylum(w.phylum);
+          return w.status === f || w.kind === f || ph.key === f;
+        });
+        if (!list.length) return print('ls: ' + e(f) + ': no such status, kind or subject. Subjects: ' + H.phyla.map(function (p) { return p.key; }).join(' '), 'err');
+        print('<pre>' + list.map(lsrow).join('\n') + '\n\n' + list.length + ' item(s)</pre>');
+      }],
+      cat: ['show one work: cat <id>', function (a) {
+        var w = M.work(a[0]);
+        if (!w) return print('cat: ' + e(a[0] || '') + ': no such work. Try <a href="#" data-cmd="ls">ls</a>.', 'err');
+        var u = M.href(w), ph = M.phylum(w.phylum);
+        print('<pre><b>' + e(w.title.toUpperCase()) + '</b>\n' + e(Array(w.title.length + 1).join('=')) + '\n' +
+          'status   ' + e(w.status) + '\nkind     ' + e(w.kind) + '\nsubject  ' + e(ph.name) + '\nyear     ' + w.year + '\n' +
+          'address  ' + (u ? M.a(u, u) : 'none') + '\n' + (w.repo ? 'source   ' + M.a(w.repo, w.repo) + '\n' : '') +
+          'tags     ' + w.tags.map(function (t) { return '<a href="#" data-cmd="grep ' + e(t) + '">' + e(t) + '</a>'; }).join(', ') + '\n\n' +
+          e(wrap(w.blurb + (w.more ? ' ' + w.more : ''), 72)) + (u ? '\n\n<a href="#" data-cmd="open ' + w.id + '">open ' + w.id + '</a>' : '') + '</pre>');
+      }],
+      open: ['go to a work: open <id>', function (a) {
+        var w = M.work(a[0]), u = w && M.href(w);
+        if (!u) return print('open: ' + e(a[0] || '') + ': nothing to open.', 'err');
+        print('Opening ' + e(u) + ' …');
+        setTimeout(function () { location.href = u; }, 600);
+      }],
+      grep: ['search everything: grep <words>', function (a) {
+        var r = M.search(a.join(' '));
+        if (!r.length) return print('grep: no matches.', 'err');
+        print('<pre>' + r.map(function (it) {
+          return (it.type === 'work' ? '<a href="#" data-cmd="cat ' + it.id + '">' + e(it.id) + '</a>' + pad('', Math.max(1, 24 - it.id.length)) : pad(it.type, 24)) + M.a(it.url, it.title);
+        }).join('\n') + '</pre>');
+      }],
+      tags: ['list tags by frequency', function () {
+        print('<pre>' + M.tagCounts().slice(0, 40).map(function (t) {
+          return pad(Array(Math.min(t.n, 8) + 1).join('█'), 9) + '<a href="#" data-cmd="grep ' + e(t.tag) + '">' + e(t.tag) + '</a>';
+        }).join('\n') + '</pre>');
+      }],
+      links: ['list sites elsewhere', function () {
+        print('<pre>' + H.links.map(function (l) { return M.a(l.url, pad(l.title, 30)) + e(l.blurb); }).join('\n') + '</pre>');
+      }],
+      log: ['show the log', function () { pre(H.log.map(function (l) { return pad(l.date, 12) + l.text; }).join('\n')); }],
+      ring: ['webring: ring [next|prev|random]', function (a) {
+        var g = a[0];
+        if (g === 'next' || g === 'prev' || g === 'random') { print('Following the ring ' + e(g) + ' …'); setTimeout(function () { location.href = M.ringHref(g); }, 500); return; }
+        print('<pre>' + e(H.ring.name) + '\n' + e(wrap(H.ring.blurb, 72)) + '\n\n' + H.ring.members.map(function (m) { return '  ' + M.a(m.url, m.title); }).join('\n') +
+          '\n\n<a href="#" data-cmd="ring prev">ring prev</a>  <a href="#" data-cmd="ring random">ring random</a>  <a href="#" data-cmd="ring next">ring next</a></pre>');
+      }],
+      contact: ['how to reach myceliation', function () {
+        print('<pre>' + e(wrap(H.site.contact.text, 72)) + '\n' + e(wrap(H.site.contact.note, 72)) + '</pre>' + M.contactForm());
+      }],
+      export: ['save a copy: export [json|txt|csv|bookmarks|opml]', function (a) {
+        if (!M.exportMeta[a[0]]) return print('usage: export ' + Object.keys(M.exportMeta).map(function (k) { return '<a href="#" data-cmd="export ' + k + '">' + k + '</a>'; }).join('|'));
+        M.download(a[0]); print('Wrote ' + e(M.exportMeta[a[0]][0]) + ' to your downloads.');
+      }],
+      view: ['switch view: view <name>', function (a) {
+        if (!a[0] || !M.skins[a[0]] || (M.skins[a[0]].hidden && !M.store.get('unlocked', false))) {
+          return print('views: ' + M.visible().map(function (n) { return '<a href="#" data-cmd="view ' + n + '">' + n + '</a>'; }).join(' '));
+        }
+        M.setView(a[0]);
+      }],
+      fortune: ['print a fortune', function () { pre(M.fortune()); }],
+      say: ['speak text aloud (a Retrovox preview): say <text>', function (a) {
+        var t = a.join(' ') || M.fortune();
+        if (!window.speechSynthesis) return print('say: this computer has no speech engine.', 'err');
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t); u.rate = .85; u.pitch = .4;
+        window.speechSynthesis.speak(u); M.egg('say'); pre('(speaking) ' + t);
+      }],
+      compost: ['toggle compost mode', function () { M.toggleCompost(); }],
+      mushroomsay: ['a mushroom says something', function (a) {
+        var msg = a.length ? a.join(' ') : M.fortune();
+        var line = Array(msg.length + 3).join('-');
+        pre(' ' + line + '\n< ' + msg + ' >\n ' + line + '\n        \\\n         \\   .-"""-.\n          \\ / o  o \\\n           (________)\n              |  |\n              |__|');
+      }],
+      color: ['change phosphor: color [green|amber|white|blue]', function (a) {
+        var c = a[0];
+        if (['green', 'amber', 'white', 'blue'].indexOf(c) < 0) return print('usage: color green|amber|white|blue', 'err');
+        term.className = 'term c-' + c; color = c; M.store.set('term.color', c);
+      }],
+      whoami: ['who you are', function () { pre('guest. Nobody here has an account, including the owner.'); }],
+      date: ['print the date', function () { pre(new Date().toString()); }],
+      uname: ['system information', function () { pre('Myceliation 1.0 tty1 saprotroph-0.9 #1 SMP ' + H.site.updated + ' x86_64 GNU/Lichen'); }],
+      history: ['command history', function () { pre(hist.map(function (h, i) { return pad(i + 1, 5) + h; }).join('\n')); }],
+      clear: ['clear the screen', function () { out.innerHTML = ''; }],
+      motd: ['message of the day', function () { motd(); }],
+      sudo: ['', function () { M.egg('sudo'); print('guest is not in the sudoers file. This incident will be composted.', 'err'); }, true],
+      rm: ['', function () { print('rm: refusing. Everything here is already decomposing on its own schedule.', 'err'); }, true],
+      exit: ['', function () { print('There is no exit. There is only <a href="#" data-cmd="view plain">view plain</a>.'); }, true],
+      vim: ['', function () { print('You are now in vim. Just kidding. Type :q anyway, for practice.'); }, true],
+      ':q': ['', function () { print('Good. You are free.'); }, true],
+      emacs: ['', function () { print('M-x compost-mode is bound to the Konami code.'); }, true],
+      ping: ['', function () { pre('PING myceliation.github.io: 56 data bytes\n64 bytes: icmp_seq=0 ttl=64 time=0.000 ms (it is already here)'); }, true],
+      cd: ['', function () { pre('There are no directories. It is all one network.'); }, true],
+      pwd: ['', function () { pre('/home/guest/underground'); }, true],
+      hello: ['', function () { pre('hello.'); }, true]
+    };
+    CMDS.dir = CMDS.ls; CMDS.type = CMDS.cat; CMDS.man = CMDS.help; CMDS.cls = CMDS.clear; CMDS.search = CMDS.grep; CMDS.cowsay = CMDS.mushroomsay;
+    ['dir', 'type', 'man', 'cls', 'search', 'cowsay'].forEach(function (k) { CMDS[k] = [CMDS[k][0], CMDS[k][1], true]; });
+
+    function wrap(s, n) {
+      var words = String(s).split(' '), lines = [], cur = '';
+      words.forEach(function (w) { if ((cur + ' ' + w).trim().length > n) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+      if (cur) lines.push(cur);
+      return lines.join('\n');
+    }
+    function run(line) {
+      line = line.trim();
+      print('<span class="ps">guest@myceliation:~$</span> ' + e(line), 'echo');
+      if (!line) return;
+      hist.push(line); if (hist.length > 100) hist.shift(); hpos = hist.length; M.store.set('term.hist', hist);
+      var parts = line.split(/\s+/), cmd = parts[0].toLowerCase(), args = parts.slice(1);
+      if (cmd === 'rm' || CMDS[cmd]) CMDS[cmd][1](args);
+      else if (M.work(cmd)) CMDS.cat[1]([cmd]);
+      else print(e(cmd) + ': command not found. Type <a href="#" data-cmd="help">help</a>.', 'err');
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+    function motd() {
+      var live = H.works.filter(function (w) { return w.status === 'live'; }).length;
+      print('<pre class="banner">' + e(H.banners.terminal) + '</pre>');
+      pre('Welcome to myceliation. ' + H.works.length + ' works, ' + live + ' live, ' + H.links.length + ' links out.\nLast update ' + H.site.updated + '. All rights reversed (VPL).\n\nFortune: ' + M.fortune());
+      print('Start with <a href="#" data-cmd="help">help</a>, <a href="#" data-cmd="ls live">ls live</a>, or <a href="#" data-cmd="tags">tags</a>.');
+    }
+
+    app.querySelector('form.line').addEventListener('submit', function (ev) { ev.preventDefault(); var v = input.value; input.value = ''; run(v); });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowUp' && hist.length) { ev.preventDefault(); hpos = Math.max(0, hpos - 1); input.value = hist[hpos] || ''; }
+      else if (ev.key === 'ArrowDown') { ev.preventDefault(); hpos = Math.min(hist.length, hpos + 1); input.value = hist[hpos] || ''; }
+      else if (ev.key === 'Tab') {
+        ev.preventDefault();
+        var parts = input.value.split(' '), last = parts[parts.length - 1];
+        var pool = parts.length === 1 ? Object.keys(CMDS).filter(function (k) { return !CMDS[k][2]; }) : ids.concat(Object.keys(M.exportMeta), M.order);
+        var m = pool.filter(function (x) { return x.indexOf(last) === 0; });
+        if (m.length === 1) { parts[parts.length - 1] = m[0]; input.value = parts.join(' ') + ' '; }
+        else if (m.length > 1) print(m.join('  '), 'dim');
+      }
+      else if (ev.key === 'l' && ev.ctrlKey) { ev.preventDefault(); out.innerHTML = ''; }
+    });
+    term.addEventListener('click', function (ev) {
+      var c = ev.target.closest('[data-cmd]');
+      if (c) { ev.preventDefault(); run(c.getAttribute('data-cmd')); input.focus(); return; }
+      if (!ev.target.closest('a,input,textarea,select,button') && !window.getSelection().toString()) input.focus();
+    });
+    motd();
+    input.focus();
+  }
+});

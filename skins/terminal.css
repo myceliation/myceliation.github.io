@@ -1,0 +1,32 @@
+/* terminal: phosphor on black, scanlines, a blinking caret. */
+body.skin-terminal { background: #050805; margin: 0; }
+.skin-terminal #bar { background: #000; color: #3f3; border-color: #143; }
+.skin-terminal .term { --fg: #33ff66; --dim: #1f8f3f; --glow: rgba(51,255,102,.35);
+  min-height: calc(100vh - var(--bar, 30px)); padding: 1rem 1.25rem 4rem; color: var(--fg);
+  font: 15px/1.45 "IBM Plex Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; text-shadow: 0 0 4px var(--glow);
+  background: #050805 repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); overflow-wrap: anywhere; }
+.skin-terminal .term.c-amber { --fg: #ffb000; --dim: #a06a00; --glow: rgba(255,176,0,.35); }
+.skin-terminal .term.c-white { --fg: #e8e8e8; --dim: #8a8a8a; --glow: rgba(255,255,255,.25); }
+.skin-terminal .term.c-blue { --fg: #8fd3ff; --dim: #4a7fa3; --glow: rgba(143,211,255,.35); }
+.skin-terminal #bar { color: var(--fg, #3f3); }
+.skin-terminal pre { margin: 0 0 .6rem; font: inherit; white-space: pre-wrap; }
+.skin-terminal .banner { white-space: pre; overflow-x: auto; font-size: 13px; line-height: 1.15; }
+.skin-terminal .out > div { margin-bottom: .3rem; }
+.skin-terminal a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.skin-terminal a:hover { background: var(--fg); color: #000; text-shadow: none; }
+.skin-terminal .dim { color: var(--dim); }
+.skin-terminal .err { color: #ff5555; }
+.skin-terminal .c-amber .err, .skin-terminal .c-white .err { color: #ff7b7b; }
+.skin-terminal .echo { color: var(--fg); opacity: .85; }
+.skin-terminal .ps { color: var(--dim); }
+.skin-terminal .line label { display: flex; gap: .5ch; }
+.skin-terminal .line input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--fg); font: inherit; text-shadow: inherit; caret-color: var(--fg); padding: 0; }
+.skin-terminal .contact-form { margin: .5rem 0 1rem; }
+.skin-terminal .contact-form input, .skin-terminal .contact-form textarea, .skin-terminal .contact-form select, .skin-terminal .contact-form button {
+  background: #000; color: var(--fg); border: 1px solid var(--dim); font: inherit; }
+.skin-terminal .contact-form button { cursor: pointer; padding: .2rem .6rem; }
+.skin-terminal .contact-form button:hover { background: var(--fg); color: #000; }
+@media (max-width: 30rem) { .skin-terminal .term { font-size: 13px; padding: .75rem; } .skin-terminal .banner { font-size: 8px; } }
+
+/* compost mode */
+body.skin-terminal { --hypha: rgba(51, 255, 102, .5); --hypha-blend: screen; }

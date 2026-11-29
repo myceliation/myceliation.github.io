@@ -1,0 +1,50 @@
+/* myceliaslist: plain blue links on white, purple once visited. */
+body.skin-classifieds { background: #fff; color: #222; font: 13px/1.45 Arial, Helvetica, sans-serif; }
+.skin-classifieds #bar { background: #eee; color: #555; border-color: #ccc; }
+.skin-classifieds a { color: #00c; text-decoration: none; }
+.skin-classifieds a:visited { color: #551a8b; }
+.skin-classifieds a:hover { text-decoration: underline; }
+.skin-classifieds .cl { display: grid; grid-template-columns: 11rem 1fr 9rem; gap: 1.25rem; padding: .75rem 1rem 3rem; max-width: 72rem; margin: 0 auto; }
+.skin-classifieds .lc h1 { font: bold 22px/1.2 Times, "Times New Roman", serif; margin: .25rem 0 1rem; letter-spacing: -.02em; }
+.skin-classifieds .lc h1 a { color: #800080; }
+.skin-classifieds .lc p { margin: .3rem 0; }
+.skin-classifieds .srch input { width: 100%; padding: .3rem; border: 1px solid #999; margin: .6rem 0; font: inherit; }
+.skin-classifieds .cal { border-collapse: collapse; width: 100%; font-size: 11px; text-align: center; margin: .5rem 0 1rem; }
+.skin-classifieds .cal caption { font-weight: bold; text-align: left; padding-bottom: .2rem; }
+.skin-classifieds .cal th { background: #ddd; font-weight: normal; }
+.skin-classifieds .cal td { border: 1px solid #e3e3e3; padding: 1px; }
+.skin-classifieds .cal td.today { background: #f0e0f0; font-weight: bold; }
+.skin-classifieds ul.lnk { list-style: none; padding: 0; margin: 0 0 1rem; }
+.skin-classifieds ul.lnk li { margin: .15rem 0; }
+.skin-classifieds .loc { text-align: center; font-size: 18px; margin-bottom: .75rem; }
+.skin-classifieds .loc span { font-size: 13px; color: #777; }
+.skin-classifieds .msg { background: #ffffe0; border: 1px solid #e5e5a0; padding: .5rem .7rem; }
+.skin-classifieds .grid { columns: 3 12rem; column-gap: 1.25rem; }
+.skin-classifieds .cat { break-inside: avoid; margin-bottom: 1.1rem; }
+.skin-classifieds .cat h2 { font-size: 13px; text-align: center; background: #eee; border-bottom: 1px solid #ccc; margin: 0 0 .3rem; padding: .15rem; }
+.skin-classifieds .cat ul { list-style: none; padding: 0; margin: 0; }
+.skin-classifieds .cat ul.two { columns: 2; column-gap: .5rem; }
+.skin-classifieds .cat li { margin: .05rem 0; }
+.skin-classifieds .rc h4 { margin: 1rem 0 .3rem; font-size: 12px; color: #444; }
+.skin-classifieds .rc select { font: inherit; width: 100%; }
+.skin-classifieds .crumb { font-size: 14px; margin-top: .3rem; }
+.skin-classifieds .ct { color: #777; border-bottom: 1px solid #ccc; padding-bottom: .4rem; }
+.skin-classifieds ul.rows { list-style: none; padding: 0; margin: 0; }
+.skin-classifieds ul.rows li { padding: .35rem 0; border-bottom: 1px dotted #ddd; font-size: 14px; }
+.skin-classifieds .star { color: #999; cursor: pointer; }
+.skin-classifieds .dt { color: #666; margin-right: .3rem; }
+.skin-classifieds .price { color: #080; font-weight: bold; margin-left: .3rem; }
+.skin-classifieds .hood { color: #666; font-size: 13px; }
+.skin-classifieds .tag { color: #999; font-size: 11px; }
+.skin-classifieds .note { color: #555; font-size: 12px; margin: .1rem 0 0 4.3rem; }
+.skin-classifieds .contact-form button { font: inherit; padding: .2rem .5rem; }
+@media (max-width: 52rem) {
+  .skin-classifieds .cl { grid-template-columns: 1fr; }
+  .skin-classifieds .lc .cal, .skin-classifieds .rc { display: none; }
+  .skin-classifieds .note { margin-left: 0; }
+}
+
+/* compost mode */
+body.skin-classifieds { --hypha: rgba(85, 26, 139, .3); }
+.skin-classifieds li.flagged > a { text-decoration: line-through; color: #999; }
+.skin-classifieds .flag { color: #c00; font-size: 11px; }

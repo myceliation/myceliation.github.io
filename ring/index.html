@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the mycelial ring</title>
+<meta name="description" content="A webring of hand-made sites that document, preserve or decompose something.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { background: #f4f1ea; color: #1d1b16; font: 18px/1.6 "Iowan Old Style", Palatino, Georgia, serif; margin: 0; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  a { color: #2f5d3a; } a:visited { color: #6b4a2b; }
+  h1 { font-weight: normal; letter-spacing: .1em; }
+  pre, code { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  pre { background: #ebe6da; padding: .6rem; overflow-x: auto; }
+  ol li { margin-bottom: .3rem; }
+  .nav { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; }
+  .going { font-style: italic; color: #6a6352; }
+  .neighbor { border: 1px solid #9a8f74; margin: 1rem 0 1.5rem; background: #fff; color: #000; }
+  .neighbor .chrome { background: #c0c0c0; border-bottom: 2px solid #808080; font: 12px Tahoma, sans-serif; padding: 3px 6px; color: #000; }
+  .neighbor .chrome span { background: #fff; border: 2px inset #fff; padding: 0 6px; margin-left: 6px; }
+  .neighbor .pg { padding: 1rem; background: #ffffe8 repeating-linear-gradient(0deg, transparent 0 23px, #e8e2c4 23px 24px); font: 15px/1.5 "Times New Roman", Times, serif; }
+  .neighbor h3 { font: bold 22px "Times New Roman", serif; color: #800000; margin: 0 0 .3rem; text-align: center; }
+  .neighbor a { color: #00c; }
+  .styles { display: grid; gap: 1rem; }
+  .styles .demo { background: #fff; border: 1px dashed #9a8f74; padding: .6rem; color: #000; }
+  @media (prefers-color-scheme: dark) { body { background: #161511; color: #e2dccd; } a { color: #8fbf8f; } a:visited { color: #c9a27a; } pre { background: #1f1d17; } }
+</style>
+</head>
+<body>
+<main id="m">
+<h1>the mycelial ring</h1>
+<p class="going" id="going" hidden></p>
+<noscript><p>The ring needs JavaScript to move you between sites. The member list is in <a href="../data/hub.json">hub.json</a>.</p></noscript>
+</main>
+<script src="../data/hub.js"></script>
+<script src="ring.js" data-manual></script>
+<script>
+(function () {
+  'use strict';
+  var R = HUB.ring, list = R.members, q = new URL(location.href).searchParams;
+  var go = q.get('go'), from = q.get('from') || document.referrer || '';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function norm(u) { return String(u).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase(); }
+  function indexOf(u) {
+    var n = norm(u), best = -1, len = -1;
+    list.forEach(function (m, i) { var mm = norm(m.url); if ((n === mm || n.indexOf(mm + '/') === 0) && mm.length > len) { best = i; len = mm.length; } });
+    return best;
+  }
+  if (go) {
+    var i = indexOf(from), t;
+    if (go === 'random' || i < 0) {
+      var pool = list.filter(function (_, k) { return k !== i; });
+      t = pool[Math.floor(Math.random() * pool.length)];
+    } else if (go === 'next') t = list[(i + 1) % list.length];
+    else if (go === 'prev') t = list[(i - 1 + list.length) % list.length];
+    if (t) {
+      var g = document.getElementById('going');
+      g.hidden = false;
+      g.innerHTML = 'Following the ring to <a href="' + esc(t.url) + '">' + esc(t.title) + '</a> …';
+      location.replace(t.url);
+      return;
+    }
+  }
+  var m = document.getElementById('m');
+  m.insertAdjacentHTML('beforeend',
+    '<p>' + esc(R.blurb) + '</p>' +
+    '<p class="nav"><a href="?go=random">random member</a> · <a href="../">myceliation</a></p>' +
+    '<h2>Members</h2><ol>' + list.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.title) + '</a></li>'; }).join('') + '</ol>' +
+    '<h2 id="join">Join</h2><p>' + esc(R.join) + '</p>' +
+    '<p><a href="' + esc(HUB.site.repo) + '/issues/new?title=' + encodeURIComponent('[ring request] ') + '&body=' + encodeURIComponent('Address:\nOne sentence about the site:\n') + '">Request to join</a></p>' +
+    '<h2>What it looks like on a member\'s site</h2>' +
+    '<div class="neighbor" aria-label="Example of a member site"><div class="chrome">Address <span>http://example.neocities.org/</span></div><div class="pg">' +
+    '<h3>~ A Member\'s Homepage ~</h3><p style="text-align:center">This box is an example, not a real member. It shows the ring banner at the foot of someone else\'s page, ' +
+    'the way webring banners have sat since the 1990s.</p><p style="text-align:center"><a href="#">my collection</a> | <a href="#">my links</a> | <a href="#">guestbook</a></p>' +
+    MYCRING.build('classic', { base: './', img: '../img/ring-88x31.svg', here: 'http://example.neocities.org/' }) + '</div></div>' +
+    '<h2>Put the ring on your site</h2><p>Paste one line where the banner should appear. Choose a style:</p><div class="styles">' +
+    [['classic', 'The table banner shown above.'], ['mini', 'One line, for a sidebar or footer.'], ['text', 'Plain links that take your page\'s own colors.']].map(function (st) {
+      return '<div><p><b>' + st[0] + '</b>. ' + st[1] + '</p><div class="demo">' + MYCRING.build(st[0], { base: './', img: '../img/ring-88x31.svg', here: 'http://example.neocities.org/' }) + '</div>' +
+        '<pre>&lt;script src="https://myceliation.github.io/ring/ring.js" data-style="' + st[0] + '" async&gt;&lt;/script&gt;</pre></div>';
+    }).join('') + '</div>' +
+    '<p>Or use plain links, which work without JavaScript:</p>' +
+    '<pre>&lt;a href="https://myceliation.github.io/ring/?go=prev&amp;from=YOUR_URL"&gt;← prev&lt;/a&gt;\n&lt;a href="https://myceliation.github.io/ring/"&gt;the mycelial ring&lt;/a&gt;\n&lt;a href="https://myceliation.github.io/ring/?go=next&amp;from=YOUR_URL"&gt;next →&lt;/a&gt;</pre>' +
+    '<p>The widget and the links carry no tracking. The ring is one list in one file, <a href="../data/hub.json">hub.json</a>, under the Viral Public License. Copy it and start your own.</p>');
+})();
+</script>
+</body>
+</html>

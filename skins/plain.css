@@ -1,0 +1,56 @@
+/* plain: paper, ink, moss. Early-web restraint, modern measure. */
+body.skin-plain { background: #f4f1ea; color: #1d1b16; font: 18px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+.skin-plain #bar { background: #ebe6da; color: #3a362c; border-color: #cfc7b4; }
+.skin-plain a { color: #2f5d3a; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.skin-plain a:visited { color: #6b4a2b; }
+.skin-plain a:hover { color: #000; background: #e0dac9; }
+.skin-plain .page { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+.skin-plain .banner { font: 13px/1.15 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; margin: 0 0 .5rem; color: #2f5d3a; overflow-x: auto; }
+.skin-plain .tagline { font-style: italic; margin-top: 0; color: #4b463b; }
+.skin-plain h2 { font-size: 1.05rem; letter-spacing: .12em; text-transform: uppercase; font-weight: normal; border-bottom: 1px solid #cfc7b4;
+  margin: 3rem 0 1rem; padding-bottom: .25rem; }
+.skin-plain h2::before { content: "§ "; color: #9a8f74; }
+.skin-plain h3 { font-size: 1rem; margin: 1.75rem 0 .25rem; }
+.skin-plain .gnote { margin: 0 0 .5rem; font-size: .9em; color: #6a6352; }
+.skin-plain dl { margin: 0; }
+.skin-plain dt { font-weight: bold; margin-top: 1rem; }
+.skin-plain dd { margin: .15rem 0 0 1.5rem; }
+.skin-plain dd p { margin: 0 0 .2rem; }
+.skin-plain .meta { font-size: .8em; color: #6a6352; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.skin-plain .st { font: 11px/1 ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; padding: .15em .4em;
+  border: 1px solid; vertical-align: .15em; font-weight: normal; }
+.skin-plain .st-live { color: #2f5d3a; }
+.skin-plain .st-building { color: #8a5a00; border-style: dashed; }
+.skin-plain .st-planned { color: #6a6352; border-style: dotted; }
+.skin-plain .st-archived { color: #6b4a2b; background: #e6dfcd; }
+.skin-plain .toc, .skin-plain .sorter, .skin-plain .viewnote { font-size: .9em; }
+.skin-plain .viewnote { color: #6a6352; }
+.skin-plain .toc { border: 1px solid #cfc7b4; padding: .6rem .8rem; background: #efeadf; }
+.skin-plain .sorter a.on { color: #1d1b16; font-weight: bold; text-decoration: none; }
+.skin-plain .compact li { margin-bottom: .35rem; }
+.skin-plain .cols { columns: 2 18rem; column-gap: 2rem; }
+.skin-plain .col { break-inside: avoid; }
+.skin-plain .col ul { padding-left: 1.1rem; margin-top: .25rem; font-size: .92em; }
+.skin-plain .col h3 { margin-top: 0; padding-top: 1rem; }
+.skin-plain table.log { border-collapse: collapse; width: 100%; font-size: .95em; }
+.skin-plain table.log td { vertical-align: top; padding: .3rem .5rem .3rem 0; border-bottom: 1px dotted #cfc7b4; }
+.skin-plain table.log td.d { white-space: nowrap; font: .8em/1.9 ui-monospace, Menlo, Consolas, monospace; color: #6a6352; }
+.skin-plain pre.code { font-size: 13px; background: #ebe6da; padding: .5rem; overflow-x: auto; }
+.skin-plain .exports a { white-space: nowrap; }
+.skin-plain .fortune { margin-top: 2.5rem; text-align: center; font-style: italic; }
+.skin-plain .fortune a { color: #9a8f74; text-decoration: none; }
+.skin-plain .contact-form input, .skin-plain .contact-form textarea, .skin-plain .contact-form select { background: #fbf9f4; border: 1px solid #bdb39c; }
+.skin-plain .contact-form button { background: #2f5d3a; color: #f4f1ea; border: 0; padding: .45rem .8rem; cursor: pointer; }
+@media (max-width: 30rem) { body.skin-plain { font-size: 17px; } .skin-plain .banner { font-size: 9px; } }
+@media (prefers-color-scheme: dark) {
+  body.skin-plain { background: #161511; color: #e2dccd; }
+  .skin-plain #bar { background: #1f1d17; color: #cfc7b4; border-color: #3a362c; }
+  .skin-plain a { color: #8fbf8f; } .skin-plain a:visited { color: #c9a27a; } .skin-plain a:hover { background: #2a271f; color: #fff; }
+  .skin-plain .toc, .skin-plain pre.code { background: #1f1d17; border-color: #3a362c; }
+  .skin-plain .banner, .skin-plain .st-live { color: #8fbf8f; }
+  .skin-plain .st-archived { background: #2a271f; }
+  .skin-plain .contact-form input, .skin-plain .contact-form textarea, .skin-plain .contact-form select { background: #1f1d17; color: inherit; border-color: #3a362c; }
+}
+
+/* compost mode */
+body.skin-plain { --hypha: rgba(90, 70, 40, .45); }
