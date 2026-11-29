@@ -15,15 +15,15 @@ MYC.register('fruiting', {
     }).join('');
     var eggs = M.store.get('eggs', {});
     app.innerHTML = '<div class="fb">' +
-      '<p class="msg">You have seen every view. The network was here the whole time; this is only the part that shows above ground.</p>' +
+      '<p class="msg">The visitor who has passed through every chamber of this house will have found, without seeking it, the fruiting body. It is the only part of the plant that shows above ground; the rest lies beneath, as it did before you came.</p>' +
       '<pre class="cap">' + e(H.banners.mushroom) + '</pre>' +
-      '<h1>spore print</h1><p class="sub">Every address on the site, laid out the way a cap drops its spores on paper. Each line is a link.</p>' +
+      '<h1>The spore print</h1><p class="sub">To take a spore print, the cap is laid gills downward upon paper and covered for a night. The spores fall in lines that follow the gills. Here every address on the site has been let fall in the same manner; each line may be followed.</p>' +
       '<div class="print" aria-label="Spore print of all links">' + gills + '<div class="stipe">' + n + '</div></div>' +
-      '<h2>Eggs found</h2><ul class="eggs">' + Object.keys(M.EGGS).map(function (k) {
+      '<h2>Specimens collected</h2><ul class="eggs">' + Object.keys(M.EGGS).map(function (k) {
         return '<li class="' + (eggs[k] ? 'got' : '') + '">' + (eggs[k] ? '● ' + e(M.EGGS[k]) : '○ ' + e(M.EGGS[k].replace(/[a-z]/gi, function (c, i) { return i % 3 ? '·' : c; }))) + '</li>';
       }).join('') + '</ul>' +
-      '<p class="sub">' + Object.keys(eggs).length + ' of ' + Object.keys(M.EGGS).length + '. Progress lives in this browser only.</p>' +
-      '<p class="sub"><a href="#" data-reset>Forget everything (reset views, eggs and counters)</a> · <a href="#" data-view="plain">return to the surface</a></p></div>';
+      '<p class="sub">' + Object.keys(eggs).length + ' of ' + Object.keys(M.EGGS).length + ' specimens. The collection is kept in this browser only, and is lost with it.</p>' +
+      '<p class="sub"><a href="#" data-reset>Discard the collection and begin again</a> · <a href="#" data-view="plain">Return to the surface</a></p></div>';
     app.querySelector('[data-reset]').onclick = function (ev) {
       ev.preventDefault();
       try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('myc.') === 0) localStorage.removeItem(k); }); } catch (x) {}

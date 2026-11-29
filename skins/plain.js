@@ -1,4 +1,7 @@
-/* plain: the default view. An early-web directory with real sort orders. */
+/* plain: the index as a bare academic homepage of the 1990s.
+   Register: W3C "Style Guide for Online Hypertext" (Berners-Lee, 1992-98) and
+   Nielsen's "How Users Read on the Web" (1997): say what a page is, use meaningful
+   link text, keep lists scannable, sign and date the page. */
 MYC.register('plain', {
   label: 'plain',
   title: 'Index',
@@ -6,119 +9,99 @@ MYC.register('plain', {
   render: function (app, H, M) {
     var e = M.esc;
     var sort = M.store.get('plain.sort', 'status');
-    var order = ['live', 'building', 'planned', 'archived'];
+    var GROUPS = [['live', 'Published'], ['building', 'In progress'], ['planned', 'Planned'], ['archived', 'Archived']];
 
-    function workRow(w) {
-      var u = M.href(w), ph = M.phylum(w.phylum);
-      var meta = [e(w.kind), w.year, e(ph.name)];
-      if (w.repo && w.url) meta.push(M.a(w.repo, 'source'));
-      if (w.url) meta.push('<a href="' + e(M.wayback(w.url)) + '" title="Archived copies">wayback</a>');
-      return '<dt>' + M.a(u, w.title) + ' <span class="st st-' + w.status + '" title="' + e(H.statuses[w.status]) + '">' + w.status + '</span></dt>' +
-        '<dd><p>' + e(w.blurb) + (w.more ? ' ' + e(w.more) : '') + '</p><p class="meta">' + meta.join(' · ') + '</p></dd>';
+    function item(w) {
+      var extra = [];
+      if (w.repo && w.url) extra.push(M.a(w.repo, 'source'));
+      if (w.url) extra.push('<a href="' + e(M.wayback(w.url)) + '">archived copies</a>');
+      return '<li>' + M.a(M.href(w), w.title) + '. ' + e(w.blurb) + (extra.length ? ' <span class="aux">[' + extra.join(', ') + ']</span>' : '') + '</li>';
     }
-
-    function works() {
+    function projects() {
       var list = H.works.filter(function (w) { return w.status !== 'workshop'; });
-      var groups = [];
-      if (sort === 'status') {
-        order.forEach(function (s) {
-          groups.push([s.charAt(0).toUpperCase() + s.slice(1), H.statuses[s], list.filter(function (w) { return w.status === s; })]);
-        });
-      } else if (sort === 'phylum') {
-        H.phyla.forEach(function (ph) { groups.push([ph.name, ph.blurb, list.filter(function (w) { return w.phylum === ph.id; })]); });
-      } else if (sort === 'kind') {
-        var kinds = {};
-        list.forEach(function (w) { (kinds[w.kind] = kinds[w.kind] || []).push(w); });
-        Object.keys(kinds).sort().forEach(function (k) { groups.push([k.charAt(0).toUpperCase() + k.slice(1) + 's', '', kinds[k]]); });
-      } else {
-        groups.push(['A to Z', '', list.slice().sort(function (a, b) { return a.title.localeCompare(b.title); })]);
+      if (sort === 'subject') {
+        return H.phyla.map(function (ph) {
+          var ws = list.filter(function (w) { return w.phylum === ph.id; });
+          return ws.length ? '<h3>' + e(ph.name) + '</h3><ul>' + ws.map(item).join('') + '</ul>' : '';
+        }).join('');
       }
-      return groups.filter(function (g) { return g[2].length; }).map(function (g) {
-        return '<h3>' + e(g[0]) + '</h3>' + (g[1] ? '<p class="gnote">' + e(g[1]) + '</p>' : '') + '<dl>' + g[2].map(workRow).join('') + '</dl>';
+      if (sort === 'az') return '<ul>' + list.slice().sort(function (a, b) { return a.title.localeCompare(b.title); }).map(item).join('') + '</ul>';
+      return GROUPS.map(function (g) {
+        var ws = list.filter(function (w) { return w.status === g[0]; });
+        return ws.length ? '<h3>' + g[1] + '</h3><ul>' + ws.map(item).join('') + '</ul>' : '';
       }).join('');
     }
-
-    var sorts = [['status', 'status'], ['phylum', 'subject'], ['kind', 'kind'], ['az', 'A–Z']];
-    var workshop = H.works.filter(function (w) { return w.status === 'workshop'; });
+    var sorts = [['status', 'status'], ['subject', 'subject'], ['az', 'title']];
+    var views = M.visible().filter(function (n) { return n !== 'plain'; });
+    var mail = H.site.contact.email;
 
     app.innerHTML =
       '<div class="page">' +
-      '<header><pre class="banner" aria-label="myceliation">' + e(H.banners.plain) + '</pre>' +
-      '<p class="tagline">' + e(H.site.tagline) + '</p></header>' +
+      '<h1>myceliation</h1>' +
       '<p>' + e(H.site.about) + '</p>' +
-      '<p class="viewnote">This is the plain view. The bar at the top switches to the others. ' +
-      'Each one is the same list, arranged differently.</p>' +
-      '<nav class="toc" aria-label="Contents"><b>Contents</b> ' +
-      [['works', 'Works'], ['workshop', 'Workshop'], ['links', 'Links out'], ['elsewhere', 'Elsewhere'], ['log', 'Log'],
-        ['ring', 'Ring'], ['contact', 'Contact'], ['archive', 'Take a copy'], ['colophon', 'Colophon']].map(function (x) {
-        return '<a href="#' + x[0] + '">' + x[1] + '</a>';
-      }).join(' · ') + '</nav>' +
+      '<p class="card">' +
+      (mail ? '<b>Mail:</b> <a href="mailto:' + e(mail) + '">' + e(mail) + '</a><br>' : '') +
+      '<b>Elsewhere:</b> ' + H.elsewhere.map(function (x) { return M.a(x.url, x.title + ' ' + x.handle); }).join(', ') + '<br>' +
+      '<b>Updates:</b> <a href="feed.xml">Atom feed</a>, or the <a href="#log">log</a> below</p>' +
+      '<p class="views">Other views of this page: ' + views.map(function (n) {
+        return '<a href="?view=' + n + '" data-view="' + n + '">' + e(M.skins[n].label) + '</a>';
+      }).join(', ') + '.</p>' +
+      '<p class="toc">On this page: <a href="#projects">Projects</a> | <a href="#unpublished">Unpublished</a> | <a href="#links">Links</a> | ' +
+      '<a href="#ring">Ring</a> | <a href="#copy">Take a copy</a> | <a href="#contact">Send something</a> | <a href="#log">Log</a></p>' +
+      '<hr>' +
 
-      '<section id="works"><h2>Works</h2><p class="sorter">Sort by ' + sorts.map(function (s) {
-        return '<a href="#" data-sort="' + s[0] + '"' + (s[0] === sort ? ' class="on"' : '') + '>' + s[1] + '</a>';
-      }).join(' · ') + '</p><div id="worklist">' + works() + '</div></section>' +
+      '<h2 id="projects">Projects</h2><p class="sorter">Sorted by ' + sorts.map(function (s) {
+        return s[0] === sort ? '<b>' + s[1] + '</b>' : '<a href="#" data-sort="' + s[0] + '">' + s[1] + '</a>';
+      }).join(' | ') + '</p><div id="worklist">' + projects() + '</div>' +
 
-      '<section id="workshop"><h2>Workshop</h2><p>Unpublished work. It is listed so the shape of the whole is visible. ' +
-      'Some of it will be published; some of it will rot here.</p><ul class="compact">' + workshop.map(function (w) {
-        return '<li><b>' + e(w.title) + '</b>. ' + e(w.blurb) + '</li>';
-      }).join('') + '</ul></section>' +
+      '<h2 id="unpublished">Unpublished</h2><ul>' + H.works.filter(function (w) { return w.status === 'workshop'; }).map(function (w) {
+        return '<li><i>' + e(w.title) + '</i>. ' + e(w.blurb) + '</li>';
+      }).join('') + '</ul>' +
 
-      '<section id="links"><h2>Links out</h2><p>Other sites that this one depends on, borrows from or admires.</p><div class="cols">' +
+      '<h2 id="links">Links</h2><p>Sites this one depends on or learns from.</p>' +
       H.phyla.map(function (ph) {
         var ls = H.links.filter(function (l) { return l.phylum === ph.id; });
-        if (!ls.length) return '';
-        return '<div class="col"><h3>' + e(ph.name) + '</h3><ul>' + ls.map(function (l) {
-          return '<li>' + M.a(l.url, l.title) + ': ' + e(l.blurb) + '</li>';
-        }).join('') + '</ul></div>';
-      }).join('') + '</div></section>' +
+        return ls.length ? '<h3>' + e(ph.name) + '</h3><ul>' + ls.map(function (l) { return '<li>' + M.a(l.url, l.title) + '. ' + e(l.blurb) + '</li>'; }).join('') + '</ul>' : '';
+      }).join('') +
 
-      '<section id="elsewhere"><h2>Elsewhere</h2><ul>' + H.elsewhere.map(function (x) {
-        return '<li>' + M.a(x.url, x.title) + ' <span class="meta">' + e(x.handle) + '</span>. ' + e(x.blurb) + '</li>';
-      }).join('') + '</ul></section>' +
-
-      '<section id="log"><h2>Log</h2><table class="log"><tbody>' + H.log.map(function (l) {
-        var w = M.work(l.work);
-        return '<tr><td class="d">' + e(M.date(l.date)) + '</td><td>' + (w ? M.a(M.href(w), w.title) + '. ' : '') + e(l.text) + '</td></tr>';
-      }).join('') + '</tbody></table><p class="meta">Also as an <a href="feed.xml">Atom feed</a>.</p></section>' +
-
-      '<section id="ring"><h2>Ring</h2><p><b>' + e(H.ring.name) + '.</b> ' + e(H.ring.blurb) + '</p>' +
-      '<p class="ringnav">' +
-      '<a href="' + M.ringHref('prev') + '">← previous</a> · <a href="' + M.ringHref('random') + '">random</a> · ' +
-      '<a href="' + M.ringHref('next') + '">next →</a> · <a href="ring/">all members</a></p>' +
+      '<h2 id="ring">The mycelial ring</h2><p>' + e(H.ring.blurb) + ' <a href="ring/">List of member sites</a>.</p>' +
       M.ringBanner('classic') +
-      '<p>' + e(H.ring.join) + ' The banner above is what the ring looks like on a member\'s page; paste this line where it should go:</p>' +
-      '<pre class="code">&lt;script src="https://myceliation.github.io/ring/ring.js" data-style="classic" async&gt;&lt;/script&gt;</pre>' +
-      '<p class="meta">Other styles: <code>data-style="mini"</code> (one line) or <code>"text"</code> (plain links). <a href="ring/">More on the ring page</a>.</p>' +
-      '<p><img src="img/button-88x31.svg" width="88" height="31" alt="myceliation 88 by 31 button"> <img src="img/ring-88x31.svg" width="88" height="31" alt="the mycelial ring 88 by 31 button"> ' +
-      'Buttons for linking back.</p></section>' +
+      '<p>To put this banner on your own page, paste this line where it should appear:</p>' +
+      '<pre>&lt;script src="https://myceliation.github.io/ring/ring.js" data-style="classic" async&gt;&lt;/script&gt;</pre>' +
+      '<p>Buttons for linking back: <img src="img/button-88x31.svg" width="88" height="31" alt="myceliation"> <img src="img/ring-88x31.svg" width="88" height="31" alt="the mycelial ring"></p>' +
 
-      '<section id="contact"><h2>Contact</h2><p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' +
-      M.contactForm() + '</section>' +
+      '<h2 id="copy">Take a copy</h2><p>Web pages move and disappear. Save this list as ' + M.exportButtons(', ') + '. ' +
+      'You can also <a href="' + e(M.saveUrl(H.site.url)) + '">ask the Wayback Machine to save this page</a>. ' +
+      'A link marked † failed the last weekly link check and now goes to an archived copy.</p>' +
 
-      '<section id="archive"><h2>Take a copy</h2><p>Websites disappear. This list should not depend on this one. ' +
-      'Download it in any of these formats and keep it somewhere else:</p><p class="exports">' + M.exportButtons() + '</p>' +
-      '<p>Or <a href="' + e(M.saveUrl(H.site.url)) + '">ask the Wayback Machine to save this page now</a>. ' +
-      'Every work above also has a <i>wayback</i> link to its archived copies. A link marked † was dead the last time the ' +
-      'link checker ran, and now points to its archived copy instead.</p></section>' +
+      '<h2 id="contact">Send something</h2><p>' + e(H.site.contact.text) + ' ' + e(H.site.contact.note) + '</p>' + M.contactForm() +
 
-      '<section id="colophon"><h2>Colophon</h2><p>Hand-written HTML, CSS and JavaScript. No framework, no build step that a browser needs, ' +
-      'no trackers, no cookies, no fonts or scripts loaded from anywhere else. One data file, <a href="data/hub.json">hub.json</a>, ' +
-      'feeds every view. A link checker and a rebuild run on GitHub Actions, so the site keeps itself without anyone attending to it.</p>' +
-      '<p>Everything here is under the <a href="LICENSE">' + e(H.site.license.name) + '</a>. ' + e(H.site.license.summary) + '</p>' +
-      '<p class="meta">Last updated ' + e(M.date(H.site.updated)) + '. ' +
-      '<a href="humans.txt">humans.txt</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a> · ' +
-      '<a href="' + e(H.site.repo) + '">source</a></p>' +
-      '<p class="fortune"><a href="#" data-fortune>' + e(M.fortune()) + '</a></p></section>' +
+      '<h2 id="log">Log</h2><dl class="log">' + H.log.map(function (l) {
+        return '<dt>' + e(M.date(l.date)) + '</dt><dd>' + e(l.text) + '</dd>';
+      }).join('') + '</dl>' +
+
+      '<hr><address>This page is maintained by myceliation' + (mail ? ' (<a href="mailto:' + e(mail) + '">' + e(mail) + '</a>)' : '') + '.<br>' +
+      'Written by hand in a text editor. No cookies, no tracking, nothing loaded from other sites.<br>' +
+      'Everything here is under the <a href="LICENSE">' + e(H.site.license.name) + '</a>. ' + e(H.site.license.summary) + '<br>' +
+      'Last modified: ' + e(M.date(H.site.updated)) + '. <a href="data/hub.json">Data</a> · <a href="' + e(H.site.repo) + '">Source</a> · ' +
+      '<a href="humans.txt">humans.txt</a> · <a href="llms.txt">llms.txt</a></address>' +
+      '<p class="fortune"><a href="#" data-fortune>' + e(M.fortune()) + '</a></p>' +
       '</div>';
 
-    app.querySelectorAll('[data-sort]').forEach(function (a) {
-      a.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        sort = a.getAttribute('data-sort');
-        M.store.set('plain.sort', sort);
-        app.querySelector('#worklist').innerHTML = works();
-        app.querySelectorAll('[data-sort]').forEach(function (b) { b.classList.toggle('on', b === a); });
+    function wireSort() {
+      app.querySelectorAll('[data-sort]').forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          sort = a.getAttribute('data-sort');
+          M.store.set('plain.sort', sort);
+          app.querySelector('#worklist').innerHTML = projects();
+          app.querySelector('.sorter').innerHTML = 'Sorted by ' + sorts.map(function (s) {
+            return s[0] === sort ? '<b>' + s[1] + '</b>' : '<a href="#" data-sort="' + s[0] + '">' + s[1] + '</a>';
+          }).join(' | ');
+          wireSort();
+        });
       });
-    });
+    }
+    wireSort();
   }
 });

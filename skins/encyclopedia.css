@@ -12,9 +12,9 @@ body.skin-encyclopedia { background: #f6f6f6; color: #202122; font: 14px/1.6 san
 .skin-encyclopedia .side h4 { margin: 1rem 0 .3rem; font-size: 12px; color: #54595d; font-weight: normal; border-bottom: 1px solid #c8ccd1; }
 .skin-encyclopedia .side nav a { display: block; padding: .15rem 0; }
 .skin-encyclopedia .main { flex: 1; min-width: 0; padding: 0 1rem 0 0; }
-.skin-encyclopedia .tabs { display: flex; justify-content: space-between; padding-top: 1.5rem; font-size: 13px; }
-.skin-encyclopedia .tabs a { display: inline-block; padding: .35rem .7rem; background: linear-gradient(#f6f6f6, #fff); border: 1px solid #a7d7f9; border-bottom: 0; margin-right: -1px; }
-.skin-encyclopedia .tabs a.on { background: #fff; color: #202122; }
+.skin-encyclopedia .tabs { display: flex; flex-wrap: wrap; gap: .4rem; padding-top: 1.2rem; font-size: 12px; }
+.skin-encyclopedia .tabs a { display: inline-block; padding: .15rem .8rem; background: #fff; border: 1px solid #aaa; border-bottom: 0; }
+.skin-encyclopedia .tabs a.on { font-weight: bold; color: #000; border-color: #fabd23; padding-bottom: .3rem; margin-bottom: -1px; }
 .skin-encyclopedia article { background: #fff; border: 1px solid #a7d7f9; padding: 1.25rem 1.5rem 1.5rem; min-height: 60vh; }
 .skin-encyclopedia h1, .skin-encyclopedia article h2 { font-family: "Linux Libertine", "Georgia", "Times", serif; font-weight: normal; border-bottom: 1px solid #a2a9b1; }
 .skin-encyclopedia h1 { font-size: 1.9rem; margin: 0; line-height: 1.3; }
@@ -75,3 +75,15 @@ body.skin-encyclopedia { --hypha: rgba(80, 80, 80, .4); }
 @keyframes fillup { from { right: 100%; } }
 .skin-encyclopedia .nodonate fieldset { border: 1px solid #a2a9b1; margin: 0 0 .7rem; }
 .skin-encyclopedia .nodonate button { font: bold 15px sans-serif; background: #36c; color: #fff; border: 0; border-radius: 2px; padding: .5rem 1.2rem; cursor: pointer; }
+
+/* 2006 sidebar furniture */
+.skin-encyclopedia .side nav, .skin-encyclopedia .wsearch { background: #fff; border: 1px solid #aaa; padding: .2rem .5rem .4rem; margin-bottom: .6rem; }
+.skin-encyclopedia .side h4 { text-transform: lowercase; border: 0; margin: .2rem 0; }
+.skin-encyclopedia .wsearch input { width: 100%; font-size: 12px; margin-bottom: .2rem; }
+.skin-encyclopedia .wsearch button { font-size: 11px; }
+.skin-encyclopedia .ambox { border-left-width: 1px; background: #f9f9f9; }
+.skin-encyclopedia .ambox.ref { border-color: #fc3; }
+.skin-encyclopedia .appeal { text-align: center; border: 1px solid #aaa; border-left: 1px solid #aaa; background: #f9f9f9; padding: .6rem 3.5rem .6rem 1rem; }
+.skin-encyclopedia .appeal .ax { font-size: 11px; color: #002bb8; }
+.skin-encyclopedia .appeal .thermo { max-width: 26rem; margin: .4rem auto; }
+.skin-encyclopedia .ap-amts { justify-content: center; }

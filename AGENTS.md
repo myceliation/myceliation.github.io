@@ -22,13 +22,26 @@ Instructions for language models and other automated agents working on or readin
 
 ## Writing rules
 
-Copy on this site follows plain-language standard English, close to the Wikipedia Manual of Style and US federal plain-language guidance:
+Each view is a parody of a kind of site from a particular period, and its copy follows the writing standards of that period. The facts never change between views; only the register does. Do not invent facts about works. If an address or date is unknown, leave it null.
 
-- Lead with the claim. One idea per sentence. Prefer the concrete noun to the adjective.
-- No teaser phrasing ("here's the thing", "the real question is"). State the point.
-- No marketing language, no exclamation marks, except in the homestead view, which is a period parody and may use both.
-- Each parody view matches the register of what it parodies (encyclopedia: neutral and sourced; classifieds: terse and lowercase; terminal: dry). The underlying facts never change between views.
-- Do not invent facts about works. If an address or date is unknown, leave it null and say "address to be added".
+The site gives no clearly defined locations: no states, counties, towns or regions in any description, tag or link note.
+
+| View | Period | Standard to follow |
+|---|---|---|
+| plain | academic homepage, 1993–1999 | Tim Berners-Lee, *Style Guide for Online Hypertext* (W3C, 1992–98): say what the page is, use meaningful link text, sign and date the page. Jakob Nielsen, "How Users Read on the Web" (1997): short, scannable, objective. |
+| search (Spore) | search engine, c. 2003 | Terse interface copy. "Results 1 - 8 of about 12", "Cached - Similar pages", "Your search - x - did not match any documents." |
+| encyclopedia (Mycopedia) | Wikipedia, c. 2006 | Wikipedia Manual of Style, Neutral point of view, and the avoid-peacock-and-weasel-words guidance of that time. Lowercase tabs (article, discussion, edit this page, history), cleanup templates, signed talk posts. |
+| gwern (sidenotes) | long-form personal essay site, 2010s | First-person essay prose with explicit uncertainty. Sherman Kent's and Kesselman's estimative words (certain, highly likely, possible, unlikely, remote). Sidenotes, footnotes, link icons. |
+| classifieds (myceliaslist) | classified listings, c. 2000 | Lowercase, terse, abbreviations (ISO, w/, obo), " - " between fields, prices first. |
+| desktop (Saprophyte 98) | desktop operating system, 1998 | The 1998 *Microsoft Manual of Style for Technical Publications* conventions: imperative steps ("click Start, click Settings, and then..."), serial comma, dialog-box error phrasing, README.TXT layout at 72 columns. |
+| terminal | Unix shell, 1980s–90s | Manual pages (NAME, SYNOPSIS, DESCRIPTION, BUGS) and the GNU Coding Standards error format: "program: object: message", lowercase, no final period. |
+| homestead | personal homepage, 1996–1999 | Exclamatory first person, "Welcome to my homepage!!", guestbook and webring furniture, as taught by tutorials such as Joe Burns's *HTML Goodies*. |
+| feed (Hyphae) | microblog, 2009 | 140-character updates, "What are you doing?", @replies, starred favorites, "about 2 hours ago from web". |
+| graph (network) | scientific figure | A numbered figure caption: what is plotted, what the encodings mean, in one paragraph. |
+| fruiting | natural-history field guide, c. 1900 | Plain, measured descriptive prose of the kind in Charles McIlvaine's *One Thousand American Fungi* (1900). |
+| ring/ and 404.html | WebRing and web server, late 1990s | "[ Prev | Random | List Sites | Next ]"; Apache-style "Not Found ... was not found on this server." |
+
+Across all views, avoid the habits of machine-written prose: no teaser openings ("here's the thing"), no stacked adjectives, no "not just X but Y", no closing summaries of what was just said.
 
 ## Structure
 

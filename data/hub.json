@@ -6,7 +6,7 @@
     "tagline": "A central index of maps, archives, tools and writing. Everything here feeds on something older.",
     "about": "myceliation is a set of small public websites, databases and tools. Most of them document things that are overlooked, discarded, closed, out of copyright or otherwise left behind: abandoned places, wild food, old images, DIY shows and texts that no longer have an owner. This page is the index. It holds the same list in several views, so the list can be read as a directory, an encyclopedia article, a desktop, a classified section, a terminal, a network, a feed or a personal homepage.",
     "contact": {
-      "text": "Email fungicidality@proton.me, or find christothecium and xiaojunswonderfulnews on Instagram.",
+      "text": "Email fungicidality@proton.me, or find christothecium on X and xiaojunswonderfulnews on Instagram.",
       "email": "fungicidality@proton.me",
       "note": "If you know of a place, a source, a dead link, a better dataset or a site that belongs in the ring, send it."
     },
@@ -76,35 +76,13 @@
       "tags": [
         "abandoned places",
         "map",
-        "new jersey",
-        "northeast",
         "openstreetmap",
         "refugia",
         "offline",
         "decay"
       ],
-      "blurb": "An interactive map of abandoned, closed, ruined, demolished and contaminated places across the northeastern United States and eastern Canada.",
+      "blurb": "An interactive map of abandoned, closed, ruined, demolished and contaminated places.",
       "more": "Each place carries a theoretical refuge rating built from nearby water, woods, distance from settlement and standing shelter. Contaminated, mined and military sites are always rated hazardous. The map works offline and has Android and Windows downloads. It is a record, not an invitation."
-    },
-    {
-      "id": "vap-archive",
-      "title": "NJ VAP Archive",
-      "url": "https://myceliation.github.io/vap/archive/",
-      "repo": "https://github.com/myceliation/vap",
-      "status": "archived",
-      "kind": "map",
-      "phylum": 1,
-      "year": 2026,
-      "tags": [
-        "vacant property",
-        "opra",
-        "public records",
-        "new jersey",
-        "map",
-        "archive"
-      ],
-      "blurb": "A frozen map and data page from a vacant and abandoned property study of New Jersey municipalities, built from public-records requests.",
-      "more": "The study ended in October 2026 because too few municipalities answered records requests. The data now seeds the Decay Atlas."
     },
     {
       "id": "babel",
@@ -124,7 +102,7 @@
         "infinity"
       ],
       "blurb": "A universal image archive after Jonathan Basile's Babel Image Archives: every possible picture, shelved and searchable.",
-      "more": "Browse the stacks, search for an image, sort by spectrum, or watch the procession. Almost everything in it is noise. The rest is everything."
+      "more": "Browse the stacks, search for an image, sort by spectrum, or watch the procession. Most of it is noise."
     },
     {
       "id": "shows",
@@ -139,13 +117,10 @@
         "diy shows",
         "music",
         "calendar",
-        "map",
-        "new jersey",
-        "new york",
-        "pennsylvania"
+        "map"
       ],
-      "blurb": "A map and calendar of DIY shows in New Jersey, New York and Pennsylvania, drawn from coolshows.life and venue calendars.",
-      "more": "Pick a date, set a starting point and build a plan. It updates itself."
+      "blurb": "A map and calendar of DIY shows, drawn from coolshows.life and venue calendars.",
+      "more": "Pick a date, set a starting point and plan a night. It updates itself."
     },
     {
       "id": "ethno",
@@ -185,10 +160,9 @@
         "festivals",
         "volunteering",
         "free",
-        "calendar",
-        "new jersey"
+        "calendar"
       ],
-      "blurb": "A map, list and calendar of clubs, classes, festivals, collections and volunteer programs across New Jersey and nearby counties.",
+      "blurb": "A map, list and calendar of clubs, classes, festivals, collections and volunteer programs.",
       "more": "Every paid item notes free days and discounts where they exist. Course and certification dates are collected by a harvester that runs on its own."
     },
     {
@@ -291,9 +265,9 @@
     {
       "id": "wetlandstracker",
       "title": "Wetlands Tracker",
-      "url": null,
+      "url": "https://wetlandstracker.netlify.app/",
       "repo": null,
-      "status": "building",
+      "status": "live",
       "kind": "tool",
       "phylum": 2,
       "year": 2026,
@@ -301,12 +275,12 @@
         "tides",
         "weather",
         "phenology",
-        "cape may",
         "wetlands",
-        "noaa"
+        "marsh",
+        "dashboard"
       ],
-      "blurb": "A small applet for the Cape May wetlands: tides, weather and what is blooming, hatching or migrating.",
-      "more": "Being audited before it moves to GitHub. The tidal model drifted and is being redone from NOAA harmonic constituents."
+      "blurb": "A live coastal dashboard for a tidal marsh: tides, weather, ocean conditions, wildlife, fishing, the night sky and flood risk.",
+      "more": null
     },
     {
       "id": "graveyard",
@@ -475,8 +449,8 @@
         "inaturalist",
         "old maps"
       ],
-      "blurb": "Town and county natural-history plates and pamphlets built from current species records and public-domain maps, in the manner of nineteenth-century educational posters.",
-      "more": "The first plate is Birds of Somers Point, on an 1890 USGS map."
+      "blurb": "Natural-history plates and pamphlets for towns and counties, built from current species records and public-domain maps, in the manner of nineteenth-century educational posters.",
+      "more": null
     },
     {
       "id": "wizard-people-2",
@@ -512,7 +486,7 @@
         "tabs",
         "lead sheets"
       ],
-      "blurb": "An automated pipeline from audio to chord charts, lead sheets and single-note tabs. The first test set is a Weird Al songbook.",
+      "blurb": "An automated pipeline from audio to chord charts, lead sheets and single-note tabs.",
       "more": null
     },
     {
@@ -558,12 +532,6 @@
       "url": "https://x.com/theunderfungus",
       "handle": "@theunderfungus",
       "blurb": "Underground."
-    },
-    {
-      "title": "Instagram",
-      "url": "https://www.instagram.com/christothecium/",
-      "handle": "@christothecium",
-      "blurb": "Pictures."
     },
     {
       "title": "Instagram",
@@ -698,28 +666,6 @@
       "blurb": "A shared map of abandoned places."
     },
     {
-      "title": "Weird NJ",
-      "url": "https://weirdnj.com/",
-      "phylum": 3,
-      "tags": [
-        "new jersey",
-        "legends",
-        "abandoned places"
-      ],
-      "blurb": "Local legends and local secrets."
-    },
-    {
-      "title": "NJ Scout Museum",
-      "url": "https://www.njscoutmuseum.org/",
-      "phylum": 4,
-      "tags": [
-        "camps",
-        "new jersey",
-        "history"
-      ],
-      "blurb": "Lists of past and present Scout camps in New Jersey."
-    },
-    {
       "title": "coolshows.life",
       "url": "https://coolshows.life/",
       "phylum": 4,
@@ -824,10 +770,9 @@
       "phylum": 3,
       "tags": [
         "radio",
-        "freeform",
-        "new jersey"
+        "freeform"
       ],
-      "blurb": "Freeform radio from Princeton."
+      "blurb": "Freeform college radio."
     },
     {
       "title": "Radio Garden",
@@ -942,22 +887,22 @@
     {
       "date": "2026-11-29",
       "work": "myceliation",
-      "text": "Compost mode now grows mycelium across the page. The Compost Bin can be emptied, once, at a cost. The ring has a classic banner."
+      "text": "Added the sidenotes view. Each view now follows the writing standards of its period. The site opens in a random view."
+    },
+    {
+      "date": "2026-11-29",
+      "work": "myceliation",
+      "text": "Compost mode now grows mycelium across the page. The Compost Bin can be emptied. The ring has a classic banner."
+    },
+    {
+      "date": "2026-11-26",
+      "work": "decay-atlas",
+      "text": "The Decay Atlas became the main map at /vap/."
     },
     {
       "date": "2026-11-28",
       "work": "myceliation",
       "text": "This index went up. Nine views of one list, a webring, a guestbook and export buttons."
-    },
-    {
-      "date": "2026-11-26",
-      "work": "decay-atlas",
-      "text": "The Decay Atlas replaced the VAP map at /vap/. The old map moved to /vap/archive/."
-    },
-    {
-      "date": "2026-11",
-      "work": "vap-archive",
-      "text": "The NJ VAP Archive was frozen as a static map and data page."
     },
     {
       "date": "2026-11-01",

@@ -1,72 +1,59 @@
-/* Spore: earth-toned parody of a search engine homepage and results page. */
-body.skin-search { background: #fff; color: #202124; font: 15px/1.5 Arial, "Helvetica Neue", Helvetica, sans-serif; }
-.skin-search #bar { background: #f8f8f6; color: #5f6368; border-color: #e6e3dc; }
-.skin-search a { color: #3b5b2a; text-decoration: none; }
-.skin-search a:hover { text-decoration: underline; }
-.skin-search a:visited { color: #6b3f1d; }
-.skin-search .lg b { font-weight: 500; font-family: "Product Sans", "Century Gothic", "Futura", Arial, sans-serif; letter-spacing: -.02em; }
-.skin-search .c1 { color: #7a4b2a; } .skin-search .c2 { color: #5d7b2f; } .skin-search .c3 { color: #c08b2c; } .skin-search .c4 { color: #9c3d24; }
-.skin-search .home { min-height: calc(100vh - 7rem); display: flex; flex-direction: column; align-items: center; padding: 0 1rem; }
-.skin-search .toplinks { align-self: flex-end; padding: .8rem 0; font-size: 13px; display: flex; gap: 1rem; align-items: center; }
-.skin-search .toplinks a { color: #202124; }
-.skin-search .apps { color: #5f6368; letter-spacing: -.1em; cursor: default; }
-.skin-search h1.logo { font-size: clamp(4rem, 14vw, 6.5rem); margin: 9vh 0 1.5rem; line-height: 1; }
-.skin-search form.sb input { width: min(36rem, 90vw); padding: .75rem 1.2rem; font-size: 16px; border: 1px solid #dfe1e5; border-radius: 24px; outline: none; }
-.skin-search form.sb input:hover, .skin-search form.sb input:focus { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
-.skin-search .btns { text-align: center; margin: 1.6rem 0; }
-.skin-search .btns button { background: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 4px; color: #3c4043; font-size: 14px; padding: .55rem 1rem; margin: 0 .2rem; cursor: pointer; }
-.skin-search .btns button:hover { border-color: #dadce0; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
-.skin-search .langs { font-size: 13px; color: #4d5156; }
-.skin-search .langs a { margin: 0 .25rem; }
-.skin-search .doodle { font-size: 13px; color: #70757a; margin-top: 2rem; font-style: italic; }
-.skin-search .sfoot { background: #f2f2f2; color: #70757a; font-size: 14px; padding: .8rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-top: 1px solid #dadce0; }
-.skin-search .sfoot a { color: #70757a; margin-right: 1.25rem; }
-.skin-search .shead { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem .5rem; flex-wrap: wrap; }
-.skin-search .logo.sm { font-size: 1.9rem; text-decoration: none; }
-.skin-search form.sb.sm { display: flex; align-items: center; }
-.skin-search form.sb.sm input { width: min(36rem, 70vw); padding: .6rem 1rem; }
-.skin-search form.sb.sm button { margin-left: -2.6rem; border: 0; background: none; font-size: 20px; color: #7a4b2a; cursor: pointer; }
-.skin-search .tabs { display: flex; gap: 1.5rem; padding: 0 1.5rem 0 calc(1.5rem + 8.4rem); border-bottom: 1px solid #ebebeb; font-size: 14px; overflow-x: auto; }
-.skin-search .tabs a { color: #5f6368; padding: .6rem 0; border-bottom: 3px solid transparent; white-space: nowrap; }
-.skin-search .tabs a.on { color: #7a4b2a; border-color: #7a4b2a; }
-.skin-search .body { max-width: 40rem; padding: 0 1.5rem 3rem calc(1.5rem + 8.4rem); }
-.skin-search .stats { color: #70757a; font-size: 14px; margin: .8rem 0 1.4rem; }
-.skin-search .r { margin-bottom: 1.8rem; }
-.skin-search .cite { display: flex; align-items: center; gap: .6rem; font-size: 14px; color: #202124; }
-.skin-search .cite .path { color: #4d5156; }
-.skin-search .fav { width: 26px; height: 26px; border-radius: 50%; background: #f1ede4; border: 1px solid #e3ddd0; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #7a4b2a; }
-.skin-search .r h3 { font-size: 20px; font-weight: normal; margin: .25rem 0 .15rem; line-height: 1.3; }
-.skin-search .r h3 a { color: #3b2a7a; } .skin-search .r h3 a:visited { color: #6b3f1d; }
-.skin-search .r p { margin: 0; color: #4d5156; font-size: 14px; }
-.skin-search .r .sdate { color: #70757a; }
-.skin-search .cached { margin-top: .2rem !important; font-size: 13px !important; }
-.skin-search .paa { border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb; margin: 0 0 1.8rem; padding-bottom: .4rem; }
-.skin-search .paa h3 { font-size: 20px; font-weight: normal; margin: .8rem 0 .4rem; }
-.skin-search .paa details { border-bottom: 1px solid #ebebeb; padding: .8rem 0; }
-.skin-search .paa details:last-child { border: 0; }
-.skin-search .paa summary { cursor: pointer; font-size: 16px; }
-.skin-search .paa p { color: #4d5156; font-size: 14px; }
-.skin-search .dym { font-size: 18px; color: #d93025; margin: 0 0 1.4rem; }
-.skin-search .dym a { color: #1a0dab; }
-.skin-search .answer { border: 1px solid #dadce0; border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1.6rem; font-size: 15px; }
-.skin-search .none p, .skin-search .none li { font-size: 15px; }
-.skin-search .pager { text-align: center; margin: 2rem 0; }
-.skin-search .pl { font-size: 2rem; color: #7a4b2a; font-family: "Century Gothic", Futura, Arial, sans-serif; }
-.skin-search .pager a { display: inline-block; text-align: center; color: #c08b2c; }
-.skin-search .pager a.on { color: #9c3d24; }
-.skin-search .pager small { display: block; font-size: 13px; color: #3b5b2a; }
-.skin-search .tip { border: 1px solid #dadce0; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
-.skin-search .contact-form button { background: #7a4b2a; color: #fff; border: 0; border-radius: 4px; padding: .5rem .9rem; cursor: pointer; }
+/* Spore: an early-2000s search engine. Arial, blue underlined links, a green address line. */
+body.skin-search { background: #fff; color: #000; font: 13px/1.35 Arial, Helvetica, sans-serif; }
+.skin-search #bar { background: #fff; color: #666; border-color: #ccc; }
+.skin-search a { color: #00c; }
+.skin-search a:visited { color: #551a8b; }
+.skin-search .lg b { font: bold 1em/1 "Book Antiqua", Palatino, Georgia, "Times New Roman", serif; letter-spacing: -.03em; text-shadow: .03em .04em 0 rgba(0,0,0,.25); }
+.skin-search .c1 { color: #7a4b2a; } .skin-search .c2 { color: #4f7a1f; } .skin-search .c3 { color: #c08b2c; } .skin-search .c4 { color: #a03a22; }
+.skin-search .home { min-height: calc(100vh - 8rem); display: flex; flex-direction: column; align-items: center; padding: 0 1rem; }
+.skin-search h1.logo { font-size: clamp(3.5rem, 12vw, 5.5rem); margin: 8vh 0 1rem; line-height: 1; }
+.skin-search .htabs { margin: 0 0 .35rem; font-size: 13px; }
+.skin-search .htabs b { color: #000; }
+.skin-search .home .htabs { text-align: center; }
+.skin-search .boxrow { position: relative; display: flex; justify-content: center; }
+.skin-search .boxrow .side { position: absolute; left: calc(50% + min(17rem, 44vw)); top: -2px; font-size: 11px; line-height: 1.3; white-space: nowrap; text-align: left; }
+.skin-search form.sb input[name=q] { font: 16px Arial, sans-serif; padding: 2px 3px; width: min(30rem, 86vw); border: 1px solid #7f9db9; border-top-color: #555; }
+.skin-search .btns { text-align: center; margin: .8rem 0; }
+.skin-search button { font: 13px Arial, sans-serif; padding: 2px 8px; background: #ece9d8; border: 2px outset #fff; cursor: pointer; }
+.skin-search button:active { border-style: inset; }
+.skin-search .langs { font-size: 13px; }
+.skin-search .hp { font-size: 13px; margin-top: 2rem; }
+.skin-search .sfoot { text-align: center; font-size: 12px; padding: 1.5rem 1rem 2rem; }
+.skin-search .sfoot p { margin: .4rem 0; }
+.skin-search .sfoot .copy { color: #666; font-size: 11px; }
+.skin-search .shead { display: flex; align-items: flex-end; gap: 1.2rem; padding: .8rem 1rem .4rem; flex-wrap: wrap; }
+.skin-search .logo.sm { font-size: 2.4rem; text-decoration: none; }
+.skin-search .stats { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; background: #e5ecf9; border-top: 1px solid #3366cc; padding: 2px 1rem; font-size: 13px; }
+.skin-search .stats span { font-size: 12px; }
+.skin-search .body { max-width: 42rem; padding: .8rem 1rem 2rem; }
+.skin-search .r { margin-bottom: 1rem; }
+.skin-search .r h3 { font-size: 16px; font-weight: normal; margin: 0; }
+.skin-search .snip { font-size: 13px; }
+.skin-search .snip .st { color: #666; font-size: 11px; }
+.skin-search .url { color: #008000; font-size: 12px; }
+.skin-search .url a { color: #77c; }
+.skin-search .r.rotted h3 a { color: #999; }
+.skin-search .spons { background: #fff8dd; padding: .4rem .6rem; margin: 0 0 1.2rem; font-size: 13px; }
+.skin-search .spons .lab { float: right; color: #666; font-size: 11px; }
+.skin-search .spons h3 { font-size: 15px; font-weight: normal; margin: 0; }
+.skin-search .dym { font-size: 15px; color: #c00; margin: 0 0 1rem; }
+.skin-search .dym a { color: #00c; }
+.skin-search .answer { margin: 0 0 1.2rem; font-size: 13px; border-left: 3px solid #3366cc; padding-left: .6rem; }
+.skin-search .none p, .skin-search .none li { font-size: 13px; }
+.skin-search .related { font-size: 13px; margin: 1.5rem 0; }
+.skin-search .pager { text-align: center; margin: 1.5rem 0; }
+.skin-search .pl { font-size: 13px; }
+.skin-search .pager a { display: inline-block; text-align: center; font: bold 26px "Book Antiqua", Georgia, serif; color: #c08b2c; text-decoration: none; }
+.skin-search .pager a.on { color: #a03a22; }
+.skin-search .pager a.nx { font: bold 13px Arial, sans-serif; color: #00c; text-decoration: underline; }
+.skin-search .pager small { display: block; font: 12px Arial, sans-serif; color: #00c; text-decoration: underline; }
+.skin-search .pager a.on small { color: #a03a22; text-decoration: none; }
+.skin-search .bottom { background: #e5ecf9; padding: .6rem; text-align: center; margin-top: 1rem; }
+.skin-search .tip { border: 1px solid #3366cc; padding: .8rem; margin-top: 1rem; }
 .skin-search #app.roll { animation: roll 2s ease-in-out; }
 .skin-search #app.askew { transform: rotate(1deg); }
 @keyframes roll { to { transform: rotate(360deg); } }
-@media (max-width: 52rem) {
-  .skin-search .tabs, .skin-search .body { padding-left: 1.25rem; }
-}
+@media (max-width: 52rem) { .skin-search .boxrow .side { display: none; } }
 
 /* compost mode */
-body.skin-search { --hypha: rgba(93, 123, 47, .45); }
-.skin-search .r.rotted h3 a { color: #999; text-decoration: line-through; }
-
-.skin-search .spons .cite b { font-weight: bold; margin-right: .4rem; }
-.skin-search .spons { border-bottom: 1px solid #ebebeb; padding-bottom: 1.2rem; }
+body.skin-search { --hypha: rgba(79, 122, 31, .45); }

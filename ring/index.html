@@ -65,11 +65,11 @@
   var m = document.getElementById('m');
   m.insertAdjacentHTML('beforeend',
     '<p>' + esc(R.blurb) + '</p>' +
-    '<p class="nav"><a href="?go=random">random member</a> · <a href="../">myceliation</a></p>' +
-    '<h2>Members</h2><ol>' + list.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.title) + '</a></li>'; }).join('') + '</ol>' +
+    '<p class="nav">[ <a href="?go=random">Random Site</a> | <a href="#members">List Sites</a> | <a href="#join">Join</a> | <a href="../">Ring Home</a> ]</p>' +
+    '<h2 id="members">Member sites</h2><p>This ring has ' + list.length + ' sites. They are listed in ring order; <i>next</i> on any site leads to the one below it.</p><ol>' + list.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.title) + '</a></li>'; }).join('') + '</ol>' +
     '<h2 id="join">Join</h2><p>' + esc(R.join) + '</p>' +
     '<p><a href="' + esc(HUB.site.repo) + '/issues/new?title=' + encodeURIComponent('[ring request] ') + '&body=' + encodeURIComponent('Address:\nOne sentence about the site:\n') + '">Request to join</a></p>' +
-    '<h2>What it looks like on a member\'s site</h2>' +
+    '<h2>What the banner looks like on a member\'s site</h2>' +
     '<div class="neighbor" aria-label="Example of a member site"><div class="chrome">Address <span>http://example.neocities.org/</span></div><div class="pg">' +
     '<h3>~ A Member\'s Homepage ~</h3><p style="text-align:center">This box is an example, not a real member. It shows the ring banner at the foot of someone else\'s page, ' +
     'the way webring banners have sat since the 1990s.</p><p style="text-align:center"><a href="#">my collection</a> | <a href="#">my links</a> | <a href="#">guestbook</a></p>' +
@@ -81,7 +81,8 @@
     }).join('') + '</div>' +
     '<p>Or use plain links, which work without JavaScript:</p>' +
     '<pre>&lt;a href="https://myceliation.github.io/ring/?go=prev&amp;from=YOUR_URL"&gt;← prev&lt;/a&gt;\n&lt;a href="https://myceliation.github.io/ring/"&gt;the mycelial ring&lt;/a&gt;\n&lt;a href="https://myceliation.github.io/ring/?go=next&amp;from=YOUR_URL"&gt;next →&lt;/a&gt;</pre>' +
-    '<p>The widget and the links carry no tracking. The ring is one list in one file, <a href="../data/hub.json">hub.json</a>, under the Viral Public License. Copy it and start your own.</p>');
+    '<p>The banner and the links carry no tracking and no advertising. The whole ring is one list in one file, <a href="../data/hub.json">hub.json</a>, under the Viral Public License. You may copy it and start your own ring.</p>' +
+    '<p class="nav">This ring is maintained by <a href="../">myceliation</a>. Last updated ' + HUB.site.updated + '.</p>');
 })();
 </script>
 </body>

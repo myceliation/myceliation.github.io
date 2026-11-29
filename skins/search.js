@@ -1,43 +1,49 @@
-/* Spore: a search engine parody that searches only this site's data. */
+/* Spore: a search engine parody, set around 2003. It searches only this site's data.
+   Register: the terse interface copy of early-2000s search pages. Results list a title,
+   a snippet and a green address line; no cards, no favicons, no "people also ask". */
 MYC.register('search', {
   label: 'spore',
   title: 'Spore Search',
-  rotChars: '\u00bf?\u2026\u00b7',
+  docTitle: 'Spore',
+  rotChars: '¿?…·',
   rot: function (app, M) {
-    var rs = app.querySelectorAll('.r:not(.rotted)');
+    var rs = app.querySelectorAll('.r:not(.rotted):not(.spons)');
     if (rs.length) {
       var r = M.pick(Array.prototype.slice.call(rs));
       r.classList.add('rotted');
-      var p = r.querySelector('p');
-      if (p) p.textContent = 'In response to a decomposition request, this result has been removed from Spore.';
+      var p = r.querySelector('.snip');
+      if (p) p.textContent = 'In response to a complaint we received under the Decomposition Act, we have removed this result from this page.';
     }
-    var st = app.querySelector('.stats');
-    if (st) st.textContent = st.textContent.replace(/About (\d+)/, function (m, n) { return 'About ' + Math.max(0, n - 1); });
   },
-  docTitle: 'Spore',
   render: function (app, H, M) {
     var e = M.esc;
     var LOGO = '<span class="lg"><b class="c1">S</b><b class="c2">p</b><b class="c3">o</b><b class="c4">r</b><b class="c1">e</b></span>';
-    var TABS = [['all', 'All'], ['map', 'Maps'], ['archive', 'Archives'], ['database', 'Databases'], ['tool', 'Tools'], ['writing', 'Writing'], ['site', 'Elsewhere']];
+    var TABS = [['all', 'Web'], ['map', 'Maps'], ['archive', 'Archives'], ['database', 'Databases'], ['tool', 'Tools'], ['writing', 'Writing'], ['site', 'Directory']];
     var tab = 'all', page = 0, PER = 8;
+
+    function tabs(cls) {
+      return '<p class="' + cls + '">' + TABS.map(function (t) {
+        return t[0] === tab ? '<b>' + t[1] + '</b>' : '<a href="#" data-tab="' + t[0] + '">' + t[1] + '</a>';
+      }).join('&nbsp;&nbsp;&nbsp; ') + '&nbsp;&nbsp;&nbsp; <a href="#" data-q="tag:abandoned places">more&nbsp;»</a></p>';
+    }
 
     function home() {
       app.innerHTML =
         '<div class="home">' +
-        '<div class="toplinks"><a href="#" data-q="tag:abandoned places">Maps</a> <a href="#" data-q="archive">Archives</a> <span class="apps" title="Apps">⋮⋮⋮</span></div>' +
         '<h1 class="logo">' + LOGO + '</h1>' +
-        '<form class="sb" role="search"><input name="q" aria-label="Search" autocomplete="off" autofocus placeholder="Search the mycelium">' +
+        '<form class="sb" role="search">' + tabs('htabs') +
+        '<div class="boxrow"><input name="q" aria-label="Search" autocomplete="off" autofocus size="41" maxlength="2048">' +
+        '<span class="side"><a href="#" data-q="how search works">Advanced Search</a><br><a href="#" data-q="privacy">Preferences</a><br><a href="#" data-q="latin">Language Tools</a></span></div>' +
         '<div class="btns"><button type="submit">Spore Search</button> <button type="button" class="lucky">I\'m Feeling Saprotrophic</button></div></form>' +
-        '<p class="langs">Spore offered in: <a href="#" data-q="latin">Latina</a> <a href="#" data-q="hyphal">Hyphal</a> <a href="#" data-q="plain text">Plain text</a></p>' +
-        '<p class="doodle">Today\'s doodle: <a href="#" data-fortune>' + e(M.fortune()) + '</a></p>' +
+        '<p class="langs">Spore offered in: <a href="#" data-q="latin">Latina</a> <a href="#" data-q="hyphal">Hyphal</a></p>' +
+        '<p class="hp"><a href="#" data-homepage>Make Spore Your Homepage!</a></p>' +
         '</div>' + footer();
       wire();
     }
 
     function footer() {
-      return '<footer class="sfoot"><span>New Jersey, and slowly everywhere else</span><nav>' +
-        '<a href="#" data-q="about">About</a> <a href="#" data-q="advertising">Advertising</a> <a href="#" data-q="privacy">Privacy</a> ' +
-        '<a href="#" data-q="terms">Terms</a> <a href="#" data-q="how search works">How Search works</a></nav></footer>';
+      return '<footer class="sfoot"><p><a href="#" data-q="advertising">Advertising&nbsp;Programs</a> - <a href="#" data-q="terms">Business Solutions</a> - ' +
+        '<a href="#" data-q="about">About Spore</a></p><p class="copy">©2026 Spore - Searching 1 web page</p></footer>';
     }
 
     function special(q) {
@@ -45,17 +51,17 @@ MYC.register('search', {
       if (l === 'recursion') { M.egg('recursion'); return '<p class="dym">Did you mean: <a href="#" data-q="recursion"><b><i>recursion</i></b></a></p>'; }
       if (l === 'do a barrel roll') { M.egg('barrel'); app.classList.add('roll'); setTimeout(function () { app.classList.remove('roll'); }, 2100); }
       if (l === 'askew' || l === 'tilt') app.classList.add('askew');
-      if (l === 'rot' || l === 'decay' || l === 'compost') M.toast('Try the Konami code for that.', 3000);
+      if (l === 'rot' || l === 'decay' || l === 'compost') M.toast('Try the Konami code.', 3000);
       var canned = {
-        'about': 'Spore indexes 1 website. It is this one. It has no crawler, no ranking model and no advertisers, and it fits in one file.',
-        'advertising': 'Spore does not sell advertising. The only sponsored result is the truth, and nobody paid for it.',
-        'privacy': 'Spore keeps nothing. Your searches stay in your browser and leave when you close the tab.',
-        'terms': 'By using Spore you agree to nothing. Everything here is under the Viral Public License.',
-        'how search works': 'Spore splits your query into words, gives 5 points for each word in a title and 1 for each word anywhere else, and sorts. That is the whole algorithm.',
+        'about': 'Spore indexes one web site. It has no crawler and no advertisers, and the whole index fits in one file.',
+        'advertising': 'Spore does not sell advertising. Sponsored Links are chosen at random from this site and nobody pays for them.',
+        'privacy': 'Spore does not keep your searches. They stay in your browser and are gone when you close the window.',
+        'terms': 'By using Spore you agree to nothing. Everything on this site is under the Viral Public License.',
+        'how search works': 'Spore splits your query into words. A word found in a title scores 5; a word found anywhere else scores 1. Results are sorted by score.',
         'hyphal': '~~~~ ~~ ~~~~~~~ ~~~ ~~~~~~ ~~ ~~~~~~~~~. (Hyphal has no vowels and is spoken through soil.)',
-        'latin': 'Quaere et invenies. Most of the results are in English anyway.'
+        'latin': 'Quaere et invenies. Most results are in English.'
       };
-      if (canned[l]) return '<div class="answer"><p>' + e(canned[l]) + '</p></div>';
+      if (canned[l]) return '<p class="answer">' + e(canned[l]) + '</p>';
       return '';
     }
 
@@ -70,7 +76,7 @@ MYC.register('search', {
         if (tab === 'site') return it.type !== 'work';
         return it.type === 'work' && it.kind === tab;
       });
-      var secs = ((performance.now() - t0) / 1000).toFixed(4);
+      var secs = ((performance.now() - t0) / 1000 + .01).toFixed(2);
       var top = special(q);
       var pages = Math.max(1, Math.ceil(filtered.length / PER));
       if (page >= pages) page = 0;
@@ -84,42 +90,34 @@ MYC.register('search', {
         });
         return s;
       }
-      var paa = '';
-      var withMore = filtered.filter(function (it) { return it.more; }).slice(0, 3);
-      if (withMore.length && page === 0) {
-        paa = '<div class="paa"><h3>People also ask</h3>' + withMore.map(function (it) {
-          return '<details><summary>What is ' + e(it.title) + '?</summary><p>' + e(it.blurb) + ' ' + e(it.more) + '</p></details>';
-        }).join('') + '</div>';
-      }
-      var rows = shown.map(function (it, i) {
-        var host = it.url ? M.host(it.url) : 'no address yet';
-        var path = it.url ? it.url.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '').split('/').filter(Boolean).join(' › ') : '';
-        var html = '<div class="r"><div class="cite"><span class="fav">' + e((it.title[0] || '?').toUpperCase()) + '</span><span>' + e(host) +
-          (path ? ' <span class="path">› ' + e(path) + '</span>' : '') + '</span></div>' +
-          '<h3>' + M.a(it.url, it.title) + '</h3>' +
-          '<p>' + (it.status !== 'outside' && it.status !== 'elsewhere' ? '<span class="sdate">' + e(it.status) + ' — </span>' : '') + hl(it.blurb) + '</p>' +
-          (it.url ? '<p class="cached"><a href="' + e(M.wayback(it.url)) + '">Cached</a> · <a href="#" data-q="' + e((it.tags || [])[0] ? 'tag:' + it.tags[0] : it.kind) + '">Similar</a></p>' : '') +
-          '</div>';
-        if (i === 1 && paa) html += paa;
-        return html;
+      function kb(it) { return Math.max(1, Math.round(((it.blurb || '').length + (it.more || '').length) / 60)) + 'k'; }
+      var rows = shown.map(function (it) {
+        var addr = it.url ? it.url.replace(/^https?:\/\/(www\.)?/, '') : 'no address yet';
+        return '<div class="r"><h3>' + M.a(it.url, it.title) + '</h3>' +
+          '<div class="snip">' + hl(it.blurb) + (it.status !== 'outside' && it.status !== 'elsewhere' ? ' <span class="st">[' + e(it.status) + ']</span>' : '') + '</div>' +
+          '<div class="url">' + e(addr) + ' - ' + kb(it) + (it.url ? ' - <a href="' + e(M.wayback(it.url)) + '">Cached</a> - <a href="#" data-q="' + e((it.tags || [])[0] ? 'tag:' + it.tags[0] : it.kind) + '">Similar&nbsp;pages</a>' : '') + '</div></div>';
       }).join('');
-      if (shown.length === 1 && paa) rows += paa;
       var none = !filtered.length ?
         '<div class="none"><p>Your search - <b>' + e(q) + '</b> - did not match any documents.</p><p>Suggestions:</p><ul>' +
-        '<li>Make sure all words are spelled correctly.</li><li>Try one of these instead: ' +
-        M.tagCounts().slice(0, 10).map(function (t) { return '<a href="#" data-q="tag:' + e(t.tag) + '">' + e(t.tag) + '</a>'; }).join(', ') +
-        '.</li><li>Consider that it may not exist yet. <a href="#contact" data-tip>Tell myceliation it should.</a></li></ul></div>' : '';
-      var pager = pages > 1 ? '<nav class="pager"><span class="pl">Sp' + Array.apply(null, Array(pages)).map(function (_, i) {
+        '<li>Make sure all words are spelled correctly.</li><li>Try different keywords.</li><li>Try more general keywords.</li>' +
+        '<li>Try one of these: ' + M.tagCounts().slice(0, 8).map(function (t) { return '<a href="#" data-q="tag:' + e(t.tag) + '">' + e(t.tag) + '</a>'; }).join(', ') + '.</li>' +
+        '<li><a href="#contact" data-tip>Suggest a site</a> for the index.</li></ul></div>' : '';
+      var related = filtered.length && page === 0 ? '<p class="related">Searches related to: <b>' + e(q) + '</b><br>' +
+        M.tagCounts().filter(function (t) { return filtered.some(function (it) { return (it.tags || []).indexOf(t.tag) >= 0; }); }).slice(0, 6)
+          .map(function (t) { return '<a href="#" data-q="tag:' + e(t.tag) + '">' + e(t.tag) + '</a>'; }).join('&nbsp;&nbsp; ') + '</p>' : '';
+      var pager = pages > 1 ? '<nav class="pager"><span class="pl">Result&nbsp;Page:&nbsp; Sp' + Array.apply(null, Array(pages)).map(function (_, i) {
         return '<a href="#" data-page="' + i + '"' + (i === page ? ' class="on"' : '') + '>o<small>' + (i + 1) + '</small></a>';
-      }).join('') + 're</span></nav>' : '';
+      }).join('') + 're' + (page + 1 < pages ? ' <a href="#" data-page="' + (page + 1) + '" class="nx">Next</a>' : '') + '</span></nav>' : '';
 
       app.innerHTML =
         '<div class="serp"><header class="shead"><a href="#" class="logo sm" data-home>' + LOGO + '</a>' +
-        '<form class="sb sm" role="search"><input name="q" aria-label="Search" value="' + e(q) + '" autocomplete="off"><button type="submit" aria-label="Search">⌕</button></form></header>' +
-        '<nav class="tabs">' + TABS.map(function (t) { return '<a href="#" data-tab="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>' +
-        '<div class="body"><p class="stats">About ' + filtered.length + ' result' + (filtered.length === 1 ? '' : 's') + ' (' + secs + ' seconds)</p>' +
-        top + sponsored() + rows + none + pager +
-        '<div class="tip" id="contact" hidden><h3>Suggest something for the index</h3>' + M.contactForm({ kind: 'tip', placeholder: q }) + '</div>' +
+        '<form class="sb sm" role="search">' + tabs('htabs') + '<input name="q" aria-label="Search" value="' + e(q) + '" autocomplete="off" size="41"> <button type="submit">Search</button></form></header>' +
+        '<div class="stats"><b>' + (tab === 'all' ? 'Web' : e(TABS.filter(function (t) { return t[0] === tab; })[0][1])) + '</b>' +
+        '<span>' + (filtered.length ? 'Results <b>' + (page * PER + 1) + '</b> - <b>' + (page * PER + shown.length) + '</b> of about <b>' + filtered.length + '</b>' : 'Results <b>0</b>') +
+        ' for <b>' + e(q) + '</b>. (<b>' + secs + '</b> seconds)</span></div>' +
+        '<div class="body">' + top + sponsored() + rows + none + related + pager +
+        '<div class="tip" id="contact" hidden><h3>Suggest a site</h3>' + M.contactForm({ kind: 'tip', placeholder: q }) + '</div>' +
+        '<form class="sb bottom" role="search"><input name="q" aria-label="Search" value="' + e(q) + '" size="41"> <button type="submit">Search</button></form>' +
         '</div></div>' + footer();
       wire(q);
     }
@@ -127,9 +125,9 @@ MYC.register('search', {
     function sponsored() {
       if (!M.adsOn() || page > 0) return '';
       var ad = M.pick(M.adsFor('search')), u = M.adHref(ad);
-      return '<div class="r spons adunit"><div class="cite"><b>Sponsored</b><span>' + e(u ? (M.host(u) || 'myceliation.github.io') : 'myceliation.github.io') + '</span></div>' +
-        '<h3>' + M.adLink(ad, ad.head.charAt(0) + ad.head.slice(1).toLowerCase()) + '</h3><p>' + e(ad.body) + ' <b>' + e(ad.cta) + '.</b></p>' +
-        '<p class="cached">Why this ad? Nobody paid for it. · <a href="#" data-q="advertising">About Spore ads</a></p></div>';
+      return '<div class="spons adunit"><span class="lab">Sponsored Link</span>' +
+        '<h3>' + M.adLink(ad, ad.head.charAt(0) + ad.head.slice(1).toLowerCase()) + '</h3><div>' + e(ad.body) + '</div>' +
+        '<div class="url">' + e(u && /^https?:/.test(u) ? u.replace(/^https?:\/\//, '') : 'myceliation.github.io') + '</div></div>';
     }
 
     function go(q) { page = 0; if (!q.trim()) home(); else results(q); }
@@ -145,14 +143,20 @@ MYC.register('search', {
         M.toast('Feeling saprotrophic. Opening ' + w.title + '.');
         setTimeout(function () { location.href = w.url; }, 900);
       });
+      var hp = app.querySelector('[data-homepage]');
+      if (hp) hp.addEventListener('click', function (ev) { ev.preventDefault(); M.toast('Drag the Spore logo onto your Home button. Then press Home.', 4000); });
       app.querySelectorAll('[data-q]').forEach(function (a) {
         a.addEventListener('click', function (ev) { ev.preventDefault(); tab = 'all'; go(a.getAttribute('data-q')); });
       });
       app.querySelectorAll('[data-tab]').forEach(function (a) {
-        a.addEventListener('click', function (ev) { ev.preventDefault(); tab = a.getAttribute('data-tab'); page = 0; results(q); });
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault(); tab = a.getAttribute('data-tab'); page = 0;
+          var box = app.querySelector('form.sb input[name=q]');
+          if (q) results(q); else { home(); if (box) app.querySelector('form.sb input[name=q]').focus(); }
+        });
       });
       app.querySelectorAll('[data-page]').forEach(function (a) {
-        a.addEventListener('click', function (ev) { ev.preventDefault(); page = +a.getAttribute('data-page'); results(q); });
+        a.addEventListener('click', function (ev) { ev.preventDefault(); page = +a.getAttribute('data-page'); results(q); window.scrollTo(0, 0); });
       });
       app.querySelectorAll('[data-home]').forEach(function (a) {
         a.addEventListener('click', function (ev) { ev.preventDefault(); tab = 'all'; home(); });

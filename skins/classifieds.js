@@ -7,7 +7,7 @@ MYC.register('classifieds', {
     if (rows.length) { var li = M.pick(Array.prototype.slice.call(rows)); li.classList.add('flagged'); li.insertAdjacentHTML('beforeend', ' <span class="flag">[flagged for removal]</span>'); }
     app.querySelectorAll('.price').forEach(function (p) { if (Math.random() < .3) p.textContent = '$-0'; });
   },
-  docTitle: 'myceliaslist: new jersey classifieds for decomposers',
+  docTitle: 'myceliaslist: classifieds for decomposers',
   render: function (app, H, M) {
     var e = M.esc;
     var live = function (w) { return w.status === 'live' || w.status === 'archived'; };
@@ -19,9 +19,9 @@ MYC.register('classifieds', {
         ['lost+found', function () { return works(function (w) { return w.status === 'archived'; }); }]
       ] },
       { key: 'housing', name: 'housing', subs: [
-        ['abandoned (no utilities)', function () { return works(function (w) { return w.id === 'decay-atlas' || w.id === 'vap-archive'; }); }],
-        ['vacation rentals', function () { return [{ title: 'off-grid refuge, rated theoretically, no landlord', url: M.work('decay-atlas').url, where: 'the northeast', note: 'see refuge rating' }]; }],
-        ['housing wanted', function () { return [{ title: 'seeking: neighbors. hand-made sites only. will link back.', url: 'ring/', where: 'the small web', note: 'see the ring' }]; }]
+        ['abandoned (no utilities)', function () { return works(function (w) { return w.id === 'decay-atlas'; }); }],
+        ['vacation rentals', function () { return [{ title: 'off-grid refuge - no landlord, no utils, rated - must see', url: M.work('decay-atlas').url, where: 'all areas', note: 'see refuge rating' }]; }],
+        ['housing wanted', function () { return [{ title: 'ISO neighbors - hand-made sites only - will link back', url: 'ring/', where: 'the small web', note: 'see the ring' }]; }]
       ] },
       { key: 'free', name: 'free stuff', subs: [
         ['public domain', function () { return links(5); }],
@@ -37,10 +37,10 @@ MYC.register('classifieds', {
       { key: 'gigs', name: 'gigs', subs: [
         ['help wanted', function () {
           return [
-            { title: 'WANTED: exact locations of abandoned camps', url: null, where: 'nj', note: 'pay: credit on the map' },
-            { title: 'WANTED: dead links, found and reported', url: null, where: 'anywhere', note: 'pay: gratitude' },
-            { title: 'WANTED: better open datasets than the ones used here', url: null, where: 'online', note: 'pay: a link back' },
-            { title: 'WANTED: hand-made sites for the ring', url: 'ring/', where: 'the small web', note: 'pay: an 88×31 button' }
+            { title: 'ISO exact locations of abandoned camps - will credit on map', url: null, where: 'all areas', note: '' },
+            { title: 'ISO dead links - found & reported', url: null, where: 'anywhere', note: 'compensation: thanks' },
+            { title: 'ISO better open datasets than the ones used here', url: null, where: 'online', note: 'compensation: a link back' },
+            { title: 'ISO hand-made sites for the ring', url: 'ring/', where: 'the small web', note: 'compensation: an 88x31 button' }
           ];
         }],
         ['jobs', function () { return [{ title: 'no jobs. see gigs. see also: exit.', url: null, where: '', note: '' }]; }]
@@ -72,7 +72,7 @@ MYC.register('classifieds', {
 
     function left() {
       return '<div class="lc"><h1><a href="#" data-home>myceliaslist</a></h1>' +
-        '<p><a href="#" data-post>create a posting</a></p><p><a href="#" data-acct>my account</a></p>' +
+        '<p><a href="#" data-post>post to classifieds</a></p><p><a href="#" data-acct>my account</a></p>' +
         '<form class="srch"><input name="q" placeholder="search myceliaslist" aria-label="search myceliaslist"></form>' + cal() +
         '<ul class="lnk"><li><a href="#" data-help="help">help, faq, abuse, legal</a></li><li><a href="#" data-help="scams">avoid scams &amp; fraud</a></li>' +
         '<li><a href="#" data-help="safety">personal safety tips</a></li><li><a href="LICENSE">terms of use</a></li><li><a href="#" data-help="privacy">privacy policy</a></li>' +
@@ -84,24 +84,24 @@ MYC.register('classifieds', {
     function right() {
       return '<div class="rc"><select aria-label="language"><option>english</option><option>hyphal</option><option>latina</option></select>' +
         '<h4>nearby cl</h4><ul class="lnk">' + H.works.filter(function (w) { return w.url; }).map(function (w) {
-          return '<li>' + M.a(w.url, w.url.replace(/^https?:\/\/myceliation\.github\.io\/?/, '').replace(/\/$/, '') || 'home') + '</li>';
+          return '<li>' + M.a(w.url, (w.url.replace(/^https?:\/\/myceliation\.github\.io\/?/, '').replace(/^https?:\/\/(www\.)?/, '').split(/[./]/)[0]) || 'home') + '</li>';
         }).join('') + '</ul><h4>us cities</h4><ul class="lnk"><li><a href="#" data-help="cities">all of them, eventually</a></li></ul>' +
         '<h4>take a copy</h4><ul class="lnk">' + Object.keys(M.exportMeta).map(function (k) { return '<li><a href="#" data-export="' + k + '">' + k + '</a></li>'; }).join('') + '</ul></div>';
     }
 
     var HELP = {
       help: 'myceliaslist is a list. it is not a marketplace. nothing here is for sale and every price is $0.',
-      scams: 'avoid scams: never pay for anything listed here. it is all free. anyone asking for money is not us.',
+      scams: 'avoid scams: never pay for anything listed here. it is all free. anyone asking for money is not us. deal locally, with people you can see.',
       safety: 'personal safety: some places in the decay atlas are private or unsafe. check a place before you go. a map is a record, not an invitation.',
       privacy: 'privacy policy: we collect nothing. this page has no cookies, no analytics and no account system.',
-      about: 'myceliaslist is one of several views of myceliation. same data, different furniture.',
-      cities: 'myceliaslist currently serves new jersey and roughly two rings of counties around it, expanding outward like a fairy ring.',
-      acct: 'you do not have an account. nobody does. that is the feature.'
+      about: 'myceliaslist is one of several views of myceliation. the listings are the same in all of them.',
+      cities: 'myceliaslist serves all areas. it spreads outward like a fairy ring.',
+      acct: 'you do not have an account. nobody does.'
     };
 
     function home(msg) {
       app.innerHTML = '<div class="cl">' + left() + '<div class="cc">' +
-        '<div class="loc"><b>new jersey</b> <span>and surrounding counties</span></div>' + (msg ? '<p class="msg">' + e(msg) + '</p>' : '') +
+        '<div class="loc"><b>all areas</b></div>' + (msg ? '<p class="msg">' + e(msg) + '</p>' : '') +
         '<div class="grid">' + CATS.map(function (c) {
           return '<div class="cat"><h2><a href="#" data-cat="' + c.key + '">' + e(c.name) + '</a></h2><ul class="' + (c.subs.length > 6 ? 'two' : '') + '">' +
             c.subs.map(function (s, i) { return '<li><a href="#" data-cat="' + c.key + '" data-i="' + i + '">' + e(s[0]) + '</a></li>'; }).join('') + '</ul></div>';
@@ -112,7 +112,7 @@ MYC.register('classifieds', {
     function listing(title, rows) {
       var today = new Date();
       var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][today.getMonth()] + ' ' + today.getDate();
-      app.innerHTML = '<div class="cl">' + left() + '<div class="cc"><p class="crumb"><a href="#" data-home>NJ</a> &gt; ' + e(title) + '</p>' +
+      app.innerHTML = '<div class="cl">' + left() + '<div class="cc"><p class="crumb"><a href="#" data-home>all areas</a> &gt; ' + e(title) + '</p>' +
         '<p class="ct">' + rows.length + ' posting' + (rows.length === 1 ? '' : 's') + ' · sort: newest · <a href="#" data-home>back</a></p><ul class="rows">' +
         rows.map(function (r) {
           return '<li><span class="star" title="favorite">☆</span> <span class="dt">' + mo + '</span> ' + M.a(r.url, r.title) +
@@ -124,8 +124,8 @@ MYC.register('classifieds', {
     }
 
     function post() {
-      app.innerHTML = '<div class="cl">' + left() + '<div class="cc"><p class="crumb"><a href="#" data-home>NJ</a> &gt; create a posting</p>' +
-        '<h2>create a posting</h2><p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' + M.contactForm({ kind: 'tip' }) + '</div>' + right() + '</div>';
+      app.innerHTML = '<div class="cl">' + left() + '<div class="cc"><p class="crumb"><a href="#" data-home>all areas</a> &gt; post to classifieds</p>' +
+        '<h2>post to classifieds</h2><p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' + M.contactForm({ kind: 'tip' }) + '</div>' + right() + '</div>';
       wire();
     }
 

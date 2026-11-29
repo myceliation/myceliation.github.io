@@ -47,14 +47,11 @@ MYC.register('desktop', {
       } },
       bin: { title: 'Compost Bin', icon: 'bin', w: 520, body: function () {
         var list = H.works.filter(function (w) { return w.status === 'archived' || w.status === 'workshop'; });
-        return '<div class="tb"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div><div class="pane"><p>These items are archived or unpublished. ' +
-          'They are not deleted. Nothing here is deleted. It is digested.</p>' + workRows(list) +
+        return '<div class="tb"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div><div class="pane"><p>These items have been archived or are not yet published. Items in the Compost Bin are not deleted. They are decomposed.</p>' + workRows(list) +
           '<p><button data-empty>Empty Compost Bin</button></p></div>';
       } },
-      readme: { title: 'README.TXT - Notepad', icon: 'note', w: 520, body: function () {
-        return '<div class="tb"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div><textarea class="np" spellcheck="false">' +
-          e(H.site.name.toUpperCase() + '\r\n' + H.site.tagline + '\r\n\r\n' + H.site.about + '\r\n\r\nLICENSE: ' + H.site.license.name + '\r\n' + H.site.license.summary +
-            '\r\n\r\nThis file can be edited. Your edits will not be saved. That is how it was in 1998 too.') + '</textarea>';
+      readme: { title: 'README.TXT - Notepad', icon: 'note', w: 560, body: function () {
+        return '<div class="tb"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div><textarea class="np" spellcheck="false">' + e(readme()) + '</textarea>';
       } },
       log: { title: 'LOG.TXT - Notepad', icon: 'note', w: 480, body: function () {
         return '<div class="tb"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div><textarea class="np" spellcheck="false" readonly>' +
@@ -64,7 +61,7 @@ MYC.register('desktop', {
         return '<div class="pane"><p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' + M.contactForm() + '</div>';
       } },
       brief: { title: 'My Briefcase', icon: 'case', w: 420, body: function () {
-        return '<div class="pane"><p>Take a copy of everything listed on this desktop. Keep it on another disk.</p><ul class="exp">' +
+        return '<div class="pane"><p>To keep a copy of this desktop on another disk, click a file below.</p><ul class="exp">' +
           Object.keys(M.exportMeta).map(function (k) { return '<li><a href="#" data-export="' + k + '">' + ICON.note + e(M.exportMeta[k][0]) + '</a></li>'; }).join('') +
           '</ul><p><a href="' + e(M.saveUrl(H.site.url)) + '">Save this site to the Wayback Machine</a></p></div>';
       } },
@@ -81,10 +78,10 @@ MYC.register('desktop', {
         '<label>Voice <select class="rv-v"></select></label><label>Speed <input type="range" class="rv-r" min="0.3" max="3" step="0.05" value="0.9"></label>' +
         '<label>Pitch <input type="range" class="rv-p" min="0" max="2" step="0.05" value="0.5"></label>' +
         '<p class="btnrow"><button data-say>Speak</button> <button data-hush>Stop</button></p>' +
-        '<p class="small">This preview speaks with the voices installed on your own computer. The full Retrovox, with Applio voice conversion, is still in the workshop.</p></div>';
+        '<p class="small">Note: This preview uses the voices installed on your computer. The full version of Retrovox, with Applio voice conversion, is not yet available.</p></div>';
     }, init: function (w) {
       var sel = w.querySelector('.rv-v'), synth = window.speechSynthesis;
-      if (!synth) { w.querySelector('.rv').innerHTML = '<p>This computer has no speech engine. In 1998, neither did most of them.</p>'; return; }
+      if (!synth) { w.querySelector('.rv').innerHTML = '<p>Retrovox cannot find a speech engine on this computer.</p>'; return; }
       function fill() {
         var vs = synth.getVoices();
         sel.innerHTML = vs.map(function (v, i) { return '<option value="' + i + '">' + e(v.name) + ' (' + e(v.lang) + ')</option>'; }).join('') || '<option>Default voice</option>';
@@ -100,7 +97,7 @@ MYC.register('desktop', {
       w.querySelector('[data-hush]').onclick = function () { synth.cancel(); };
     } };
     APPS.run = { title: 'Run', icon: 'run', w: 360, body: function () {
-      return '<div class="pane msgbox"><div class="mi">' + ICON.run + '</div><p>Type the name of a program, folder, document or view, and Saprophyte will open it for you.</p></div>' +
+      return '<div class="pane msgbox"><div class="mi">' + ICON.run + '</div><p>Type the name of a program, folder, document, or view, and Saprophyte will open it for you.</p></div>' +
         '<form class="runf"><label>Open: <input class="runi" autocomplete="off" spellcheck="false"></label><p class="btnrow"><button type="submit">OK</button> <button type="button" data-close>Cancel</button></p></form>';
     }, init: function (w) {
       var f = w.querySelector('.runf'), inp = w.querySelector('.runi');
@@ -112,15 +109,45 @@ MYC.register('desktop', {
         if (!v) return;
         if (VIRUSES[v]) return infect(v);
         if (v === 'notepad') return open('readme');
-        if (v === 'winver' || v === 'ver') return alertBox('About Saprophyte', 'Saprophyte 98, version 0.9 (soil). This product is licensed to: everyone. Physical memory available: as much as rots.');
+        if (v === 'winver' || v === 'ver') return alertBox('About Saprophyte', 'Saprophyte 98, version 4.10.1998 (soil). This product is licensed to: Everyone. Physical memory available to Saprophyte: as much as rots.');
         if (v === 'compost') return M.toggleCompost();
         if (v === 'iexplore' || v === 'ad' || v === 'ads') return popAd(true);
         if (APPS[v]) return open(v);
         if (M.skins[v] && (!M.skins[v].hidden || M.store.get('unlocked', false))) return M.setView(v);
         var wk = M.work(v); if (wk) return open('prop', wk);
-        alertBox(v, 'Cannot find \'' + v + '\'. Make sure you typed the name correctly, and then try again. Or try: cordyceps, semiogen, rhizome, retrovox, winver.');
+        alertBox(v, 'Cannot find the file \'' + v + '\' (or one of its components). Make sure the path and filename are correct and that all required libraries are available.');
       };
     } };
+    function wrap(t, n) {
+      var out = [], line = '';
+      String(t).split(' ').forEach(function (w) { if ((line + ' ' + w).trim().length > n) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+      if (line) out.push(line);
+      return out.join('\r\n');
+    }
+    function readme() {
+      var rule = Array(73).join('-'), nl = '\r\n';
+      var live = H.works.filter(function (w) { return w.status === 'live'; });
+      return ['              MYCELIATION README.TXT', '              Saprophyte 98 Edition', '              ' + M.date(H.site.updated), '', '(c) Copyleft. All rights reversed.', rule, '',
+        'How to Use This Document', '------------------------',
+        wrap('To view README.TXT on screen in Notepad, maximize the Notepad window. To print README.TXT, click the File menu, and then click Print.', 72), '',
+        'CONTENTS', '', '1. ABOUT MYCELIATION', '2. PROGRAMS ON THIS DESKTOP', '3. PUBLISHED WORKS', '4. KNOWN ISSUES', '5. LICENSE', rule, '',
+        '1. ABOUT MYCELIATION', '', wrap(H.site.about, 72), '', rule, '',
+        '2. PROGRAMS ON THIS DESKTOP', '',
+        'My Works               Published works and works in progress.',
+        'Network Neighborhood   Other sites this one depends on.',
+        'Compost Bin            Archived and unpublished works.',
+        'Outbox                 Send a tip, a source, or a correction.',
+        'My Briefcase           Save a copy of this desktop to your disk.',
+        'Webring                Visit other sites in the mycelial ring.',
+        'Retrovox               Read text aloud.', '', rule, '',
+        '3. PUBLISHED WORKS', ''].concat(live.map(function (w) { return wrap(w.title + ' (' + (M.href(w) || '') + ')', 72); }))
+        .concat(['', rule, '', '4. KNOWN ISSUES', '',
+          wrap('- Emptying the Compost Bin may affect the whole planet. Save your work first.', 72),
+          wrap('- Some programs may be colonized by fungi. This is expected behavior.', 72),
+          wrap('- To turn off pop-up advertisements, click Start, click Settings, and then clear the Show pop-up ads check box.', 72),
+          wrap('- Changes you make to this file are not saved.', 72), '', rule, '',
+          '5. LICENSE', '', wrap(H.site.license.name + '. ' + H.site.license.summary, 72), '']).join(nl);
+    }
     var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'fortune'];
 
     function open(key, extra) {
@@ -317,12 +344,12 @@ MYC.register('desktop', {
 
     /* ---------- fungal viruses: a random chance on every visit, or Run… by name ---------- */
     var VIRUSES = {
-      cordyceps: { file: 'CORDYCEPS.EXE', msg: 'CORDYCEPS.EXE has colonized your desktop. Your programs are now fruiting bodies. They will keep working, mostly, and they will spread.', run: function () {
+      cordyceps: { file: 'CORDYCEPS.EXE', msg: 'Virus found: CORDYCEPS.EXE. Location: C:\\WINDOWS\\DESKTOP. Action taken: none. Programs on your desktop are now fruiting bodies. They will continue to work.', run: function () {
         app.querySelectorAll('.desk > .icons .ic').forEach(function (ic, i) {
           T(function () { ic.insertAdjacentHTML('afterbegin', '<span class="sprout">' + ICON.shroom + '</span>'); }, i * 350);
         });
       } },
-      semiogen: { file: 'SEMIOGEN.VXD', msg: 'SEMIOGEN.VXD is generating new signs out of old ones. The icons now mean something else. Nobody decided what.', run: function () {
+      semiogen: { file: 'SEMIOGEN.VXD', msg: 'Virus found: SEMIOGEN.VXD. Location: C:\\WINDOWS\\SYSTEM. Action taken: none. The names of your icons are being replaced with new words. The new words do not mean anything yet.', run: function () {
         var labels = app.querySelectorAll('.desk > .icons .ic span'), syl = [];
         labels.forEach(function (l) { (l.textContent.match(/[^aeiou\s]*[aeiou]+/gi) || []).forEach(function (x) { syl.push(x.toLowerCase()); }); });
         var k = 0, id = setInterval(function () {
@@ -334,7 +361,7 @@ MYC.register('desktop', {
         }, 600);
         M.timers.push(id);
       } },
-      rhizome: { file: 'RHIZOME.SYS', msg: 'RHIZOME.SYS has no beginning and no end. It is always in the middle of something, and now it is in the middle of your desktop.', run: function () { M.startHyphae(); } }
+      rhizome: { file: 'RHIZOME.SYS', msg: 'Virus found: RHIZOME.SYS. Location: everywhere. Action taken: none. This file has no beginning and no end, so it cannot be removed.', run: function () { M.startHyphae(); } }
     };
     function infect(name) {
       var v = VIRUSES[name];
@@ -345,7 +372,7 @@ MYC.register('desktop', {
       APPS.virus = { title: v.file, icon: 'spore', w: 380, body: function () {
         return '<div class="pane msgbox"><div class="mi">' + ICON.spore + '</div><p>' + e(v.msg) + '</p></div><p class="btnrow"><button data-close>Let it grow</button> <button data-quarantine>Quarantine</button></p>';
       }, init: function (w) {
-        w.querySelector('[data-quarantine]').onclick = function () { close(w); alertBox('Quarantine', 'Quarantine failed. The quarantine folder is now also colonized. Reload the view to start clean, or do not.'); };
+        w.querySelector('[data-quarantine]').onclick = function () { close(w); alertBox('Quarantine', 'Saprophyte cannot move this file to the Quarantine folder. The Quarantine folder is also infected.'); };
       } };
       open('virus');
       v.run();

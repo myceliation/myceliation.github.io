@@ -462,7 +462,12 @@
 
   M.boot = function () {
     var params = new URL(location.href).searchParams;
-    M.setView(params.get('view') || 'plain', false);
+    var start = params.get('view');
+    if (!start || !M.skins[start]) {
+      var pool = M.order.filter(function (n) { return !M.skins[n].hidden; });
+      start = pool[Math.floor(Math.random() * pool.length)];
+    }
+    M.setView(start, false);
     if (params.get('egg') === 'source') M.egg('source');
     if (params.get('compost') === '1') M.toggleCompost(true);
     if (!store.get('visited', false)) { store.set('visited', true); }

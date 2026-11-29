@@ -1,6 +1,6 @@
 # myceliation.github.io
 
-The central index for myceliation: maps, archives, databases, tools and writing, in one list that can be read through ten different views. It is also the hub of a small webring and a place to leave tips, sources and guestbook entries.
+The central index for myceliation: maps, archives, databases, tools and writing, in one list that can be read through eleven different views. The site opens in a random view; `?view=<name>` opens a particular one. It is also the hub of a small webring and a place to leave tips, sources and guestbook entries.
 
 Live at <https://myceliation.github.io/>.
 
@@ -10,8 +10,9 @@ Every view renders the same file, `data/hub.json`. Switch views with the bar at 
 
 | View | Name in the bar | What it is |
 |---|---|---|
-| `plain` | plain | The default. An early-web directory with four sort orders. |
+| `plain` | plain | A bare academic homepage, with three sort orders. |
 | `search` | spore | A search engine parody. Searches titles, descriptions and tags. Supports `tag:<tag>`. |
+| `gwern` | sidenotes | A long-form essay page with sidenotes, link icons, hover popups and a confidence for each work. |
 | `encyclopedia` | mycopedia | An encyclopedia article about the site, one article per work, a talk page and recent changes. |
 | `classifieds` | myceliaslist | A classified-ads parody. Every price is $0. |
 | `desktop` | saprophyte 98 | A desktop with draggable windows, a Start menu and a compost bin. |
@@ -37,6 +38,10 @@ Every view renders the same file, `data/hub.json`. Switch views with the bar at 
 
 There are no trackers, cookies, analytics, frameworks or third-party requests. The only browser storage is `localStorage`, for per-visitor conveniences: last sort order, terminal history, desktop wallpaper, which views have been seen, and easter eggs found.
 
+## Writing
+
+Each view's copy follows the writing standards of the period it parodies. The table is in AGENTS.md.
+
 ## Editing
 
 1. Edit `data/hub.json`. Works, outside links, accounts, ring members, log entries and fortunes all live there.
@@ -48,7 +53,7 @@ If Python is not installed, skip step 2. The GitHub Action runs the build after 
 ### Things to fill in
 
 - `site.contact.text` and, optionally, `site.contact.email` in `data/hub.json`.
-- `url` for Toroidal Scrabble and YouTube Graveyard, which are live but whose addresses are not recorded.
+- `url` for YouTube Graveyard, once it is finished.
 - `repo` addresses marked in the works list were inferred from project names and should be checked: `ethno`, `things`, `shows`, `stremio-addon`, `human-musculoskeletal-database`. The first link-check run will flag any that are wrong.
 
 ### Adding a view

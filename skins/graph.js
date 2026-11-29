@@ -9,8 +9,7 @@ MYC.register('graph', {
       '<div class="gtools"><input class="gq" placeholder="highlight…" aria-label="Highlight nodes"> <button data-z="1.25" aria-label="Zoom in">+</button><button data-z="0.8" aria-label="Zoom out">−</button>' +
       '<button data-reset>reset</button> <label><input type="checkbox" class="gl" checked> links out</label> <label><input type="checkbox" class="gw" checked> workshop</label></div>' +
       '<aside class="gcard" hidden></aside>' +
-      '<div class="glegend">Each thread is a shared subject or tag. A node darkens with the number of threads that reach it; a pale node is a leaf that almost nothing touches. ' +
-      'Drag to move, scroll or pinch to zoom, click for details. <a href="#" data-view="plain">Same data as text.</a></div></div>';
+      '<div class="glegend"><b>Fig. 1.</b> Works (large), outside sources (medium) and shared tags (small), joined to six subjects. Shade is proportional to the number of connections; pale nodes have few. Drag to move; scroll or pinch to zoom; select a node for details. <a href="#" data-view="plain">The same data as a list.</a></div></div>';
     var cv = app.querySelector('canvas'), ctx = cv.getContext('2d'), card = app.querySelector('.gcard');
     var W, Hh, dpr = window.devicePixelRatio || 1;
     var view = { x: 0, y: 0, k: 1 };

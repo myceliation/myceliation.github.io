@@ -26,34 +26,36 @@ MYC.register('encyclopedia', {
         '<path d="M32 58c-2-10-1-16 0-22"/><path d="M8 34c0-14 11-24 24-24s24 10 24 24z" fill="#ddd"/><path d="M14 34c2-9 9-17 18-17M50 34c-2-9-9-17-18-17M32 10v24M20 22l6 12M44 22l-6 12"/>' +
         '<path d="M26 58c-6 2-12 2-18 0M38 58c6 2 12 2 18 0"/></g></svg></span>' +
         '<b>MYCOPEDIA</b><small>The Free Decomposition</small></a>' +
-        '<nav><h4>Navigation</h4><a href="#" data-main>Main page</a><a href="#contents">Contents</a><a href="#" data-random>Random article</a>' +
-        '<a href="#" data-article="__about">About Mycopedia</a><a href="#" data-article="__contact">Contact us</a><a href="#" data-article="__donate">Donate</a>' +
-        '<h4>Contribute</h4><a href="' + e(M.issueUrl('[edit] ', '')) + '">Help</a><a href="#" data-article="__changes">Recent changes</a><a href="' + e(M.issueUrl('[upload] ', '')) + '">Upload file</a>' +
-        '<h4>Tools</h4><a href="#" data-article="__links">What links here</a><a href="data/hub.json">Download as JSON</a><a href="#" data-export="txt">Printable version</a>' +
-        '<a href="' + e(M.saveUrl(H.site.url)) + '">Permanent link</a></nav></aside>' +
-        '<div class="main">' + appeal() + '<div class="tabs"><span class="l"><a href="#" data-main class="' + (tab === 'article' ? 'on' : '') + '">Article</a>' +
-        '<a href="#" data-article="__talk" class="' + (tab === 'talk' ? 'on' : '') + '">Talk</a></span>' +
-        '<span class="r"><a href="#" class="on">Read</a><a href="data/hub.json">View source</a><a href="#" data-article="__changes">View history</a></span></div>' +
+        '<nav><h4>navigation</h4><a href="#" data-main>Main Page</a><a href="#contents">Contents</a><a href="#" data-article="__changes">Current events</a><a href="#" data-random>Random article</a>' +
+        '<h4>interaction</h4><a href="#" data-article="__about">About Mycopedia</a><a href="ring/">Community portal</a><a href="#" data-article="__changes">Recent changes</a>' +
+        '<a href="#" data-article="__contact">Contact Mycopedia</a><a href="#" data-article="__donate">Donate to Mycopedia</a><a href="' + e(M.issueUrl('[help] ', '')) + '">Help</a></nav>' +
+        '<form class="wsearch"><h4>search</h4><input name="q" aria-label="Search Mycopedia"> <button type="submit" name="go">Go</button> <button type="submit">Search</button></form>' +
+        '<nav><h4>toolbox</h4><a href="#" data-article="__links">What links here</a><a href="' + e(M.issueUrl('[upload] ', '')) + '">Upload file</a>' +
+        '<a href="data/hub.json">Special pages</a><a href="#" data-export="txt">Printable version</a><a href="' + e(M.saveUrl(H.site.url)) + '">Permanent link</a>' +
+        '<a href="#" data-article="__cite">Cite this article</a></nav></aside>' +
+        '<div class="main">' + appeal() + '<div class="tabs">' +
+        '<a href="#" data-main class="' + (tab === 'article' ? 'on' : '') + '">article</a>' +
+        '<a href="#" data-article="__talk" class="' + (tab === 'talk' ? 'on' : '') + '">discussion</a>' +
+        '<a href="' + e(M.issueUrl('[edit] ' + title.replace(/<[^>]+>/g, ''), '')) + '">edit this page</a>' +
+        '<a href="#" data-article="__changes">history</a></div>' +
         '<article><h1>' + title + '</h1><div class="from">From Mycopedia, the free decomposition</div>' + content +
         (cats ? '<div class="cats">Categories: ' + cats.map(function (c) { return '<a href="#">' + e(c) + '</a>'; }).join(' | ') + '</div>' : '') +
-        '</article><footer class="mwfoot"><p>This page was last edited on ' + e(M.date(H.site.updated)) + '.</p>' +
-        '<p>Text is available under the Viral Public License; additional terms may not apply. By using this site, you agree to the absence of a Privacy Policy, ' +
-        'because there is nothing to agree to.</p><p><a href="#" data-article="__about">About Mycopedia</a> · <a href="#" data-article="__disclaimer">Disclaimers</a> · ' +
-        '<a href="#" data-view="plain">Plain view</a></p></footer></div></div>';
+        '</article><footer class="mwfoot"><p>This page was last modified 03:14, ' + e(M.date(H.site.updated)) + '.</p>' +
+        '<p>All text is available under the terms of the Viral Public License. (See <a href="LICENSE">Copyrights</a> for details.)</p>' +
+        '<p><a href="#" data-article="__disclaimer">Privacy policy</a> · <a href="#" data-article="__about">About Mycopedia</a> · <a href="#" data-article="__disclaimer">Disclaimers</a></p></footer></div></div>';
     }
 
     var appealClosed = false;
     function appeal() {
       if (appealClosed || !M.adsOn()) return '';
       var day = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-      return '<div class="appeal adunit" role="complementary"><button class="ax" aria-label="Close" data-appeal-close>×</button>' +
-        '<p class="ap-h">Please read: a personal appeal from the mycelium.</p>' +
-        '<p><b>To all our readers,</b> we will get straight to the point. This ' + e(day) + ' we humbly ask you <b>not</b> to donate. ' +
-        '98% of our readers don\'t give; that is the correct number. If everyone reading this gave nothing, our fundraiser would be finished already, because the goal is $0. ' +
-        'The price of your coffee is the price of your coffee. If Mycopedia is useful to you, take one minute to copy it somewhere else. Thank you.</p>' +
-        '<p class="ap-amts">' + ['$0', '$0.00', 'Nothing', '¢0'].map(function (a) { return '<button data-article="__donate">' + a + '</button>'; }).join('') +
-        '<button data-export="json">Your data</button></p>' +
-        '<p class="ap-small"><a href="#" data-appeal-close>Maybe later</a> · <a href="#" data-appeal-close>I already didn\'t donate</a></p></div>';
+      return '<div class="appeal adunit" role="complementary"><button class="ax" aria-label="Close" data-appeal-close>[hide]</button>' +
+        '<p class="ap-h">Mycopedia Forever. Our shared compost. Our shared rot. <b>Help us not protect it.</b></p>' +
+        '<div class="thermo"><div class="fill"></div><span>Fundraising drive 2026 · Goal: $0 · Raised: $0</span></div>' +
+        '<p>Mycopedia is run by nobody and paid for by no one. This ' + e(day) + ', please give nothing. ' +
+        'If Mycopedia is useful to you, copy it somewhere else instead.</p>' +
+        '<p class="ap-amts">' + ['$0', '$0.00', 'Nothing'].map(function (a) { return '<button data-article="__donate">' + a + '</button>'; }).join('') +
+        '<button data-export="json">Copy it</button></p></div>';
     }
 
     function infobox(rows, caption, img) {
@@ -83,8 +85,8 @@ MYC.register('encyclopedia', {
       var live = H.works.filter(function (w) { return w.status === 'live'; }).length;
       var content =
         '<div class="hatnote">This article is about the website. For the biological network, see <a href="https://en.wikipedia.org/wiki/Mycelium">Mycelium</a>.</div>' +
-        '<div class="ambox"><b>This article has multiple issues.</b><ul><li>It may have been written by its own subject.</li>' +
-        '<li>It relies too heavily on primary sources, because there are no others.</li><li>It is being composted. <i>(November 2026)</i></li></ul></div>' +
+        '<div class="ambox"><b>This article is an autobiography, or has been extensively edited by its subject.</b> It may need cleanup to meet Mycopedia\'s policy on <a href="#" data-article="__npov">neutral point of view</a>.</div>' +
+        '<div class="ambox ref"><b>This article does not cite any reliable, third-party sources.</b> Please help improve this article by adding citations. Unverifiable material may be challenged and composted.</div>' +
         infobox([
           ['Type of site', 'Personal index, webring hub'], ['Available in', 'English'], ['Owner', 'myceliation'],
           ['URL', '<a href="' + e(H.site.url) + '">myceliation.github.io</a>'], ['Commercial', 'No'], ['Registration', 'None'],
@@ -180,6 +182,21 @@ MYC.register('encyclopedia', {
           H.ring.members.map(function (r) { return '<li>' + M.a(r.url, r.title) + ' (webring)</li>'; }).join('') +
           '<li><i>Your site, if you <a href="ring/">join the ring</a>.</i></li></ul>');
       },
+      __npov: function () {
+        return shell('Mycopedia:Neutral point of view', 'article', '<p>All Mycopedia articles must be written from a <b>neutral point of view</b>: they represent views fairly and without bias. ' +
+          'This is hard for an encyclopedia with one subject, written by that subject. See also: <a href="#" data-article="__talk">Talk:Myceliation</a>.</p>' +
+          '<h2>Words to avoid</h2><ul><li>Peacock terms: <i>legendary, groundbreaking, stunning, vibrant</i>. State the fact instead.</li>' +
+          '<li>Weasel words: <i>some people say, it is widely believed</i>. Name who says it.</li>' +
+          '<li>Editorializing: <i>notably, interestingly, of course</i>. Let the reader decide what is interesting.</li></ul>');
+      },
+      __cite: function () {
+        var y = H.site.updated.slice(0, 4);
+        return shell('Special:Cite', 'article', '<p>Bibliographic details for <b>Myceliation</b>:</p><ul>' +
+          '<li>Page name: Myceliation</li><li>Author: Mycopedia contributors (one)</li><li>Publisher: <i>Mycopedia, The Free Decomposition</i></li>' +
+          '<li>Date of last revision: ' + e(M.date(H.site.updated)) + '</li><li>Permanent link: <a href="' + e(H.site.url) + '">' + e(H.site.url) + '</a></li></ul>' +
+          '<h2>MLA style</h2><p>"Myceliation." <i>Mycopedia, The Free Decomposition</i>. ' + e(M.date(H.site.updated)) + '. &lt;' + e(H.site.url) + '&gt;.</p>' +
+          '<h2>APA style</h2><p>Myceliation. (' + y + '). In <i>Mycopedia, The Free Decomposition</i>. Retrieved from ' + e(H.site.url) + '</p>');
+      },
       __disclaimer: function () {
         return shell('Mycopedia:General disclaimer', 'article', '<p><b>Mycopedia makes no guarantee of validity.</b> Some places in the Decay Atlas are private or unsafe. ' +
           'Edibility in Ethno is the reader\'s responsibility. A map is a record, not an invitation.</p>');
@@ -194,6 +211,15 @@ MYC.register('encyclopedia', {
       wire();
     }
     function wire() {
+      var ws = app.querySelector('form.wsearch');
+      if (ws) ws.onsubmit = function (ev) {
+        ev.preventDefault();
+        var q = ws.elements.q.value.trim().toLowerCase();
+        if (!q) return;
+        var hit = H.works.filter(function (w) { return w.title.toLowerCase() === q || w.id === q; })[0] || M.search(q).filter(function (it) { return it.type === 'work'; }).map(function (it) { return M.work(it.id); })[0];
+        if (hit) show(hit.id);
+        else { app.innerHTML = shell('Search results', 'article', '<p>There is no page titled "' + e(q) + '". You can <a href="' + e(M.issueUrl('[new page] ' + q, '')) + '">create this page</a>.</p>'); wire(); }
+      };
       app.querySelectorAll('[data-appeal-close]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); appealClosed = true; var b = app.querySelector('.appeal'); if (b) b.remove(); }); });
       var nd = app.querySelector('form.nodonate');
       if (nd) nd.onsubmit = function (ev) {

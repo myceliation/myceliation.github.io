@@ -28,7 +28,7 @@ MYC.register('homestead', {
 
     app.innerHTML =
       '<div class="hp">' +
-      '<div class="uc"><span>⚠ UNDER CONSTRUCTION ⚠</span> <small>this page is always under construction. so is everything else.</small></div>' +
+      '<div class="uc"><span>⚠ UNDER CONSTRUCTION ⚠</span> <small>this page is always under construction!! come back soon for more updates!!</small></div>' +
       '<pre class="wel">' + e(H.banners.homestead) + '</pre>' +
       '<h1 class="rainbow">to the HOMEPAGE of <u>myceliation</u>!!!</h1>' +
       '<div class="mq" aria-hidden="true"><span>*** WELCOME to my corner of the world wide web *** ' + e(H.site.tagline) + ' *** sign my guestbook!! *** ' +
@@ -38,25 +38,25 @@ MYC.register('homestead', {
       '<div class="box"><h3>~ Navigation ~</h3><ul class="nav">' +
       '<li><a href="#about">About Me</a></li><li><a href="#works">My Projects</a></li><li><a href="#links">Cool Links</a></li>' +
       '<li><a href="#ring">Webrings</a></li><li><a href="#gb">Guestbook</a></li><li><a href="#mail">E-Mail Me</a></li></ul></div>' +
-      '<div class="box center"><h3>Hit Counter</h3><div class="odo">' + digits + '</div><small>You have visited this page ' + hits + ' time' + (hits === 1 ? '' : 's') +
-      ' from this computer. (It is an honest counter. It only counts you.)</small></div>' +
-      '<div class="box center"><h3>MIDI Jukebox</h3><button class="midi">▶ play background MIDI</button><br><small>"Greensleeves" (traditional, c. 1580). Public domain. Synthesized live, no file.</small></div>' +
+      '<div class="box center"><h3>Hit Counter</h3><div class="odo">' + digits + '</div><small>You are visitor #' + hits + ' to this page!! (this counter only counts YOU, so i am not spying on you)</small></div>' +
+      '<div class="box center"><h3>MIDI Jukebox</h3><button class="midi">▶ play background MIDI</button><br><small>now playing: "Greensleeves" (traditional, c. 1580). public domain!!</small></div>' +
       '<div class="box center"><h3>Awards</h3><div class="award">★ Site of the Day ★<br><small>awarded by myself<br>' + e(M.date(H.site.updated)) + '</small></div>' +
       '<div class="award">☠ Cool Site of the Decay ☠</div></div>' +
       '<div class="box center tiny"><p>Best viewed in <b>Netscape Navigator 4.0</b><br>at 800 × 600</p><p>This page is<br><b>Y2K COMPLIANT</b></p><p><a href="LICENSE">© all rights reversed</a></p></div>' +
       '</td><td class="mcol">' +
-      '<div class="box" id="about"><h2>✧ About Me ✧</h2><p>Hi!! Welcome to my homepage. ' + e(H.site.about) + '</p>' +
-      '<p>I like: fungi, abandoned places, old maps, public domain stuff, free software, maps of everything, and things nobody else wants. ' +
-      'I made all of the stuff below myself with a text editor. Please take whatever you want!! It is under the <a href="LICENSE">Viral Public License</a> so you can.</p></div>' +
+      '<div class="box" id="about"><h2>✧ About Me ✧</h2><p>Hi!! Welcome to my homepage on the World Wide Web!! My name is <b>myceliation</b> and this is my little corner of cyberspace. ' +
+      'Here you will find all my projects, my favorite links, and lots more. Most of my stuff is about things that got left behind: abandoned places, wild food, old pictures, and books nobody owns anymore.</p>' +
+      '<p><b>Things I like:</b> mushrooms, abandoned places, old maps, public domain stuff, free software, and anything nobody else wants.</p>' +
+      '<p>I made this whole page myself in Notepad!! Feel free to take anything you want, it is all under the <a href="LICENSE">Viral Public License</a>. Just keep the license on it.</p></div>' +
       '<div class="box" id="works"><h2>✧ My Projects ✧</h2><ul class="proj">' + H.works.filter(function (w) { return w.status !== 'workshop'; }).map(function (w) {
         var tag = w.status === 'live' ? '<span class="new">NEW!</span>' : w.status === 'building' ? '<span class="uc-s">under construction</span>' : w.status === 'archived' ? '<span class="old">archived</span>' : '<span class="old">coming soon!</span>';
         return '<li>' + M.a(M.href(w), w.title) + ' ' + tag + '<br><small>' + e(w.blurb) + '</small></li>';
       }).join('') + '</ul><h3>Link to me!! Grab a button:</h3><p class="btns"><img src="img/button-88x31.svg" width="88" height="31" alt="myceliation 88x31 button"> ' +
       live.map(button).join(' ') + '</p></div>' +
-      '<div class="box" id="links"><h2>✧ Cool Links ✧</h2><p>These are my favorite sites on the whole internet:</p><ul class="cool">' +
+      '<div class="box" id="links"><h2>✧ Cool Links ✧</h2><p>These are my favorite sites on the whole World Wide Web. Check them out!!</p><ul class="cool">' +
       H.links.map(function (l) { return '<li>' + M.a(l.url, l.title) + ' — ' + e(l.blurb) + '</li>'; }).join('') + '</ul>' +
       '<p>Find me elsewhere: ' + H.elsewhere.map(function (x) { return M.a(x.url, x.title); }).join(' | ') + '</p></div>' +
-      '<div class="box" id="gb"><h2>✧ Guestbook ✧</h2><p>Please sign my guestbook!! Entries are GitHub issues, so they are public, permanent and free.</p>' +
+      '<div class="box" id="gb"><h2>✧ Guestbook ✧</h2><p>Please sign my guestbook before you go!! It only takes a minute. (Your entry will be public, so do not put anything private in it.)</p>' +
       '<p class="gbb"><a class="bigb" href="' + e(M.issueUrl('[guestbook] Hello from ', 'Name:\nWebsite:\nHow did you find this page:\nMessage:\n')) + '">✎ Sign My Guestbook</a> ' +
       '<a class="bigb" href="' + e(H.site.repo + '/issues?q=' + encodeURIComponent('[guestbook] in:title')) + '">📖 Read My Guestbook</a></p></div>' +
       '<div class="box" id="mail"><h2>✧ E-Mail Me ✧</h2><pre class="env" aria-hidden="true">  _______\n |\\     /|\n | \\   / |\n |  \\_/  |\n |_______|</pre>' +
@@ -66,8 +66,8 @@ MYC.register('homestead', {
       M.ringBanner('classic') +
       '<p><small>' + e(H.ring.join) + '</small></p></div>' +
       '<div class="bn468 adunit" aria-label="Advertisement"></div><p class="center tiny">SporeExchange banner network · <a href="ring/">get your FREE banner</a></p>' +
-      '<p class="center tiny">Take a copy of this page: ' + M.exportButtons(' | ') + '</p>' +
-      '<p class="center"><a href="#" data-view="plain">[ back to the plain view ]</a></p>' +
+      '<p class="center tiny">Last updated ' + (function (d) { var p = d.split('-'); return p[1] + '/' + p[2] + '/' + p[0].slice(2); })(H.site.updated) + '</p><p class="center tiny">Save this page to your hard drive: ' + M.exportButtons(' | ') + '</p>' +
+      '<p class="center"><a href="#" data-view="plain">&lt;&lt; back to my main page</a></p>' +
       '</div>';
 
     var BN = ['bn-a', 'bn-b', 'bn-c', 'bn-d'], bi = 0;
