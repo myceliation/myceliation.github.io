@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook: ideas and half-built projects</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #fff; color: #000; font: 17px/1.5 "Times New Roman", Times, serif; }
+  a { color: #00e; } a:visited { color: #551a8b; }
+  .page { max-width: 52em; margin: 0 auto; padding: 1.2em 1.2em 4em; }
+  h1 { font-size: 1.9em; margin: .3em 0; }
+  h2 { font-size: 1.3em; margin: 1.8em 0 .3em; border-bottom: 1px solid #000; }
+  .ctl { display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center; margin: 1em 0; font-size: .95em; }
+  select, input { font: 15px "Times New Roman", serif; }
+  ul.nb { list-style: none; padding: 0; margin: 0; }
+  ul.nb li { margin: .55em 0; display: grid; grid-template-columns: 5.6em 1fr; }
+  ul.nb li:target { background: #ffc; }
+  .st { padding-top: .2em; font: 13px/1.6 "Courier New", monospace; text-transform: uppercase; }
+  .st.built { color: #060; } .st.partial { color: #840; } .st.designed { color: #036; } .st.idea { color: #555; } .st.shelved { color: #999; text-decoration: line-through; }
+  .k { color: #555; font-size: .9em; }
+  .note { font-size: .9em; color: #333; }
+  dl.key { font-size: .92em; } dl.key dt { display: inline; font: 13px "Courier New", monospace; text-transform: uppercase; } dl.key dd { display: inline; margin: 0 1em 0 .3em; }
+  hr { border: 0; border-top: 1px solid #000; margin: 2em 0 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="note"><a href="../">myceliation</a> / notebook</p>
+<h1>Notebook</h1>
+<p>This is a register of ideas and half-built projects: things thought of, sketched, started or set aside that do not have a page of their own yet. It exists so that nothing is lost, and so that anyone who wants to build one of them can see that it was wanted. An entry that grows a page moves to the <a href="../?view=plain">main list</a>.</p>
+<dl class="key" id="key"></dl>
+
+<div class="ctl">
+  <label>Find <input id="q" type="search" size="22" placeholder="word or phrase"></label>
+  <label>Status <select id="st"><option value="">all</option></select></label>
+  <label>Phylum <select id="ph"><option value="">all</option></select></label>
+  <span id="count" class="note"></span>
+</div>
+
+<div id="out"></div>
+
+<hr>
+<p class="note">Want to take one of these on, or know that it already exists somewhere? <a id="issue" href="#">Open an issue</a> or write to <a id="mail" href="#">the address on the main page</a>. Everything here is under the Viral Public License, ideas included. <a href="../data/hub.json">Raw data</a>.</p>
+</div>
+<script src="../data/hub.js"></script>
+<script>
+(function () {
+  'use strict';
+  var H = window.HUB, N = H.notebook || [], S = H.notebook_statuses || {};
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var order = ['built', 'partial', 'designed', 'idea', 'shelved'];
+  var $ = function (id) { return document.getElementById(id); };
+  $('key').innerHTML = order.map(function (k) { return '<dt>' + k + '</dt><dd>' + esc(S[k]) + '</dd>'; }).join('');
+  order.forEach(function (k) { $('st').insertAdjacentHTML('beforeend', '<option>' + k + '</option>'); });
+  H.phyla.forEach(function (p) { $('ph').insertAdjacentHTML('beforeend', '<option value="' + p.id + '">' + esc(p.name) + '</option>'); });
+  $('issue').href = H.site.repo + '/issues/new?title=' + encodeURIComponent('[notebook] ');
+  $('mail').href = 'mailto:' + H.site.email + '?subject=' + encodeURIComponent('About the notebook');
+
+  function draw() {
+    var q = $('q').value.toLowerCase().trim(), st = $('st').value, ph = $('ph').value, n = 0, html = '';
+    H.phyla.forEach(function (p) {
+      if (ph && String(p.id) !== ph) return;
+      var rows = N.filter(function (i) {
+        if (i.phylum !== p.id) return false;
+        if (st && i.status !== st) return false;
+        if (q && (i.title + ' ' + i.blurb + ' ' + i.kind).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      }).sort(function (a, b) { return order.indexOf(a.status) - order.indexOf(b.status) || a.title.localeCompare(b.title); });
+      if (!rows.length) return;
+      n += rows.length;
+      html += '<h2 id="phylum-' + p.id + '">' + esc(p.name) + '</h2><ul class="nb">' + rows.map(function (i) {
+        return '<li id="' + esc(i.id) + '"><span class="st ' + esc(i.status) + '">' + esc(i.status) + '</span><span><b>' + esc(i.title) + '</b> <span class="k">(' + esc(i.kind) + ', ' + i.year + ')</span>. ' + esc(i.blurb) + ' <a class="k" href="#' + esc(i.id) + '" title="Link to this entry">#</a></span></li>';
+      }).join('') + '</ul>';
+    });
+    $('out').innerHTML = html || '<p>Nothing matches.</p>';
+    $('count').textContent = n + ' of ' + N.length + ' entries';
+  }
+  ['q', 'st', 'ph'].forEach(function (id) { $(id).addEventListener('input', draw); });
+  draw();
+  if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

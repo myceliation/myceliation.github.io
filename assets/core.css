@@ -52,3 +52,12 @@ body.compost #app { filter: sepia(.45) saturate(.8); transition: filter 4s; }
 
 #hyphae { position: fixed; inset: 0; pointer-events: none; z-index: 8000; mix-blend-mode: var(--hypha-blend, multiply); }
 body { --hypha: rgba(110, 80, 45, .5); }
+
+/* holiday mode */
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 7600; }
+body.holiday::before, body.holiday::after { content: ""; position: fixed; left: 0; right: 0; pointer-events: none; z-index: 7500;
+  background-image: var(--santa); background-repeat: repeat-x; animation: santas 40s linear infinite; }
+body.holiday::before { top: var(--bar, 30px); height: 20px; background-size: 52px 20px; }
+body.holiday::after { bottom: 0; height: 36px; background-size: 17px 36px; animation-direction: reverse; }
+@keyframes santas { to { background-position: 520px 0; } }
+.bar-hol a { text-decoration: none; }

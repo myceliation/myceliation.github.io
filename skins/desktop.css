@@ -138,3 +138,34 @@ body.skin-desktop { --hypha: rgba(236, 226, 196, .75); --hypha-blend: normal; }
   background: radial-gradient(circle, #fff 0 13%, #888 13% 15%, transparent 15%), conic-gradient(#5aa0e8, #6a8f3a, #e8c35a, #b33, #8f7aa8, #5aa0e8); color: #fff; font: 900 13px/1.15 "Arial Black", Arial, sans-serif; text-shadow: 1px 1px 2px #000; }
 .skin-desktop .ad-cd .disc span { background: rgba(0,0,0,.35); padding: 2px 4px; }
 .skin-desktop .ad-cd .small { color: #777; }
+
+/* snow globe, desktop buddy */
+.skin-desktop .sg { text-align: center; background: #c0c0c0; border: 0; }
+.skin-desktop .sg canvas { cursor: grab; max-width: 100%; }
+.skin-desktop .jukebox { display: grid; gap: .4rem; }
+.skin-desktop .jukebox select { width: 100%; font: 12px Tahoma, sans-serif; }
+.skin-desktop .elf { position: absolute; right: 24px; bottom: 12px; z-index: 8000; display: flex; flex-direction: column; align-items: flex-end; }
+.skin-desktop .elf .bubble { display: none; max-width: 260px; background: #ffffe1; border: 1px solid #000; border-radius: 10px; padding: .5rem .7rem; margin-bottom: 8px; position: relative; font: 12px Tahoma, sans-serif; box-shadow: 2px 2px 0 rgba(0,0,0,.3); }
+.skin-desktop .elf.open .bubble { display: block; }
+.skin-desktop .elf .bubble::after { content: ""; position: absolute; right: 38px; bottom: -9px; border: 9px solid transparent; border-bottom: 0; border-top-color: #000; }
+.skin-desktop .elf .opts { display: grid; gap: 3px; margin: .4rem 0 0; }
+.skin-desktop .elf .opts button { min-width: 0; text-align: left; padding: 2px 6px; }
+.skin-desktop .body3d { position: relative; width: 90px; height: 120px; cursor: pointer; animation: elfbob 2.2s ease-in-out infinite; filter: drop-shadow(3px 5px 2px rgba(0,0,0,.35)); }
+.skin-desktop .body3d i { position: absolute; display: block; }
+.skin-desktop .body3d .torso { left: 20px; top: 62px; width: 50px; height: 52px; border-radius: 40% 40% 30% 30%; background: radial-gradient(circle at 35% 30%, #7ddc5c, #2f7d1f 70%, #1b4d12); }
+.skin-desktop .body3d .head { left: 22px; top: 26px; width: 46px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe2c6, #e9a97c 70%, #b9784f); }
+.skin-desktop .body3d .hat { left: 18px; top: -6px; width: 0; height: 0; border-left: 27px solid transparent; border-right: 27px solid transparent; border-bottom: 40px solid #c8102e; transform: rotate(-12deg); }
+.skin-desktop .body3d .bell { left: 8px; top: -10px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8c0, #e8c35a 60%, #8a6a10); }
+.skin-desktop .body3d .eye { top: 40px; width: 7px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #fff 0 20%, #111 30%); animation: blink3d 4s infinite; }
+.skin-desktop .body3d .eye.l { left: 34px; } .skin-desktop .body3d .eye.r { left: 49px; }
+.skin-desktop .body3d .grin { left: 34px; top: 54px; width: 22px; height: 9px; border-radius: 0 0 50% 50%; background: #7a1f1f; border-top: 2px solid #fff; }
+@keyframes elfbob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes blink3d { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+body.holiday.skin-desktop .elf .bubble { border-color: #c8102e; }
+
+/* animated GIFs */
+.skin-desktop .loosegif { position: absolute; z-index: 1; image-rendering: pixelated; }
+.skin-desktop .gifdir { max-height: 380px; overflow: auto; background: #fff; }
+.skin-desktop .gifdir h4 { margin: .5em 0 .2em; font: bold 11px Tahoma, sans-serif; border-bottom: 1px solid #808080; }
+.skin-desktop .gifrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+.skin-desktop .gifrow img { background: #fff; }

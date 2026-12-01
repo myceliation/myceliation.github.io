@@ -1,0 +1,41 @@
+/* Letterbog: slate-blue film diary with three earth-toned dots. */
+body.skin-films { background: #14181c; color: #9ab; font: 14px/1.5 "Graphik", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.skin-films #bar { background: #14181c; color: #678; border-color: #2c3440; }
+.skin-films a { color: #def; text-decoration: none; }
+.skin-films .lb { max-width: 950px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+.skin-films .top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #2c3440; flex-wrap: wrap; gap: .5rem; }
+.skin-films .logo { color: #fff; font: bold 22px "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; display: flex; align-items: center; gap: 4px; }
+.skin-films .logo i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.skin-films .d1 { background: #c08b2c; } .skin-films .d2 { background: #6a8f3a; } .skin-films .d3 { background: #7a4b2a; margin-right: 8px; }
+.skin-films .top nav a { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: bold; margin-left: 1.2rem; color: #9ab; }
+.skin-films .top nav a.on, .skin-films .top nav a:hover { color: #fff; }
+.skin-films .prof { display: flex; align-items: center; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid #2c3440; flex-wrap: wrap; }
+.skin-films .av { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9a676, #6b3f1d); color: #fff; display: flex; align-items: center; justify-content: center; font: bold 30px Georgia, serif; }
+.skin-films .prof h1 { color: #fff; margin: 0; font-size: 26px; }
+.skin-films .prof p { margin: .2rem 0 0; max-width: 32rem; }
+.skin-films .cnt { margin-left: auto; text-align: center; padding: 0 .6rem; border-left: 1px solid #2c3440; }
+.skin-films .cnt + .cnt { margin-left: 0; }
+.skin-films .cnt b { display: block; color: #fff; font-size: 20px; }
+.skin-films .cnt span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.skin-films h2 { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: #9ab; border-bottom: 1px solid #2c3440; padding-bottom: .3rem; margin: 2rem 0 1rem; font-weight: normal; }
+.skin-films .favs, .skin-films .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.skin-films .poster { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 2 / 3; padding: .7rem; border-radius: 4px; border: 1px solid rgba(255,255,255,.15);
+  background: linear-gradient(160deg, hsl(var(--h) 45% 40%), hsl(calc(var(--h) + 40) 50% 12%)); box-shadow: 0 2px 8px rgba(0,0,0,.6); transition: outline .1s; }
+.skin-films .poster:hover { outline: 3px solid #6a8f3a; }
+.skin-films .pt { color: #fff; font: bold 15px/1.15 Georgia, "Times New Roman", serif; }
+.skin-films .poster.big .pt { font-size: 18px; }
+.skin-films .py, .skin-films .pd { font-size: 11px; color: rgba(255,255,255,.75); }
+.skin-films .stars { display: flex; gap: 2px; margin-top: .3rem; cursor: pointer; }
+.skin-films .stars i { font-style: normal; color: #456; font-size: 16px; }
+.skin-films .stars i.on { color: #6a8f3a; }
+.skin-films .scene { margin: 0; padding: 1rem 1.2rem; border-left: 3px solid #c08b2c; background: #1c2228; color: #def; font: italic 18px Georgia, serif; }
+.skin-films .scene p { margin: 0 0 .3rem; }
+.skin-films .scene cite { font: 12px "Helvetica Neue", Arial, sans-serif; color: #9ab; }
+.skin-films .note { color: #789; }
+.skin-films .diary { width: 100%; border-collapse: collapse; }
+.skin-films .diary td { border-bottom: 1px solid #2c3440; padding: .4rem; }
+.skin-films footer { margin-top: 3rem; font-size: 12px; color: #567; }
+@media (max-width: 40rem) { .skin-films .favs, .skin-films .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .skin-films .cnt { margin-left: 0; } }
+
+/* compost mode */
+body.skin-films { --hypha: rgba(192, 139, 44, .35); --hypha-blend: screen; }

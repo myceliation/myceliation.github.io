@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genogram builder</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #fff; color: #000; font: 15px/1.45 "Times New Roman", Times, serif; }
+  a { color: #00e; } a:visited { color: #551a8b; }
+  header { padding: .8em 1.2em .4em; border-bottom: 1px solid #000; }
+  header h1 { font-size: 1.6em; margin: 0; }
+  header p { margin: .2em 0; }
+  .wrap { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 90px); }
+  aside { border-right: 1px solid #000; padding: .6em .9em 2em; overflow: auto; font-size: 14px; }
+  aside h2 { font-size: 1.05em; margin: 1em 0 .3em; border-bottom: 1px solid #999; }
+  form { display: grid; gap: .3em; }
+  label { display: grid; grid-template-columns: 6.5em 1fr; align-items: center; gap: .3em; }
+  input, select, button { font: 14px "Times New Roman", serif; }
+  button { cursor: pointer; }
+  ul.items { list-style: none; padding: 0; margin: .3em 0; max-height: 9em; overflow: auto; border: 1px solid #ccc; }
+  ul.items li { display: flex; justify-content: space-between; gap: .4em; padding: .1em .3em; border-bottom: 1px dotted #ccc; font-size: 13px; }
+  ul.items li button { font-size: 11px; padding: 0 .3em; }
+  main { position: relative; overflow: auto; background: #fff; }
+  svg#g { display: block; min-width: 900px; min-height: 640px; width: 100%; height: 100%; touch-action: none; }
+  .tools { position: sticky; top: 0; display: flex; gap: .4em; flex-wrap: wrap; padding: .4em .6em; background: #f4f4f4; border-bottom: 1px solid #ccc; z-index: 2; font-size: 13px; }
+  .legend { font-size: 12px; }
+  .legend svg { vertical-align: middle; }
+  .note { font-size: 12px; color: #444; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid #000; } }
+  @media print { aside, .tools, header p { display: none; } .wrap { display: block; } }
+</style>
+</head>
+<body>
+<header><h1>Genogram builder</h1>
+<p>A family diagram that shows people, partnerships, children and emotional relationships across generations, using the symbols in McGoldrick, Gerson and Petry, <i>Genograms: Assessment and Treatment</i> (3rd ed., W. W. Norton, 2008). Everything stays in this browser until you export it. <a href="../">myceliation</a></p></header>
+<div class="wrap">
+<aside>
+  <h2>1. People</h2>
+  <form id="fPerson">
+    <label>Name <input name="name" required></label>
+    <label>Sex <select name="sex"><option value="m">male (square)</option><option value="f">female (circle)</option><option value="o">other (diamond)</option><option value="u">unknown (?)</option></select></label>
+    <label>Born <input name="born" placeholder="year"></label>
+    <label>Died <input name="died" placeholder="year, if dead"></label>
+    <label>Generation <input name="gen" type="number" value="1" min="0" max="9"></label>
+    <label>Index person <input name="index" type="checkbox"></label>
+    <button>Add person</button>
+  </form>
+  <ul class="items" id="lPeople"></ul>
+
+  <h2>2. Partnerships</h2>
+  <form id="fUnion">
+    <label>Partner <select name="a" class="pp"></select></label>
+    <label>Partner <select name="b" class="pp"></select></label>
+    <label>Type <select name="type"><option>married</option><option>cohabiting</option><option>engaged</option><option>separated</option><option>divorced</option></select></label>
+    <button>Add partnership</button>
+  </form>
+  <ul class="items" id="lUnions"></ul>
+
+  <h2>3. Children</h2>
+  <form id="fChild">
+    <label>Of <select name="union" class="uu"></select></label>
+    <label>Child <select name="child" class="pp"></select></label>
+    <label>Kind <select name="kind"><option>biological</option><option>adopted</option><option>foster</option></select></label>
+    <button>Add child</button>
+  </form>
+  <ul class="items" id="lChildren"></ul>
+
+  <h2>4. Emotional relationships</h2>
+  <form id="fTie">
+    <label>Between <select name="a" class="pp"></select></label>
+    <label>And <select name="b" class="pp"></select></label>
+    <label>Type <select name="type"><option>close</option><option>fused</option><option>distant</option><option>conflict</option><option>hostile</option><option>cutoff</option></select></label>
+    <button>Add relationship</button>
+  </form>
+  <ul class="items" id="lTies"></ul>
+
+  <h2>Legend</h2>
+  <div class="legend" id="legend"></div>
+  <p class="note">Drag people to arrange them. Lines follow. Generation sets the starting row only.</p>
+</aside>
+<main>
+  <div class="tools"><button id="bSvg">Export SVG</button><button id="bJson">Export data</button><label style="display:inline-flex;gap:.3em">Import <input type="file" id="fImport" accept=".json,application/json"></label>
+    <button id="bSample">Load an example</button><button id="bClear">Clear</button><button onclick="print()">Print</button></div>
+  <svg id="g" xmlns="http://www.w3.org/2000/svg"></svg>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'myc.genogram', S = 22, NS = 'http://www.w3.org/2000/svg';
+  var D = load() || { people: [], unions: [], children: [], ties: [], next: 1 };
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function P(id) { return D.people.filter(function (p) { return p.id === id; })[0]; }
+  function U(id) { return D.unions.filter(function (u) { return u.id === id; })[0]; }
+  var svg = document.getElementById('g');
+
+  function symbol(p) {
+    var x = p.x, y = p.y, s = '', dead = p.died !== '' && p.died != null;
+    var st = 'fill="#fff" stroke="#000" stroke-width="2"';
+    if (p.sex === 'm') s = '<rect x="' + (x - S) + '" y="' + (y - S) + '" width="' + 2 * S + '" height="' + 2 * S + '" ' + st + '/>';
+    else if (p.sex === 'f') s = '<circle cx="' + x + '" cy="' + y + '" r="' + S + '" ' + st + '/>';
+    else s = '<path d="M' + x + ' ' + (y - S - 4) + 'L' + (x + S + 4) + ' ' + y + 'L' + x + ' ' + (y + S + 4) + 'L' + (x - S - 4) + ' ' + y + 'Z" ' + st + '/>';
+    if (p.index) {
+      if (p.sex === 'm') s += '<rect x="' + (x - S - 5) + '" y="' + (y - S - 5) + '" width="' + (2 * S + 10) + '" height="' + (2 * S + 10) + '" fill="none" stroke="#000"/>';
+      else if (p.sex === 'f') s += '<circle cx="' + x + '" cy="' + y + '" r="' + (S + 5) + '" fill="none" stroke="#000"/>';
+      else s += '<path d="M' + x + ' ' + (y - S - 10) + 'L' + (x + S + 10) + ' ' + y + 'L' + x + ' ' + (y + S + 10) + 'L' + (x - S - 10) + ' ' + y + 'Z" fill="none" stroke="#000"/>';
+    }
+    if (p.sex === 'u') s += '<text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" font-size="20" font-family="Times New Roman">?</text>';
+    if (dead) s += '<path d="M' + (x - S) + ' ' + (y - S) + 'L' + (x + S) + ' ' + (y + S) + 'M' + (x + S) + ' ' + (y - S) + 'L' + (x - S) + ' ' + (y + S) + '" stroke="#000" stroke-width="2"/>';
+    var age = (p.born && p.died) ? (+p.died - +p.born) : (p.born ? (new Date().getFullYear() - +p.born) : '');
+    if (age !== '' && !isNaN(age)) s += '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="14" font-family="Times New Roman">' + (p.sex === 'u' ? '' : age) + '</text>';
+    s += '<text x="' + x + '" y="' + (y + S + 18) + '" text-anchor="middle" font-size="13" font-family="Times New Roman">' + esc(p.name) + '</text>';
+    var yrs = (p.born || '') + (p.died ? '–' + p.died : (p.born ? '–' : ''));
+    if (yrs) s += '<text x="' + x + '" y="' + (y + S + 33) + '" text-anchor="middle" font-size="11" fill="#444" font-family="Times New Roman">' + esc(yrs) + '</text>';
+    return '<g class="person" data-id="' + p.id + '" style="cursor:move">' + s + '</g>';
+  }
+  function unionLine(u) {
+    var a = P(u.a), b = P(u.b); if (!a || !b) return '';
+    var y = Math.max(a.y, b.y) + S + 40, dash = u.type === 'cohabiting' ? ' stroke-dasharray="8 5"' : u.type === 'engaged' ? ' stroke-dasharray="2 4"' : '';
+    var s = '<path d="M' + a.x + ' ' + (a.y + S) + 'V' + y + 'H' + b.x + 'V' + (b.y + S) + '" fill="none" stroke="#000" stroke-width="2"' + dash + '/>';
+    var mx = (a.x + b.x) / 2;
+    if (u.type === 'separated' || u.type === 'divorced') s += '<path d="M' + (mx - 6) + ' ' + (y + 10) + 'L' + (mx + 2) + ' ' + (y - 10) + '" stroke="#000" stroke-width="2"/>';
+    if (u.type === 'divorced') s += '<path d="M' + (mx + 4) + ' ' + (y + 10) + 'L' + (mx + 12) + ' ' + (y - 10) + '" stroke="#000" stroke-width="2"/>';
+    var kids = D.children.filter(function (c) { return c.union === u.id; }).map(function (c) { return { c: c, p: P(c.child) }; }).filter(function (k) { return k.p; });
+    if (kids.length) {
+      var top = Math.min.apply(null, kids.map(function (k) { return k.p.y; })) - S - 30;
+      var xs = kids.map(function (k) { return k.p.x; }).concat([mx]);
+      s += '<path d="M' + mx + ' ' + y + 'V' + top + '" stroke="#000" stroke-width="2"/>';
+      s += '<path d="M' + Math.min.apply(null, xs) + ' ' + top + 'H' + Math.max.apply(null, xs) + '" stroke="#000" stroke-width="2"/>';
+      kids.forEach(function (k) {
+        var dsh = k.c.kind === 'adopted' ? ' stroke-dasharray="8 5"' : k.c.kind === 'foster' ? ' stroke-dasharray="2 4"' : '';
+        s += '<path d="M' + k.p.x + ' ' + top + 'V' + (k.p.y - S) + '" stroke="#000" stroke-width="2"' + dsh + '/>';
+      });
+    }
+    return s;
+  }
+  function tieLine(t) {
+    var a = P(t.a), b = P(t.b); if (!a || !b) return '';
+    var dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    var x1 = a.x + ux * (S + 8), y1 = a.y + uy * (S + 8), x2 = b.x - ux * (S + 8), y2 = b.y - uy * (S + 8), s = '';
+    function line(o, extra) { return '<path d="M' + (x1 + nx * o) + ' ' + (y1 + ny * o) + 'L' + (x2 + nx * o) + ' ' + (y2 + ny * o) + '" stroke="#2a5d9a" stroke-width="1.6" fill="none"' + (extra || '') + '/>'; }
+    if (t.type === 'close') s = line(-3) + line(3);
+    else if (t.type === 'fused') s = line(-5) + line(0) + line(5);
+    else if (t.type === 'distant') s = line(0, ' stroke-dasharray="3 5"');
+    else if (t.type === 'conflict' || t.type === 'hostile') {
+      var d = 'M' + x1 + ' ' + y1, n = Math.max(4, Math.floor((L - 2 * S - 16) / 10));
+      for (var i = 1; i <= n; i++) { var f = i / n, z = (i % 2 ? 6 : -6); d += 'L' + (x1 + (x2 - x1) * f + nx * z) + ' ' + (y1 + (y2 - y1) * f + ny * z); }
+      s = '<path d="' + d + '" stroke="' + (t.type === 'hostile' ? '#b00' : '#2a5d9a') + '" stroke-width="1.6" fill="none"/>';
+      if (t.type === 'hostile') s += line(-9) + line(9);
+    } else if (t.type === 'cutoff') {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      s = '<path d="M' + x1 + ' ' + y1 + 'L' + (mx - ux * 8) + ' ' + (my - uy * 8) + 'M' + (mx + ux * 8) + ' ' + (my + uy * 8) + 'L' + x2 + ' ' + y2 + '" stroke="#2a5d9a" stroke-width="1.6"/>' +
+        '<path d="M' + (mx - ux * 8 + nx * 9) + ' ' + (my - uy * 8 + ny * 9) + 'L' + (mx - ux * 8 - nx * 9) + ' ' + (my - uy * 8 - ny * 9) + 'M' + (mx + ux * 8 + nx * 9) + ' ' + (my + uy * 8 + ny * 9) + 'L' + (mx + ux * 8 - nx * 9) + ' ' + (my + uy * 8 - ny * 9) + '" stroke="#2a5d9a" stroke-width="1.6"/>';
+    }
+    return s;
+  }
+  function draw() {
+    var maxX = 900, maxY = 640;
+    D.people.forEach(function (p) { maxX = Math.max(maxX, p.x + 120); maxY = Math.max(maxY, p.y + 120); });
+    svg.setAttribute('viewBox', '0 0 ' + maxX + ' ' + maxY); svg.style.minWidth = maxX + 'px'; svg.style.minHeight = maxY + 'px';
+    svg.innerHTML = '<rect width="100%" height="100%" fill="#fff"/>' + D.ties.map(tieLine).join('') + D.unions.map(unionLine).join('') + D.people.map(symbol).join('') +
+      (D.people.length ? '' : '<text x="40" y="60" font-size="16" font-family="Times New Roman" fill="#666">Add people on the left, or load the example.</text>');
+    lists(); save();
+  }
+  function lists() {
+    var opts = D.people.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+    document.querySelectorAll('select.pp').forEach(function (s) { var v = s.value; s.innerHTML = opts; if (v) s.value = v; });
+    document.querySelectorAll('select.uu').forEach(function (s) { s.innerHTML = D.unions.map(function (u) { var a = P(u.a), b = P(u.b); return '<option value="' + u.id + '">' + esc((a ? a.name : '?') + ' & ' + (b ? b.name : '?')) + '</option>'; }).join(''); });
+    function li(list, el, label, kind) {
+      document.getElementById(el).innerHTML = list.map(function (x) { return '<li><span>' + label(x) + '</span><button data-del="' + kind + '" data-id="' + x.id + '">delete</button></li>'; }).join('');
+    }
+    li(D.people, 'lPeople', function (p) { return esc(p.name) + (p.index ? ' (index)' : ''); }, 'people');
+    li(D.unions, 'lUnions', function (u) { return esc((P(u.a) || {}).name + ' & ' + (P(u.b) || {}).name + ', ' + u.type); }, 'unions');
+    li(D.children, 'lChildren', function (c) { return esc((P(c.child) || {}).name + ', ' + c.kind); }, 'children');
+    li(D.ties, 'lTies', function (t) { return esc((P(t.a) || {}).name + ' – ' + (P(t.b) || {}).name + ', ' + t.type); }, 'ties');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del]'); if (!b) return;
+    var kind = b.getAttribute('data-del'), id = +b.getAttribute('data-id');
+    D[kind] = D[kind].filter(function (x) { return x.id !== id; });
+    if (kind === 'people') { D.unions = D.unions.filter(function (u) { return u.a !== id && u.b !== id; }); D.children = D.children.filter(function (c) { return c.child !== id; }); D.ties = D.ties.filter(function (t) { return t.a !== id && t.b !== id; }); }
+    if (kind === 'unions') D.children = D.children.filter(function (c) { return c.union !== id; });
+    draw();
+  });
+  function addPerson(o) {
+    var gen = +o.gen || 0, row = D.people.filter(function (p) { return p.gen === gen; }).length;
+    var p = { id: D.next++, name: o.name, sex: o.sex, born: o.born || '', died: o.died || '', gen: gen, index: !!o.index, x: 90 + row * 120, y: 80 + gen * 170 };
+    if (p.index) D.people.forEach(function (q) { q.index = false; });
+    D.people.push(p); return p;
+  }
+  document.getElementById('fPerson').onsubmit = function (e) { e.preventDefault(); var f = e.target; addPerson({ name: f.name.value, sex: f.sex.value, born: f.born.value, died: f.died.value, gen: f.gen.value, index: f.index.checked }); f.name.value = ''; f.born.value = ''; f.died.value = ''; f.index.checked = false; draw(); };
+  document.getElementById('fUnion').onsubmit = function (e) { e.preventDefault(); var f = e.target; if (f.a.value === f.b.value) return; D.unions.push({ id: D.next++, a: +f.a.value, b: +f.b.value, type: f.type.value }); draw(); };
+  document.getElementById('fChild').onsubmit = function (e) { e.preventDefault(); var f = e.target; if (!f.union.value) return; D.children.push({ id: D.next++, union: +f.union.value, child: +f.child.value, kind: f.kind.value }); draw(); };
+  document.getElementById('fTie').onsubmit = function (e) { e.preventDefault(); var f = e.target; if (f.a.value === f.b.value) return; D.ties.push({ id: D.next++, a: +f.a.value, b: +f.b.value, type: f.type.value }); draw(); };
+
+  var drag = null;
+  function pt(e) { var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return { x: (e.clientX - r.left) * vb.width / r.width, y: (e.clientY - r.top) * vb.height / r.height }; }
+  svg.addEventListener('pointerdown', function (e) { var g = e.target.closest('.person'); if (!g) return; drag = P(+g.getAttribute('data-id')); svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', function (e) { if (!drag) return; var p = pt(e); drag.x = Math.round(p.x / 10) * 10; drag.y = Math.round(p.y / 10) * 10; draw(); });
+  svg.addEventListener('pointerup', function () { drag = null; });
+
+  function download(name, text, type) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  document.getElementById('bSvg').onclick = function () { download('genogram.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), 'image/svg+xml'); };
+  document.getElementById('bJson').onclick = function () { download('genogram.json', JSON.stringify(D, null, 1), 'application/json'); };
+  document.getElementById('fImport').onchange = function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (t) { try { D = JSON.parse(t); draw(); } catch (x) { alert('That file is not genogram data.'); } }); };
+  document.getElementById('bClear').onclick = function () { if (confirm('Clear the whole genogram? Export it first if you want to keep it.')) { D = { people: [], unions: [], children: [], ties: [], next: 1 }; draw(); } };
+  document.getElementById('bSample').onclick = function () {
+    D = { people: [], unions: [], children: [], ties: [], next: 1 };
+    var g1 = addPerson({ name: 'Grandfather', sex: 'm', born: 1931, died: 2004, gen: 0 }), g2 = addPerson({ name: 'Grandmother', sex: 'f', born: 1934, gen: 0 });
+    var f = addPerson({ name: 'Father', sex: 'm', born: 1960, gen: 1 }), m = addPerson({ name: 'Mother', sex: 'f', born: 1962, gen: 1 }), a = addPerson({ name: 'Aunt', sex: 'f', born: 1965, gen: 1 });
+    var i = addPerson({ name: 'Index', sex: 'u', born: 1999, gen: 2, index: true }), s = addPerson({ name: 'Sister', sex: 'f', born: 2002, gen: 2 });
+    f.x = 90; m.x = 260; a.x = 420; g1.x = 170; g2.x = 340; i.x = 120; s.x = 240;
+    D.unions.push({ id: D.next++, a: g1.id, b: g2.id, type: 'married' });
+    D.unions.push({ id: D.next++, a: f.id, b: m.id, type: 'divorced' });
+    D.children.push({ id: D.next++, union: D.unions[0].id, child: f.id, kind: 'biological' }, { id: D.next++, union: D.unions[0].id, child: a.id, kind: 'biological' });
+    D.children.push({ id: D.next++, union: D.unions[1].id, child: i.id, kind: 'biological' }, { id: D.next++, union: D.unions[1].id, child: s.id, kind: 'adopted' });
+    D.ties.push({ id: D.next++, a: i.id, b: s.id, type: 'close' }, { id: D.next++, a: f.id, b: a.id, type: 'cutoff' }, { id: D.next++, a: m.id, b: g2.id, type: 'conflict' });
+    draw();
+  };
+  var LEG = [['male', '<rect x="4" y="4" width="16" height="16" fill="#fff" stroke="#000" stroke-width="1.5"/>'], ['female', '<circle cx="12" cy="12" r="8" fill="#fff" stroke="#000" stroke-width="1.5"/>'],
+    ['dead', '<rect x="4" y="4" width="16" height="16" fill="#fff" stroke="#000"/><path d="M4 4L20 20M20 4L4 20" stroke="#000"/>'],
+    ['married', '<path d="M2 12H46" stroke="#000" stroke-width="2"/>'], ['cohabiting', '<path d="M2 12H46" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>'],
+    ['divorced', '<path d="M2 12H46M20 18L24 6M26 18L30 6" stroke="#000" stroke-width="2"/>'], ['close', '<path d="M2 9H46M2 15H46" stroke="#2a5d9a" stroke-width="1.5"/>'],
+    ['conflict', '<path d="M2 12L8 6L14 18L20 6L26 18L32 6L38 18L46 12" stroke="#2a5d9a" stroke-width="1.5" fill="none"/>'],
+    ['cutoff', '<path d="M2 12H18M30 12H46M18 4V20M30 4V20" stroke="#2a5d9a" stroke-width="1.5"/>'], ['distant', '<path d="M2 12H46" stroke="#2a5d9a" stroke-width="1.5" stroke-dasharray="3 5"/>']];
+  document.getElementById('legend').innerHTML = LEG.map(function (l) { return '<div><svg width="48" height="24">' + l[1] + '</svg> ' + l[0] + '</div>'; }).join('');
+  draw();
+})();
+</script>
+</body>
+</html>

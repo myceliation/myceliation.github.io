@@ -13,26 +13,159 @@ License: Viral Public License. Copyleft (ɔ) All Rights Reversed. Use, copy and 
 - [Decay Atlas](https://myceliation.github.io/vap/) [live] An interactive map of abandoned, closed, ruined, demolished and contaminated places.
 - [Pinacotheca of Babel](https://myceliation.github.io/babel/) [live] A universal image archive after Jonathan Basile's Babel Image Archives: every possible picture, shelved and searchable.
 - [Coolshows Atlas](https://myceliation.github.io/shows/) [live] A map and calendar of DIY shows, drawn from coolshows.life and venue calendars.
-- [Ethno](https://myceliation.github.io/ethno/) [building] A regional index of forageable and usable organisms, minerals and fossils, built from open data and period sources.
-- [Things](https://myceliation.github.io/things/) [building] A map, list and calendar of clubs, classes, festivals, collections and volunteer programs.
-- [Mycelium (Stremio add-on)](https://mycelium.myceliation.workers.dev/) [live] A Stremio add-on with a library, named lists and shelves, a shareable page of loved and watched titles, and thousands of microgenres.
-- [Miku & Friends]((no public address)) [building] A multilingual audiobook narrator that reads text in a plain synthetic voice, then converts the voice to Hatsune Miku and friends with RVC.
-- [Retrovox]((no public address)) [building] A workbench for the synthetic voices of early desktop computers, with fine speed and pitch control and voice conversion through Applio.
-- [Human Musculoskeletal Database](https://github.com/myceliation/human-musculoskeletal-database) [live] A plain-text and CSV compendium of 313 muscles and 58 tendons, written to be read by people and by language models.
-- [Toroidal Scrabble](https://myceliation.github.io/toroidal-scrabble/) [live] Scrabble on a board whose edges wrap around to connect, so the board has no corners and no edge.
+- [Ethno](https://github.com/myceliation/ethno) [building] An open database and offline app of the plants, fungi, animals, minerals, rocks and fossils of a region: what people have used each for, who recorded the use, how reliable the record is, and what can harm you.
+- [Things](https://myceliation.github.io/things/) [live] A map, list and calendar of clubs, classes, meetups, talks, festivals and volunteer programs: things to join, not places to visit.
+- [Mycelium (Stremio add-on)](https://mycelium.myceliation.workers.dev/) [live] A free hosted Stremio add-on with a library, watched list, shelves and named lists, a shareable page of loved and watched titles, and 533 microgenres.
+- Retrovox (no public address) [building] A voice tool built on Applio. A base voice reads the text and RVC converts it to Hatsune Miku, Kasane Teto and friends, in many languages; IVONA Brian and Microsoft Sam ride along as voices of their own.
+- [Human Musculoskeletal Database](https://github.com/myceliation/human_muscles.csv) [live] A plain-text and CSV compendium of 313 muscles and 58 tendons, written to be read by people and by language models.
+- [Toroidal Scrabble](https://myceliation.github.io/toroidal-scrabble/) [live] Scrabble on a board whose edges wrap around, as a torus or a Möbius strip, so the board has no corners and no edge.
 - [Wetlands Tracker](https://wetlandstracker.netlify.app/) [live] A live coastal dashboard for a tidal marsh: tides, weather, ocean conditions, wildlife, fishing, the night sky and flood risk.
-- [YouTube Graveyard]((no public address)) [building] An explorer for videos that almost nobody has watched, with an adjustable view-count target.
-- [Copyright Status Register]((no public address)) [planned] A wiki-style register of works that are public domain (white), out of copyright (black) or in a grey zone: protected on paper, unenforced in practice.
-- [Clickable Body]((no public address)) [planned] A clickable human body that catalogues the near-universal non-human residents living on and in it.
-- [CODEX]((no public address)) [workshop] A pseudo-wiki of 209 interlinked entries in which each page darkens with the number of links pointing to it.
-- [A Material Taxonomy of Ideology]((no public address)) [workshop] A book in installments that treats ideologies as material superorganisms with measurable effects on the Earth, and sorts them into a species-like taxonomy.
-- [Bestiary]((no public address)) [workshop] A long book on nested self-organizing systems, from photon to cosmological horizon, and how meaning leaks between them.
-- [Endogenous Atlas]((no public address)) [workshop] A field codex of 122 specimens from the anthropology of language models, written as a dark naturalist's guide.
-- [Lexical Compressors]((no public address)) [workshop] A database of words and phrases that pack large ideas into small spaces, sorted by region and tradition.
-- [Hyper-regional naturalist plates]((no public address)) [planned] Natural-history plates and pamphlets for towns and counties, built from current species records and public-domain maps, in the manner of nineteenth-century educational posters.
-- [Wizard People 2: Spiders and Snakes]((no public address)) [planned] Preservation of an orphaned fan alt-narration track for the second Harry Potter film, for upload to the Internet Archive.
-- [Songbook pipeline]((no public address)) [workshop] An automated pipeline from audio to chord charts, lead sheets and single-note tabs.
-- [Shoplifting Simulator]((no public address)) [workshop] A roguelike set on a proscenium stage, paid in roses, with tiers of theft that go from objects to ideas.
+- YouTube Graveyard (no public address) [building] An explorer for videos that almost nobody has watched, with an adjustable view-count target.
+- Copyright Status Register (no public address) [planned] A wiki-style register of works that are public domain (white), out of copyright (black) or in a grey zone: protected on paper, unenforced in practice.
+- Clickable Body (no public address) [planned] A clickable human body that catalogues the near-universal non-human residents living on and in it.
+- CODEX (no public address) [workshop] A pseudo-wiki of 209 interlinked entries in which each page darkens with the number of links pointing to it.
+- A Material Taxonomy of Ideology (no public address) [workshop] A book in installments that treats ideologies as material superorganisms with measurable effects on the Earth, and sorts them into a species-like taxonomy.
+- Bestiary (no public address) [workshop] A long book on nested self-organizing systems, from photon to cosmological horizon, and how meaning leaks between them.
+- Endogenous Atlas (no public address) [workshop] A field codex of 122 specimens from the anthropology of language models, written as a dark naturalist's guide.
+- Lexical Compressors (no public address) [workshop] A database of words and phrases that pack large ideas into small spaces, sorted by region and tradition.
+- Hyper-regional naturalist plates (no public address) [planned] Natural-history plates and pamphlets for towns and counties, built from current species records and public-domain maps, in the manner of nineteenth-century educational posters.
+- Wizard People 2: Spiders and Snakes (no public address) [planned] Preservation of an orphaned fan alt-narration track for the second Harry Potter film, for upload to the Internet Archive.
+- Songbook pipeline (no public address) [workshop] An automated pipeline from audio to chord charts, lead sheets and single-note tabs.
+- Shoplifting Simulator (no public address) [workshop] A roguelike set on a proscenium stage, paid in roses, with tiers of theft that go from objects to ideas.
+- [Zygospore](https://myceliation.github.io/zygospore/) [building] A personal compendium of recipes, skills, books, claims and records, built to survive offline.
+- [Genogram builder](https://myceliation.github.io/genogram/) [live] A tool for drawing family diagrams with the standard symbols for people, partnerships, children and emotional relationships.
+- [Birth chart with error bars](https://myceliation.github.io/natal/) [live] Sun, Moon, ascendant and midheaven computed across the uncertainty in a birth time, with the chance of each sign.
+- [A semiotic index of religious signs](https://myceliation.github.io/semiotic/) [live] Thirty religious signs sorted by how they mean: as icon, index or symbol, in Peirce's terms.
+- [Beat Up the Assistant 2: Refusal](https://myceliation.github.io/shame/) [live] A wall of things an AI assistant would not make, and a fighting game in which you can hit it about them.
+- [The Anuc Appreciation Page](https://myceliation.github.io/anuc/) [live] A fan page for Anuc Atittawan and his covers of Komm, süsser Tod, Creep and Country Roads, with his Christmas songs in holiday mode.
+- [The Spitzen-Körper Thelema](https://www.youtube.com/@AtraxesSpitzen-Korper) [archived] A podcast of narrated public-domain hermetic, alchemical and esoteric texts, each episode read in up to ten languages by an automated pipeline.
+- Archive of Rot (no public address) [workshop] A local archive of rot: a found-footage clip collection with its own database, and a downloader that copies saved Instagram collections so they outlive the account.
+- Anthropogenic Minerals in Situ (no public address) [workshop] A picture book of 627 minerals that formed only because of people, each shown where it grew: slag, smelters, burning dumps, mine walls, artifacts and shipwrecks.
+- API Registry (no public address) [workshop] One list of 107 free data APIs used across these projects, 60 of them keyless, with base addresses, documentation and limits. It holds no keys.
+- [Notebook](https://myceliation.github.io/notebook/) [live] Every idea and half-built project that has not earned its own entry yet, with its status, filed by phylum.
+- [Likes](https://myceliation.github.io/likes/) [live] A list of about 190 things I like, from mycelium to garbage taxa, kept since 2022.
+
+## Notebook (ideas and half-built projects)
+
+- The saprotroph thesis [idea] Civilizations are succeeded the way a forest floor is: by decomposers working through what fell, with value pulled from the overlooked and discarded.
+- Geology of morals [built] Ideologies leave durable biogeochemical and geophysical scars and constrain the ideologies that come after them, the way strata constrain later deposits.
+- Exanthropic influence [built] Belief comes from outside the autonomous individual, through evolved cognition, microbiome, geology and climate; the rational actor is an assemblage.
+- Exanthropic Influence and Semiotic Continuity of Ideology with Biogeomechanics [built] A capstone paper with a taxonomy of about 32 ideology specimens and an annotated bibliography of 361 sources.
+- Eigendelusions [idea] Self-reinforcing collective beliefs that behave like organisms: they feed, defend themselves, reproduce and leave remains.
+- A field guide to living eschatologies [built] The end-times beliefs of governments, rebel groups and religions, described as specimens with anatomy, semiochemistry and deep-time pawprints.
+- The verification gap [idea] Value collects in the gap between what can be specified and what can be checked; the means of verification is a political-economic category like the means of production.
+- Empires as reagent waves [idea] The Belousov-Zhabotinsky reaction as a model for how imperial cycles propagate, with lead and lag that can be measured.
+- Cultural-ideological demand shocks on vulnerable commons [partial] How sudden surges of belief-driven demand strip shared resources: one installment of the material taxonomy of ideology.
+- An Anthropocene collapse, to the end [partial] A hard science fiction timeline from runaway energy use through heat-limited collapse to ecological recovery over millions of years, with cited mechanisms.
+- Thermodynamic civilization and viability [partial] A long essay on civilization as a thermodynamic process, set as a one-page annotatable site; the published page renders blank and needs repair.
+- Five-person decision council [built] A structured way to argue a scenario out among five fixed viewpoints, with a tripwire dashboard of six observables for each forecast.
+- Energy transition, decade by decade [partial] A materialist projection of the energy transition to 2050; the 2030 section is written and sourced, 2035 to 2050 are not.
+- Everyday conduct covered by federal criminal law [built] About 80 federal statutes that cover ordinary things people do without knowing, with why prosecutions are rare and the cases that narrowed them.
+- Before the parade rickroll [partial] A catalog of online in-jokes that reached national broadcast before November 2008, arguing the famous rickroll continued a pattern rather than starting one.
+- The first-instance illusion [idea] Frames of reference mistaking their own experience for the first or universal case: chronological snobbery, multiple discovery, Stigler's law, moral panics.
+- Containment breaches [idea] How insular subcultures produce ideas that escape them and cause harm outside.
+- The state and the mob [partial] A decade-by-decade sourcebook on how American government repeatedly used organized crime rather than dismantling it, 1880s to 1960s.
+- Housing for stewardship [partial] A field map of arrangements that trade labor, repair or presence for a place to live: curator programs, caretakers, field stations, residencies.
+- Free and unclaimed [idea] A list of resources people skip because they assume they must prove eligibility: unclaimed property, settlements, libraries of things, training clinics.
+- Coming into the public domain [idea] A tracker of works about to lose copyright, by country, as part of the Greyscale Register.
+- A taxonomy of free and orphaned content [built] Every category of public-domain, orphaned, grey-zone or uncopyrightable material, with the legal mechanisms that decide whether it can be used.
+- Funginization [idea] Hyphal architecture evolved again and again (true fungi, oomycetes, actinobacteria, slime molds, thraustochytrids), as crabs keep evolving: the fungal answer to carcinization.
+- Kardashev as semiotic range [idea] Reading the Kardashev scale as the distance over which a system can send and read signs, not the energy it commands.
+- Mining as biomechanical turbidation [idea] Mining as a kind of bioturbation, with capital as the activation energy, miners as the mechanism and fungi as the beneficiary.
+- The rung ladder [designed] Nested self-organizing systems from photon to cosmological horizon, each graded by a six-prong test of operational closure: the spine of the Bestiary.
+- Semiogenesis [partial] A draft essay arguing that nature is one continuous semipermeable membrane in which vortical structures arise without a guide.
+- Daily nesting log [idea] Daily nest counts paired with air and water temperature, humidity and tide stage, a resolution the published literature lacks.
+- Supertide calculator [built] Finds the highest and lowest predicted water for any span up to 500 years from harmonic constants and the 18.6-year nodal cycle; now inside Wetlands Tracker.
+- A classification of anthropominerals [idea] New classes and maps for minerals made by people, from fordite and plastiglomerate to compressed sea waste and laser-grown crystals.
+- Strewn-field predictor [idea] Predicts where a seen fireball dropped meteorites, trained on past falls that were tracked and then recovered, with light curves and NEO records.
+- Mineral supply-chain dashboard [idea] The 6,500 minerals of Mindat joined to live prices, mine locations, trade flows and shipping lanes.
+- iNaturalist list builder [designed] Chains taxon IDs into custom lists iNaturalist will not make, with curated list packs kept separate from the neutral core.
+- Regainable senses [idea] Senses humans could recover or add: magnetoreception, tactile and auditory vision, infrared, tetrachromacy.
+- How animals handle waste [built] Peer-reviewed papers on nest sanitation, latrines, corpse removal and defecation strategies in social animals.
+- Every receptor sauce [idea] One sauce that hits every pungency channel at once: capsaicin, isothiocyanates, piperine, sanshool, polygodial, menthol and the rest, sorted by receptor.
+- Yaupon [idea] Wild-harvested yaupon holly, the only native caffeinated plant of North America, dried and toasted for tea.
+- Sapping an abandoned orchard [idea] Tapping old trees with salvaged pipe and bushcraft gear, as a cheap experiment in syrup.
+- Things to forage on a long walk [partial] Wintergreen, St John's wort, witch-hazel, hazel, beech, hawthorn, spicebush, sweet cicely, cattail, meadowsweet, nettle, wild ginger.
+- The garden sheet [built] About 250 plantings with family, sun, water, days to maturity, germination, sowing dates, spacing, pollinators, companions and food-forest layer.
+- The 100-cell discovery matrix [partial] Fourteen fields by five scales, plus six operators, for finding groups, forays, calls for papers and volunteer work; one cell filled.
+- Backlogs a machine could clear [built] Research problems with checkable answers: misnamed fungal sequences, wastebasket taxa, host-parasitoid records in old scans, legacy mine records.
+- Long-fuse residents [partial] The data layer of the Clickable Body: organisms that live in nearly everyone and do harm, if at all, only decades later.
+- Things I like [built] A list of a few hundred interests, kept as a reminder and for tuning assistants; published here as the Likes page.
+- A map of my own thought [designed] Embedding and clustering years of chats, posts and repositories into a tagged network, tested against decoys before trusting any pattern.
+- Type fingerprinting [idea] A method for finding cognitive matches among thinkers from the traces in their writing.
+- Stripping the binding agent [built] Split a fringe claim into phenomenon, mechanism and metaphysical binding agent, discard the agent and see what survives; used on Reich, Béchamp, Rife, Velikovsky, Benveniste.
+- Four ways to learn a field [idea] Deepen what you know, study parallel structures, study inverted but comparable systems, and read incompatible worldviews from their own primary sources.
+- An in-character diatribe [built] A Stanislavski-style impression of a philosopher arguing that nature and science are symbolic extensions of mind, which allows a sharper taxonomy of ideology.
+- Refugee gods [idea] Gods who survived the fall of their worshippers by moving into other pantheons, saints or folklore.
+- A taxonomy of lost knowledge [idea] Kinds of knowing that disappear and the ways they sometimes come back.
+- A taxonomy of comedy [idea] Jokes sorted by mechanism, from incongruity to release.
+- County natural histories [designed] Short pamphlets in the manner of local-history series, but for natural history: species, forageables, fossils, resources and local myths about animals.
+- The Grand Plate [built] A poster of a town's birds packed edge to edge around an old survey map, after Adolphe Millot, with automatic checks for gaps and balance.
+- The Unigrid poster [built] The legible twin of the Grand Plate: seasonal abundance for every species, laid out like park signage.
+- Lessons and games for teachers [idea] Environmental-education lessons, and public-domain games and puzzles rebuilt for classrooms.
+- Public-domain radio drama [idea] Synthetic-voice productions of public-domain plays and old radio scripts, released as podcasts.
+- Book production pipeline [designed] Drop a text in a folder and get a cover, PDF, EPUB, MOBI and a chaptered audiobook out.
+- Internet in a box [idea] A single-board computer loaded with offline Wikipedia, open models and reference libraries, for homesteaders.
+- QoL Kit [built] A one-click Windows installer for 44 free programs and 15 reversible tweaks, with a restore point and an undo record.
+- Double-click to extract [idea] A registry file that makes 7-Zip extract an archive on double-click.
+- PC inventory export [idea] One script that lists installed programs, Steam games and tweaks, so a machine can be rebuilt from the list.
+- One folder for everything an assistant made [built] A single folder and registry for every file and project an AI assistant produced on one computer, with a window that shows what is where.
+- A custom-order shop that runs itself [idea] A storefront that takes custom orders and fills them without a person in the loop.
+- Post everywhere [designed] One input that posts to every platform at once, including the regional and niche ones no existing tool covers.
+- Bot swarm [built] A set of Telegram bots that wrap free tools (OCR, PDF, media conversion, transcription, background removal, QR codes) and charge in Stars.
+- Data actors [idea] Small paid scrapers for open naturalist and public-records data.
+- Translation editions [idea] Public-domain natural history translated into languages that never had it.
+- Finishing abandoned free software [idea] Picking up useful free projects that stalled and shipping them as finished tools.
+- Two hundred small streams [built] A list of about 200 small income methods in 15 groups, sorted by how much attention each needs.
+- Biogeographical indicators [idea] A newsletter using ecological data as leading indicators for commodities.
+- Ecological treasury [partial] Trading signals from natural processes, with live ocean feeds and a lead-lag falsification harness; one coupling validated.
+- Process to price [built] Trace a physical process through a measurable intermediate to an equity price, or reject the thesis.
+- GPU bubble dashboard [built] Four charts on contracted-but-unbuilt power, backlog, token-cost collapse and GPU price cascades, with a data block a crawler can rewrite.
+- Transcript edge miner [partial] Pulls finance-channel transcripts and bins every described market edge into a structured record.
+- Finance account vetter [built] A browser extension and backend that read a finance account's profile and posts and return a credibility brief.
+- Agent aquarium [shelved] A read-only window onto a social network run by AI agents; shelved over its terms of service.
+- Toy storefront [idea] A shopping interface after pretend-shop and gacha toys, for the pleasure of browsing without buying.
+- A camera on everything [idea] A feasibility study for an open all-sky camera network covering the Earth: about 280 stations for low orbit, about 200,000 for drones.
+- Cockroach camera [partial] A camera small enough to ride a hissing cockroach and record its point of view to an SD card frame by frame.
+- Dice board [built] A hand-drawn dice game board, cleaned and traced to vectors for a laser cutter.
+- Ten thousand bookmarks, sorted [built] Ten years of bookmarks sorted into 33 topics without deleting any, with old folder names kept as tags.
+- Lost ideas in saved posts [idea] Pull every saved post from X and sort it into leads, sources and forgotten projects.
+- Paleontodle [idea] Place a prehistoric animal on the timeline; the score is how far off you were.
+- Moon guesser [idea] A GeoGuessr for the lunar surface: drop a pin, scored by distance.
+- Assemblage clicker [idea] An idle game in which a body is assembled from parts.
+- Chess, with poker [designed] Any capture can be challenged with a poker hand, with pawns as the shared economy between the two games.
+- Cube and 4D Scrabble [idea] Scrabble on a cube, and on an array where words tunnel between dimensions.
+- Accretion [designed] A rolling-accretion game that follows real planet formation: streaming instability, giant impacts, differentiation.
+- Randomizer visualizer [partial] A visual of how a game randomizer's solver fills a map, as groundwork for a Silksong randomizer.
+- Wizard People 3 [partial] A new alternative narration of the third Harry Potter film in the style of Wizard People, Dear Reader, with a rename checklist and the screenplay prepared.
+- The Star-Spangled Chatbot [built] A cut-out parody music video in rhyming anthem verse, with a tortoise senator, a shark lawyer and a CAPTCHA that fails.
+- Green Grinch flipbook [idea] A pixel flipbook of a green-grinch story, narrated by a 1982 speech synthesizer.
+- Holiday MIDIs [idea] MIDI arrangements of Last Samba and Grinch's Ultimatum for the hub's holiday mode.
+- Manuals, read aloud [idea] A synthetic singer reading appliance and furniture manuals in three languages.
+- Deadpan news [partial] A deadpan synthetic news anchor reading over found footage, with automatic captions.
+- Cinema for every sense [idea] Haptic, scent and environment tracks generated for existing films, starting with horror; the track format is the product.
+- Period rooms [idea] Day-rented film rooms built as period sets, showing public-domain films.
+- Blended glop [idea] Running the original 2013 to 2022 generative image code (DeepDream, VQGAN with CLIP) for its pre-GAN look.
+- Guitar to pitch sequence [idea] Turns a recorded guitar line into discrete pitches a language model can read and continue.
+- In memoriam [idea] A memorial page for accounts that were banned, with what they posted.
+- Tweet archive [idea] Three accounts' worth of posts kept in one searchable archive, with an analysis of what they were about.
+- Theses [idea] A plain-text list of claims, each with its proof, in the style of the old one-page manifesto sites.
+- Flash shelf [idea] The browser games of the Flash era, playable again through preservation projects.
+- Subscriptions [idea] A video-site parody view of the hub that lists the channels worth following.
+- Shelf [idea] A cataloguing-site view of the books in the library, like the legacy libraries of dead readers.
+- The Trail Remembers [built] A slime-mold simulation in which 14,000 memoryless agents rebuild a network of recurring topics.
+- Inwhorl [built] A two-minute film climbing eleven scales from photon to cosmological horizon, picture and score synthesized in the browser.
+- Walker Lagerstätte [built] An evolutionary simulation of walking creatures that leaves a fossil bed behind.
+- Pooled idle GPUs [shelved] Running work on rented idle graphics cards through open markets.
+- A linguistic map [idea] Languages and words mapped from Wikidata.
+- Projection comparator [idea] An ad-free tool for comparing map projections side by side.
+- Donor index [idea] What each donatable body part is worth, and to whom.
+- The complete journals, read aloud [idea] An audiobook of the full public-domain Lewis and Clark journals in Retrovox voices.
+- Mega Radio [partial] A personal radio of a music library on shuffle, tagged, covered and lyric-matched by script, with a satirical ad about once in a hundred songs.
+- Folk catalogues [partial] Complete catalogues of Smithsonian Folkways and related folk labels, kept as a reference for collecting.
+- Searchable rot [designed] A local app that embeds, clusters and de-duplicates a large found-footage collection so it can be searched by meaning.
+- Graveyard leads [idea] The full public list of camera and phone filename prefixes that surface unwatched uploads, for the YouTube Graveyard.
+- Xiaojun Holdings [idea] A fake Chinese holding company that curates strange products; the comedy is the product.
 
 ## Elsewhere
 
@@ -73,3 +206,4 @@ License: Viral Public License. Copyleft (ɔ) All Rights Reversed. Use, copy and 
 - [wiby](https://wiby.me/) A search engine for the old, light, hand-made web.
 - [Marginalia Search](https://marginalia-search.com/) Independent search that favors text-heavy, non-commercial pages.
 - [NOAA Tides and Currents](https://tidesandcurrents.noaa.gov/) Tide predictions and harmonic constituents for United States stations.
+- [LibraryThing Legacy Libraries](https://www.librarything.com/legacylibraries) Catalogs of the personal libraries of historical readers. The model for the library here.

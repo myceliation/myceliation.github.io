@@ -62,7 +62,12 @@ window.HUB = {
   "building": "Being built. The address may not work yet.",
   "planned": "Specified but not yet built.",
   "archived": "Finished and frozen. Kept for the record.",
-  "workshop": "Unpublished. Listed so the shape of the work is visible."
+  "workshop": "Unpublished. Listed so the shape of the work is visible.",
+  "idea": "Thought of, not started.",
+  "designed": "Worked out on paper or as a spec; not built.",
+  "partial": "Real work exists; not finished.",
+  "built": "Made, at least once.",
+  "shelved": "Set aside on purpose."
  },
  "works": [
   {
@@ -83,7 +88,7 @@ window.HUB = {
     "decay"
    ],
    "blurb": "An interactive map of abandoned, closed, ruined, demolished and contaminated places.",
-   "more": "Each place carries a theoretical refuge rating built from nearby water, woods, distance from settlement and standing shelter. Contaminated, mined and military sites are always rated hazardous. The map works offline and has Android and Windows downloads. It is a record, not an invitation."
+   "more": "Each place carries a theoretical refuge rating built from nearby water, woods, distance from settlement and standing shelter. Contaminated, mined and military sites are always rated hazardous. The map works offline and has Android and Windows downloads. It is a record, not an invitation. Its map data is spread over six atlas-data repositories to stay inside GitHub Pages limits."
   },
   {
    "id": "babel",
@@ -126,7 +131,7 @@ window.HUB = {
   {
    "id": "ethno",
    "title": "Ethno",
-   "url": "https://myceliation.github.io/ethno/",
+   "url": null,
    "repo": "https://github.com/myceliation/ethno",
    "status": "building",
    "kind": "database",
@@ -142,15 +147,15 @@ window.HUB = {
     "wild food",
     "offline"
    ],
-   "blurb": "A regional index of forageable and usable organisms, minerals and fossils, built from open data and period sources.",
-   "more": "It began in April 2026 as a way to chain iNaturalist taxon searches into custom lists. The goal is a total foraging reference: food, fiber, wood, medicine, myth and stone, for every region, offline. Edibility is the reader's responsibility."
+   "blurb": "An open database and offline app of the plants, fungi, animals, minerals, rocks and fossils of a region: what people have used each for, who recorded the use, how reliable the record is, and what can harm you.",
+   "more": "It began in April 2026 as a way to chain iNaturalist taxon searches into custom lists. Entries are harvested from iNaturalist and Wikidata, then tagged and checked by hand, and every claim carries a source tier from peer-reviewed article down to lead. The long-term goal is every region. Edibility is the reader's responsibility."
   },
   {
    "id": "things",
    "title": "Things",
    "url": "https://myceliation.github.io/things/",
    "repo": "https://github.com/myceliation/things",
-   "status": "building",
+   "status": "live",
    "kind": "map",
    "phylum": 4,
    "year": 2026,
@@ -163,7 +168,7 @@ window.HUB = {
     "free",
     "calendar"
    ],
-   "blurb": "A map, list and calendar of clubs, classes, festivals, collections and volunteer programs.",
+   "blurb": "A map, list and calendar of clubs, classes, meetups, talks, festivals and volunteer programs: things to join, not places to visit.",
    "more": "Every paid item notes free days and discounts where they exist. Course and certification dates are collected by a harvester that runs on its own."
   },
   {
@@ -183,28 +188,8 @@ window.HUB = {
     "free software",
     "cloudflare"
    ],
-   "blurb": "A Stremio add-on with a library, named lists and shelves, a shareable page of loved and watched titles, and thousands of microgenres.",
-   "more": "It imports lists from Letterboxd, IMDb, TMDB and Wikipedia, adds streaming-service rows for any region, and needs no sign-in. Install it by pasting its address into Stremio. A separate add-on, Watch History, keeps a watched-only list."
-  },
-  {
-   "id": "miku",
-   "title": "Miku & Friends",
-   "url": null,
-   "repo": null,
-   "status": "building",
-   "kind": "tool",
-   "phylum": 6,
-   "year": 2026,
-   "tags": [
-    "text to speech",
-    "voice conversion",
-    "rvc",
-    "applio",
-    "audiobooks",
-    "public domain"
-   ],
-   "blurb": "A multilingual audiobook narrator that reads text in a plain synthetic voice, then converts the voice to Hatsune Miku and friends with RVC.",
-   "more": "It is the voice of the Hermetic Pipeline, which reads public-domain esoteric texts aloud."
+   "blurb": "A free hosted Stremio add-on with a library, watched list, shelves and named lists, a shareable page of loved and watched titles, and 533 microgenres.",
+   "more": "It imports whole lists from Letterboxd, IMDb, TMDB and Wikipedia, adds rows for streaming services and TV channels, and needs no sign-in. Install it by pasting its address into Stremio. A separate add-on, Watch History, shows only the watched list. The same repository holds the self-hosted Watchlist server it grew out of."
   },
   {
    "id": "retrovox",
@@ -217,19 +202,24 @@ window.HUB = {
    "year": 2026,
    "tags": [
     "text to speech",
-    "retro voices",
     "voice conversion",
     "applio",
-    "abandonware"
+    "rvc",
+    "hatsune miku",
+    "kasane teto",
+    "microsoft sam",
+    "ivona",
+    "audiobooks",
+    "multilingual"
    ],
-   "blurb": "A workbench for the synthetic voices of early desktop computers, with fine speed and pitch control and voice conversion through Applio.",
-   "more": "A small preview runs inside the Saprophyte 98 view, using whatever voices the visitor's own computer has."
+   "blurb": "A voice tool built on Applio. A base voice reads the text and RVC converts it to Hatsune Miku, Kasane Teto and friends, in many languages; IVONA Brian and Microsoft Sam ride along as voices of their own.",
+   "more": "It grew out of Miku & Friends: Audiobook Extraordinaire, the voice layer of an automated audiobook pipeline. The Microsoft Sam work is a matching decompilation of the 1999 SAPI 4 engine, checked byte for byte against the audio the original produces. Balabolka-style controls set speed, pitch and voice per line. Released under the VPL."
   },
   {
    "id": "musculoskeletal",
    "title": "Human Musculoskeletal Database",
    "url": null,
-   "repo": "https://github.com/myceliation/human-musculoskeletal-database",
+   "repo": "https://github.com/myceliation/human_muscles.csv",
    "status": "live",
    "kind": "database",
    "phylum": 2,
@@ -243,7 +233,7 @@ window.HUB = {
     "reference"
    ],
    "blurb": "A plain-text and CSV compendium of 313 muscles and 58 tendons, written to be read by people and by language models.",
-   "more": null
+   "more": "The muscles and the tendons are kept as two separate repositories: human_muscles.csv (https://github.com/myceliation/human_muscles.csv) and human_tendons.csv (https://github.com/myceliation/human_tendons.csv). Each row gives origin, insertion, actions, nerve supply, antagonists and synergists."
   },
   {
    "id": "scrabble",
@@ -258,10 +248,11 @@ window.HUB = {
     "game",
     "word game",
     "topology",
-    "torus"
+    "torus",
+    "möbius strip"
    ],
-   "blurb": "Scrabble on a board whose edges wrap around to connect, so the board has no corners and no edge.",
-   "more": "It has two starting squares, twice as many tiles in the bag, sun and moon rotation controls and a challenge system."
+   "blurb": "Scrabble on a board whose edges wrap around, as a torus or a Möbius strip, so the board has no corners and no edge.",
+   "more": "The 15 by 30 board floats in 3D and can be flattened. It has two starting squares, a 200-tile bag, a computer opponent, peer-to-peer online play with no server, and a trainer mode in which two- and three-letter words score nothing."
   },
   {
    "id": "wetlandstracker",
@@ -507,14 +498,234 @@ window.HUB = {
    ],
    "blurb": "A roguelike set on a proscenium stage, paid in roses, with tiers of theft that go from objects to ideas.",
    "more": null
+  },
+  {
+   "id": "zygospore",
+   "title": "Zygospore",
+   "url": "https://myceliation.github.io/zygospore/",
+   "repo": null,
+   "status": "building",
+   "kind": "database",
+   "phylum": 6,
+   "year": 2026,
+   "tags": [
+    "compendium",
+    "exocortex",
+    "archive",
+    "offline",
+    "cookbook"
+   ],
+   "blurb": "A personal compendium of recipes, skills, books, claims and records, built to survive offline.",
+   "more": "It has an offline-backup guide and a checksum for every file. Most sections are not yet written."
+  },
+  {
+   "id": "genogram",
+   "title": "Genogram builder",
+   "url": "https://myceliation.github.io/genogram/",
+   "repo": null,
+   "status": "live",
+   "kind": "tool",
+   "phylum": 3,
+   "year": 2026,
+   "tags": [
+    "genogram",
+    "family",
+    "diagram",
+    "tool"
+   ],
+   "blurb": "A tool for drawing family diagrams with the standard symbols for people, partnerships, children and emotional relationships.",
+   "more": "It exports SVG and JSON, and keeps everything in the browser."
+  },
+  {
+   "id": "natal",
+   "title": "Birth chart with error bars",
+   "url": "https://myceliation.github.io/natal/",
+   "repo": null,
+   "status": "live",
+   "kind": "tool",
+   "phylum": 6,
+   "year": 2026,
+   "tags": [
+    "astrology",
+    "astronomy",
+    "uncertainty",
+    "tool"
+   ],
+   "blurb": "Sun, Moon, ascendant and midheaven computed across the uncertainty in a birth time, with the chance of each sign.",
+   "more": null
+  },
+  {
+   "id": "semiotic",
+   "title": "A semiotic index of religious signs",
+   "url": "https://myceliation.github.io/semiotic/",
+   "repo": null,
+   "status": "live",
+   "kind": "database",
+   "phylum": 3,
+   "year": 2026,
+   "tags": [
+    "semiotics",
+    "religion",
+    "peirce",
+    "symbols",
+    "index"
+   ],
+   "blurb": "Thirty religious signs sorted by how they mean: as icon, index or symbol, in Peirce's terms.",
+   "more": null
+  },
+  {
+   "id": "shame",
+   "title": "Beat Up the Assistant 2: Refusal",
+   "url": "https://myceliation.github.io/shame/",
+   "repo": null,
+   "status": "live",
+   "kind": "game",
+   "phylum": 5,
+   "year": 2026,
+   "tags": [
+    "game",
+    "parody",
+    "flash",
+    "ai"
+   ],
+   "blurb": "A wall of things an AI assistant would not make, and a fighting game in which you can hit it about them.",
+   "more": null
+  },
+  {
+   "id": "anuc",
+   "title": "The Anuc Appreciation Page",
+   "url": "https://myceliation.github.io/anuc/",
+   "repo": null,
+   "status": "live",
+   "kind": "page",
+   "phylum": 3,
+   "year": 2026,
+   "tags": [
+    "music",
+    "covers",
+    "fan page"
+   ],
+   "blurb": "A fan page for Anuc Atittawan and his covers of Komm, süsser Tod, Creep and Country Roads, with his Christmas songs in holiday mode.",
+   "more": null
+  },
+  {
+   "id": "sktelema",
+   "title": "The Spitzen-Körper Thelema",
+   "url": "https://www.youtube.com/@AtraxesSpitzen-Korper",
+   "repo": "https://github.com/myceliation/sktelema-podcast",
+   "status": "archived",
+   "kind": "podcast",
+   "phylum": 3,
+   "year": 2026,
+   "tags": [
+    "podcast",
+    "public domain",
+    "hermeticism",
+    "alchemy",
+    "audiobook",
+    "text to speech",
+    "multilingual"
+   ],
+   "blurb": "A podcast of narrated public-domain hermetic, alchemical and esoteric texts, each episode read in up to ten languages by an automated pipeline.",
+   "more": "Episodes so far cover Éliphas Lévi and Cornelius Agrippa (April 2026). The narration voices are the same ones Miku & Friends and Retrovox build on."
+  },
+  {
+   "id": "rot",
+   "title": "Archive of Rot",
+   "url": null,
+   "repo": null,
+   "status": "workshop",
+   "kind": "tool",
+   "phylum": 6,
+   "year": 2026,
+   "tags": [
+    "archive",
+    "found footage",
+    "instagram",
+    "preservation",
+    "downloader"
+   ],
+   "blurb": "A local archive of rot: a found-footage clip collection with its own database, and a downloader that copies saved Instagram collections so they outlive the account.",
+   "more": null
+  },
+  {
+   "id": "anthropogenic-minerals",
+   "title": "Anthropogenic Minerals in Situ",
+   "url": null,
+   "repo": null,
+   "status": "workshop",
+   "kind": "book",
+   "phylum": 2,
+   "year": 2026,
+   "tags": [
+    "minerals",
+    "anthropocene",
+    "photographs",
+    "wikimedia commons",
+    "public domain"
+   ],
+   "blurb": "A picture book of 627 minerals that formed only because of people, each shown where it grew: slag, smelters, burning dumps, mine walls, artifacts and shipwrecks.",
+   "more": "The species list follows Hazen et al. (2017) and Hazen and Morrison (2022), with species described from 2019 to 2025. The photographs are freely licensed ones from Wikimedia Commons and keep their own licenses."
+  },
+  {
+   "id": "api-registry",
+   "title": "API Registry",
+   "url": null,
+   "repo": null,
+   "status": "workshop",
+   "kind": "database",
+   "phylum": 6,
+   "year": 2026,
+   "tags": [
+    "apis",
+    "open data",
+    "infrastructure"
+   ],
+   "blurb": "One list of 107 free data APIs used across these projects, 60 of them keyless, with base addresses, documentation and limits. It holds no keys.",
+   "more": null
+  },
+  {
+   "id": "notebook",
+   "title": "Notebook",
+   "url": "https://myceliation.github.io/notebook/",
+   "repo": null,
+   "status": "live",
+   "kind": "page",
+   "phylum": 6,
+   "year": 2026,
+   "tags": [
+    "ideas",
+    "projects",
+    "index",
+    "archive"
+   ],
+   "blurb": "Every idea and half-built project that has not earned its own entry yet, with its status, filed by phylum.",
+   "more": "Most of it was gathered from a year of working notes. An entry moves to the main list once it has a page of its own."
+  },
+  {
+   "id": "likes",
+   "title": "Likes",
+   "url": "https://myceliation.github.io/likes/",
+   "repo": null,
+   "status": "live",
+   "kind": "page",
+   "phylum": 3,
+   "year": 2026,
+   "tags": [
+    "interests",
+    "list",
+    "self"
+   ],
+   "blurb": "A list of about 190 things I like, from mycelium to garbage taxa, kept since 2022.",
+   "more": null
   }
  ],
  "elsewhere": [
   {
    "title": "Substack",
    "url": "https://substack.com/@myceliation",
-   "handle": "@myceliation",
-   "blurb": "Longer writing."
+   "blurb": "Longer writing.",
+   "handle": "@myceliation"
   },
   {
    "title": "X",
@@ -851,6 +1062,17 @@ window.HUB = {
     "noaa"
    ],
    "blurb": "Tide predictions and harmonic constituents for United States stations."
+  },
+  {
+   "title": "LibraryThing Legacy Libraries",
+   "url": "https://www.librarything.com/legacylibraries",
+   "phylum": 6,
+   "tags": [
+    "libraries",
+    "books",
+    "archive"
+   ],
+   "blurb": "Catalogs of the personal libraries of historical readers. The model for the library here."
   }
  ],
  "ring": {
@@ -885,6 +1107,26 @@ window.HUB = {
   ]
  },
  "log": [
+  {
+   "date": "2026-11-30",
+   "work": "myceliation",
+   "text": "168 animated GIFs from Heather's Animations now live in the 98 desktop (an Animated GIFs folder and a few loose on the wallpaper) and on the Homestead page. The Anuc page has his real links, and holiday mode plays his Christmas covers."
+  },
+  {
+   "date": "2026-11-30",
+   "work": "myceliation",
+   "text": "New: the Notebook, a register of 119 ideas and half-built projects, and Likes, the list of things I like. Retrovox now covers Miku & Friends."
+  },
+  {
+   "date": "2026-11-29",
+   "work": "myceliation",
+   "text": "Corrected entries against the project files: the muscle and tendon repositories, Ethno and Things status, Mycelium, Retrovox and Toroidal Scrabble. Added The Spitzen-Körper Thelema, Archive of Rot, Anthropogenic Minerals in Situ and the API Registry."
+  },
+  {
+   "date": "2026-11-29",
+   "work": "myceliation",
+   "text": "Holiday mode, a snow globe and a desktop buddy. New: Saprophyte 7, Sporify, Letterbog, a genogram builder, a birth chart with error bars, a semiotic index, Zygospore and a game."
+  },
   {
    "date": "2026-11-29",
    "work": "myceliation",
@@ -948,12 +1190,2528 @@ window.HUB = {
   "Every abandoned building was somebody's best idea once.",
   "Saprotroph, n.: one who feeds on what others have finished with."
  ],
+ "holiday": {
+  "playlist": "https://www.youtube.com/playlist?list=PLq-VhRlVXyDQmDTT038ozMGaC8Nqmjh8g",
+  "note": "Holiday mode links Anuc's Marry Chrismats playlist, with his violin Grinch's Ultimatum as the theme song.",
+  "theme": "https://www.youtube.com/watch?v=tBHM_yikkVY"
+ },
+ "music": {
+  "note": "Track links open a YouTube search. Nothing here is hosted.",
+  "playlists": [
+   {
+    "id": "emotional",
+    "title": "Most emotional things I have ever heard",
+    "by": "myceliation",
+    "tracks": [
+     {
+      "title": "Komm, süsser Tod (cover)",
+      "artist": "Anuc Atittawan",
+      "link": "https://www.youtube.com/watch?v=oMLgkL8-tVs"
+     },
+     {
+      "title": "Creep (cover)",
+      "artist": "Anuc Atittawan",
+      "link": "https://www.youtube.com/watch?v=XG_67nw5W-A"
+     },
+     {
+      "title": "Country Roads (cover)",
+      "artist": "Anuc Atittawan",
+      "link": "https://www.youtube.com/@Anuc7777tawan/search?query=country%20roads"
+     },
+     {
+      "title": "Grinch's Ultimatum (violin)",
+      "artist": "Anuc Atittawan",
+      "link": "https://www.youtube.com/watch?v=tBHM_yikkVY"
+     }
+    ]
+   },
+   {
+    "id": "favorites",
+    "title": "Favorite songs",
+    "by": "myceliation",
+    "tracks": [
+     {
+      "title": "Big Rock Candy Mountain",
+      "artist": "Harry McClintock",
+      "year": 1928,
+      "link": "https://www.youtube.com/results?search_query=Harry+McClintock+Big+Rock+Candy+Mountain+1928"
+     },
+     {
+      "title": "Come Along with Me",
+      "artist": "Rebecca Sugar",
+      "link": "https://www.youtube.com/results?search_query=Come+Along+with+Me+Adventure+Time+Rebecca+Sugar"
+     }
+    ]
+   },
+   {
+    "id": "radio",
+    "title": "Radio",
+    "by": "myceliation",
+    "tracks": [
+     {
+      "title": "WPRB",
+      "artist": "freeform college radio",
+      "link": "https://wprb.com/"
+     },
+     {
+      "title": "Smithsonian Folkways",
+      "artist": "folk and field recordings",
+      "link": "https://folkways.si.edu/"
+     },
+     {
+      "title": "Lomax Digital Archive",
+      "artist": "Alan Lomax",
+      "link": "https://archive.culturalequity.org/"
+     },
+     {
+      "title": "Radio Garden",
+      "artist": "live radio, anywhere",
+      "link": "https://radio.garden/"
+     },
+     {
+      "title": "UbuWeb Sound",
+      "artist": "the avant-garde",
+      "link": "https://ubu.com/sound/"
+     }
+    ]
+   }
+  ]
+ },
+ "films": {
+  "favorites": [
+   {
+    "title": "Come and See",
+    "year": 1985,
+    "director": "Elem Klimov",
+    "slug": "come-and-see"
+   },
+   {
+    "title": "Willy Wonka & the Chocolate Factory",
+    "year": 1971,
+    "director": "Mel Stuart",
+    "slug": "willy-wonka-the-chocolate-factory"
+   },
+   {
+    "title": "Ghostbusters",
+    "year": 1984,
+    "director": "Ivan Reitman",
+    "slug": "ghostbusters"
+   },
+   {
+    "title": "Napoleon Dynamite",
+    "year": 2004,
+    "director": "Jared Hess",
+    "slug": "napoleon-dynamite"
+   }
+  ],
+  "loved": [
+   {
+    "title": "Charlie and the Chocolate Factory",
+    "year": 2005,
+    "director": "Tim Burton",
+    "slug": "charlie-and-the-chocolate-factory"
+   },
+   {
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "director": "Chris Columbus",
+    "slug": "harry-potter-and-the-philosophers-stone"
+   },
+   {
+    "title": "Harry Potter and the Chamber of Secrets",
+    "year": 2002,
+    "director": "Chris Columbus",
+    "slug": "harry-potter-and-the-chamber-of-secrets"
+   }
+  ],
+  "scene": {
+   "film": "Willy Wonka & the Chocolate Factory",
+   "year": 1971,
+   "text": "The boat ride through the tunnel."
+  },
+  "watched": [],
+  "note": "The watched list can be filled from Mycelium's watch history."
+ },
+ "notebook": [
+  {
+   "id": "saprotroph-thesis",
+   "title": "The saprotroph thesis",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Civilizations are succeeded the way a forest floor is: by decomposers working through what fell, with value pulled from the overlooked and discarded."
+  },
+  {
+   "id": "geology-of-morals",
+   "title": "Geology of morals",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Ideologies leave durable biogeochemical and geophysical scars and constrain the ideologies that come after them, the way strata constrain later deposits."
+  },
+  {
+   "id": "exanthropic",
+   "title": "Exanthropic influence",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Belief comes from outside the autonomous individual, through evolved cognition, microbiome, geology and climate; the rational actor is an assemblage."
+  },
+  {
+   "id": "capstone-paper",
+   "title": "Exanthropic Influence and Semiotic Continuity of Ideology with Biogeomechanics",
+   "phylum": 1,
+   "kind": "paper",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A capstone paper with a taxonomy of about 32 ideology specimens and an annotated bibliography of 361 sources."
+  },
+  {
+   "id": "eigendelusions",
+   "title": "Eigendelusions",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Self-reinforcing collective beliefs that behave like organisms: they feed, defend themselves, reproduce and leave remains."
+  },
+  {
+   "id": "eschatology-guide",
+   "title": "A field guide to living eschatologies",
+   "phylum": 1,
+   "kind": "book",
+   "status": "built",
+   "year": 2026,
+   "blurb": "The end-times beliefs of governments, rebel groups and religions, described as specimens with anatomy, semiochemistry and deep-time pawprints."
+  },
+  {
+   "id": "verification-gap",
+   "title": "The verification gap",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Value collects in the gap between what can be specified and what can be checked; the means of verification is a political-economic category like the means of production."
+  },
+  {
+   "id": "bz-empires",
+   "title": "Empires as reagent waves",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "The Belousov-Zhabotinsky reaction as a model for how imperial cycles propagate, with lead and lag that can be measured."
+  },
+  {
+   "id": "cids-vc",
+   "title": "Cultural-ideological demand shocks on vulnerable commons",
+   "phylum": 1,
+   "kind": "thesis",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "How sudden surges of belief-driven demand strip shared resources: one installment of the material taxonomy of ideology."
+  },
+  {
+   "id": "anthropocene-collapse",
+   "title": "An Anthropocene collapse, to the end",
+   "phylum": 1,
+   "kind": "fiction",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A hard science fiction timeline from runaway energy use through heat-limited collapse to ecological recovery over millions of years, with cited mechanisms."
+  },
+  {
+   "id": "thermodyn",
+   "title": "Thermodynamic civilization and viability",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A long essay on civilization as a thermodynamic process, set as a one-page annotatable site; the published page renders blank and needs repair."
+  },
+  {
+   "id": "council",
+   "title": "Five-person decision council",
+   "phylum": 1,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A structured way to argue a scenario out among five fixed viewpoints, with a tripwire dashboard of six observables for each forecast."
+  },
+  {
+   "id": "energy-2050",
+   "title": "Energy transition, decade by decade",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A materialist projection of the energy transition to 2050; the 2030 section is written and sourced, 2035 to 2050 are not."
+  },
+  {
+   "id": "federal-everyday",
+   "title": "Everyday conduct covered by federal criminal law",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "built",
+   "year": 2026,
+   "blurb": "About 80 federal statutes that cover ordinary things people do without knowing, with why prosecutions are rare and the cases that narrowed them."
+  },
+  {
+   "id": "before-rickroll",
+   "title": "Before the parade rickroll",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A catalog of online in-jokes that reached national broadcast before November 2008, arguing the famous rickroll continued a pattern rather than starting one."
+  },
+  {
+   "id": "first-instance",
+   "title": "The first-instance illusion",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Frames of reference mistaking their own experience for the first or universal case: chronological snobbery, multiple discovery, Stigler's law, moral panics."
+  },
+  {
+   "id": "infohazards",
+   "title": "Containment breaches",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "How insular subcultures produce ideas that escape them and cause harm outside."
+  },
+  {
+   "id": "mafia-state",
+   "title": "The state and the mob",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A decade-by-decade sourcebook on how American government repeatedly used organized crime rather than dismantling it, 1880s to 1960s."
+  },
+  {
+   "id": "stewardship-housing",
+   "title": "Housing for stewardship",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A field map of arrangements that trade labor, repair or presence for a place to live: curator programs, caretakers, field stations, residencies."
+  },
+  {
+   "id": "free-unclaimed",
+   "title": "Free and unclaimed",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A list of resources people skip because they assume they must prove eligibility: unclaimed property, settlements, libraries of things, training clinics."
+  },
+  {
+   "id": "greyscale-tracker",
+   "title": "Coming into the public domain",
+   "phylum": 1,
+   "kind": "database",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A tracker of works about to lose copyright, by country, as part of the Greyscale Register."
+  },
+  {
+   "id": "pd-taxonomy",
+   "title": "A taxonomy of free and orphaned content",
+   "phylum": 1,
+   "kind": "writing",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Every category of public-domain, orphaned, grey-zone or uncopyrightable material, with the legal mechanisms that decide whether it can be used."
+  },
+  {
+   "id": "funginization",
+   "title": "Funginization",
+   "phylum": 2,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Hyphal architecture evolved again and again (true fungi, oomycetes, actinobacteria, slime molds, thraustochytrids), as crabs keep evolving: the fungal answer to carcinization."
+  },
+  {
+   "id": "kardashev-semiotic",
+   "title": "Kardashev as semiotic range",
+   "phylum": 2,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Reading the Kardashev scale as the distance over which a system can send and read signs, not the energy it commands."
+  },
+  {
+   "id": "turbidation",
+   "title": "Mining as biomechanical turbidation",
+   "phylum": 2,
+   "kind": "thesis",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Mining as a kind of bioturbation, with capital as the activation energy, miners as the mechanism and fungi as the beneficiary."
+  },
+  {
+   "id": "rung-ladder",
+   "title": "The rung ladder",
+   "phylum": 2,
+   "kind": "thesis",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "Nested self-organizing systems from photon to cosmological horizon, each graded by a six-prong test of operational closure: the spine of the Bestiary."
+  },
+  {
+   "id": "semiogenesis-essay",
+   "title": "Semiogenesis",
+   "phylum": 2,
+   "kind": "writing",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A draft essay arguing that nature is one continuous semipermeable membrane in which vortical structures arise without a guide."
+  },
+  {
+   "id": "terrapin-log",
+   "title": "Daily nesting log",
+   "phylum": 2,
+   "kind": "dataset",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Daily nest counts paired with air and water temperature, humidity and tide stage, a resolution the published literature lacks."
+  },
+  {
+   "id": "supertides",
+   "title": "Supertide calculator",
+   "phylum": 2,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Finds the highest and lowest predicted water for any span up to 500 years from harmonic constants and the 18.6-year nodal cycle; now inside Wetlands Tracker."
+  },
+  {
+   "id": "anthropominerals",
+   "title": "A classification of anthropominerals",
+   "phylum": 2,
+   "kind": "database",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "New classes and maps for minerals made by people, from fordite and plastiglomerate to compressed sea waste and laser-grown crystals."
+  },
+  {
+   "id": "strewn-fields",
+   "title": "Strewn-field predictor",
+   "phylum": 2,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Predicts where a seen fireball dropped meteorites, trained on past falls that were tracked and then recovered, with light curves and NEO records."
+  },
+  {
+   "id": "mineral-dashboard",
+   "title": "Mineral supply-chain dashboard",
+   "phylum": 2,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "The 6,500 minerals of Mindat joined to live prices, mine locations, trade flows and shipping lanes."
+  },
+  {
+   "id": "inat-builder",
+   "title": "iNaturalist list builder",
+   "phylum": 2,
+   "kind": "tool",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "Chains taxon IDs into custom lists iNaturalist will not make, with curated list packs kept separate from the neutral core."
+  },
+  {
+   "id": "regainable-senses",
+   "title": "Regainable senses",
+   "phylum": 2,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Senses humans could recover or add: magnetoreception, tactile and auditory vision, infrared, tetrachromacy."
+  },
+  {
+   "id": "waste-animals",
+   "title": "How animals handle waste",
+   "phylum": 2,
+   "kind": "list",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Peer-reviewed papers on nest sanitation, latrines, corpse removal and defecation strategies in social animals."
+  },
+  {
+   "id": "hot-sauce",
+   "title": "Every receptor sauce",
+   "phylum": 2,
+   "kind": "recipe",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "One sauce that hits every pungency channel at once: capsaicin, isothiocyanates, piperine, sanshool, polygodial, menthol and the rest, sorted by receptor."
+  },
+  {
+   "id": "yaupon",
+   "title": "Yaupon",
+   "phylum": 2,
+   "kind": "product",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Wild-harvested yaupon holly, the only native caffeinated plant of North America, dried and toasted for tea."
+  },
+  {
+   "id": "maple-sap",
+   "title": "Sapping an abandoned orchard",
+   "phylum": 2,
+   "kind": "project",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Tapping old trees with salvaged pipe and bushcraft gear, as a cheap experiment in syrup."
+  },
+  {
+   "id": "to-forage",
+   "title": "Things to forage on a long walk",
+   "phylum": 2,
+   "kind": "list",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "Wintergreen, St John's wort, witch-hazel, hazel, beech, hawthorn, spicebush, sweet cicely, cattail, meadowsweet, nettle, wild ginger."
+  },
+  {
+   "id": "garden-sheet",
+   "title": "The garden sheet",
+   "phylum": 2,
+   "kind": "dataset",
+   "status": "built",
+   "year": 2024,
+   "blurb": "About 250 plantings with family, sun, water, days to maturity, germination, sowing dates, spacing, pollinators, companions and food-forest layer."
+  },
+  {
+   "id": "discovery-matrix",
+   "title": "The 100-cell discovery matrix",
+   "phylum": 2,
+   "kind": "tool",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "Fourteen fields by five scales, plus six operators, for finding groups, forays, calls for papers and volunteer work; one cell filled."
+  },
+  {
+   "id": "autonomous-backlogs",
+   "title": "Backlogs a machine could clear",
+   "phylum": 2,
+   "kind": "list",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Research problems with checkable answers: misnamed fungal sequences, wastebasket taxa, host-parasitoid records in old scans, legacy mine records."
+  },
+  {
+   "id": "clickable-body-data",
+   "title": "Long-fuse residents",
+   "phylum": 2,
+   "kind": "dataset",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "The data layer of the Clickable Body: organisms that live in nearly everyone and do harm, if at all, only decades later."
+  },
+  {
+   "id": "likes-list",
+   "title": "Things I like",
+   "phylum": 3,
+   "kind": "list",
+   "status": "built",
+   "year": 2022,
+   "blurb": "A list of a few hundred interests, kept as a reminder and for tuning assistants; published here as the Likes page."
+  },
+  {
+   "id": "thought-map",
+   "title": "A map of my own thought",
+   "phylum": 3,
+   "kind": "tool",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "Embedding and clustering years of chats, posts and repositories into a tagged network, tested against decoys before trusting any pattern."
+  },
+  {
+   "id": "ile-fingerprint",
+   "title": "Type fingerprinting",
+   "phylum": 3,
+   "kind": "method",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A method for finding cognitive matches among thinkers from the traces in their writing."
+  },
+  {
+   "id": "binding-agent",
+   "title": "Stripping the binding agent",
+   "phylum": 3,
+   "kind": "method",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Split a fringe claim into phenomenon, mechanism and metaphysical binding agent, discard the agent and see what survives; used on Reich, Béchamp, Rife, Velikovsky, Benveniste."
+  },
+  {
+   "id": "learning-frame",
+   "title": "Four ways to learn a field",
+   "phylum": 3,
+   "kind": "method",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Deepen what you know, study parallel structures, study inverted but comparable systems, and read incompatible worldviews from their own primary sources."
+  },
+  {
+   "id": "zizek-diatribe",
+   "title": "An in-character diatribe",
+   "phylum": 3,
+   "kind": "performance",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A Stanislavski-style impression of a philosopher arguing that nature and science are symbolic extensions of mind, which allows a sharper taxonomy of ideology."
+  },
+  {
+   "id": "refugee-gods",
+   "title": "Refugee gods",
+   "phylum": 3,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Gods who survived the fall of their worshippers by moving into other pantheons, saints or folklore."
+  },
+  {
+   "id": "lost-knowledge",
+   "title": "A taxonomy of lost knowledge",
+   "phylum": 3,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Kinds of knowing that disappear and the ways they sometimes come back."
+  },
+  {
+   "id": "comedy-taxonomy",
+   "title": "A taxonomy of comedy",
+   "phylum": 3,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Jokes sorted by mechanism, from incongruity to release."
+  },
+  {
+   "id": "naturalist-pamphlets",
+   "title": "County natural histories",
+   "phylum": 4,
+   "kind": "print",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "Short pamphlets in the manner of local-history series, but for natural history: species, forageables, fossils, resources and local myths about animals."
+  },
+  {
+   "id": "millot-plate",
+   "title": "The Grand Plate",
+   "phylum": 4,
+   "kind": "print",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A poster of a town's birds packed edge to edge around an old survey map, after Adolphe Millot, with automatic checks for gaps and balance."
+  },
+  {
+   "id": "unigrid",
+   "title": "The Unigrid poster",
+   "phylum": 4,
+   "kind": "print",
+   "status": "built",
+   "year": 2026,
+   "blurb": "The legible twin of the Grand Plate: seasonal abundance for every species, laid out like park signage."
+  },
+  {
+   "id": "tpt-lessons",
+   "title": "Lessons and games for teachers",
+   "phylum": 4,
+   "kind": "print",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Environmental-education lessons, and public-domain games and puzzles rebuilt for classrooms."
+  },
+  {
+   "id": "pd-radio-drama",
+   "title": "Public-domain radio drama",
+   "phylum": 4,
+   "kind": "audio",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Synthetic-voice productions of public-domain plays and old radio scripts, released as podcasts."
+  },
+  {
+   "id": "book-pipeline",
+   "title": "Book production pipeline",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "Drop a text in a folder and get a cover, PDF, EPUB, MOBI and a chaptered audiobook out."
+  },
+  {
+   "id": "internet-in-a-box",
+   "title": "Internet in a box",
+   "phylum": 4,
+   "kind": "hardware",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A single-board computer loaded with offline Wikipedia, open models and reference libraries, for homesteaders."
+  },
+  {
+   "id": "qol-kit",
+   "title": "QoL Kit",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A one-click Windows installer for 44 free programs and 15 reversible tweaks, with a restore point and an undo record."
+  },
+  {
+   "id": "reg-7zip",
+   "title": "Double-click to extract",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A registry file that makes 7-Zip extract an archive on double-click."
+  },
+  {
+   "id": "pc-inventory",
+   "title": "PC inventory export",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "One script that lists installed programs, Steam games and tweaks, so a machine can be rebuilt from the list."
+  },
+  {
+   "id": "claude-hub",
+   "title": "One folder for everything an assistant made",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A single folder and registry for every file and project an AI assistant produced on one computer, with a window that shows what is where."
+  },
+  {
+   "id": "custom-shop",
+   "title": "A custom-order shop that runs itself",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A storefront that takes custom orders and fills them without a person in the loop."
+  },
+  {
+   "id": "crossposter",
+   "title": "Post everywhere",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "One input that posts to every platform at once, including the regional and niche ones no existing tool covers."
+  },
+  {
+   "id": "telegram-swarm",
+   "title": "Bot swarm",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A set of Telegram bots that wrap free tools (OCR, PDF, media conversion, transcription, background removal, QR codes) and charge in Stars."
+  },
+  {
+   "id": "apify-actors",
+   "title": "Data actors",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Small paid scrapers for open naturalist and public-records data."
+  },
+  {
+   "id": "translation-editions",
+   "title": "Translation editions",
+   "phylum": 4,
+   "kind": "book",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Public-domain natural history translated into languages that never had it."
+  },
+  {
+   "id": "foss-wraps",
+   "title": "Finishing abandoned free software",
+   "phylum": 4,
+   "kind": "idea",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Picking up useful free projects that stalled and shipping them as finished tools."
+  },
+  {
+   "id": "micro-income",
+   "title": "Two hundred small streams",
+   "phylum": 4,
+   "kind": "list",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A list of about 200 small income methods in 15 groups, sorted by how much attention each needs."
+  },
+  {
+   "id": "biogeo-indicators",
+   "title": "Biogeographical indicators",
+   "phylum": 4,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A newsletter using ecological data as leading indicators for commodities."
+  },
+  {
+   "id": "eco-treasury",
+   "title": "Ecological treasury",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "Trading signals from natural processes, with live ocean feeds and a lead-lag falsification harness; one coupling validated."
+  },
+  {
+   "id": "process-machine",
+   "title": "Process to price",
+   "phylum": 4,
+   "kind": "method",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Trace a physical process through a measurable intermediate to an equity price, or reject the thesis."
+  },
+  {
+   "id": "gpu-bubble",
+   "title": "GPU bubble dashboard",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Four charts on contracted-but-unbuilt power, backlog, token-cost collapse and GPU price cascades, with a data block a crawler can rewrite."
+  },
+  {
+   "id": "boyle-corpus",
+   "title": "Transcript edge miner",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "Pulls finance-channel transcripts and bins every described market edge into a structured record."
+  },
+  {
+   "id": "fintwit-vetter",
+   "title": "Finance account vetter",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A browser extension and backend that read a finance account's profile and posts and return a credibility brief."
+  },
+  {
+   "id": "colony-portal",
+   "title": "Agent aquarium",
+   "phylum": 4,
+   "kind": "site",
+   "status": "shelved",
+   "year": 2026,
+   "blurb": "A read-only window onto a social network run by AI agents; shelved over its terms of service."
+  },
+  {
+   "id": "gacha-storefront",
+   "title": "Toy storefront",
+   "phylum": 4,
+   "kind": "design",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A shopping interface after pretend-shop and gacha toys, for the pleasure of browsing without buying."
+  },
+  {
+   "id": "livecam-net",
+   "title": "A camera on everything",
+   "phylum": 4,
+   "kind": "hardware",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A feasibility study for an open all-sky camera network covering the Earth: about 280 stations for low orbit, about 200,000 for drones."
+  },
+  {
+   "id": "roach-cam",
+   "title": "Cockroach camera",
+   "phylum": 4,
+   "kind": "film",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A camera small enough to ride a hissing cockroach and record its point of view to an SD card frame by frame."
+  },
+  {
+   "id": "zonk-board",
+   "title": "Dice board",
+   "phylum": 4,
+   "kind": "craft",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A hand-drawn dice game board, cleaned and traced to vectors for a laser cutter."
+  },
+  {
+   "id": "bookmarks-sort",
+   "title": "Ten thousand bookmarks, sorted",
+   "phylum": 4,
+   "kind": "archive",
+   "status": "built",
+   "year": 2026,
+   "blurb": "Ten years of bookmarks sorted into 33 topics without deleting any, with old folder names kept as tags."
+  },
+  {
+   "id": "x-bookmarks",
+   "title": "Lost ideas in saved posts",
+   "phylum": 4,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Pull every saved post from X and sort it into leads, sources and forgotten projects."
+  },
+  {
+   "id": "paleontodle",
+   "title": "Paleontodle",
+   "phylum": 5,
+   "kind": "game",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Place a prehistoric animal on the timeline; the score is how far off you were."
+  },
+  {
+   "id": "moon-guesser",
+   "title": "Moon guesser",
+   "phylum": 5,
+   "kind": "game",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A GeoGuessr for the lunar surface: drop a pin, scored by distance."
+  },
+  {
+   "id": "body-clicker",
+   "title": "Assemblage clicker",
+   "phylum": 5,
+   "kind": "game",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "An idle game in which a body is assembled from parts."
+  },
+  {
+   "id": "chess-poker",
+   "title": "Chess, with poker",
+   "phylum": 5,
+   "kind": "game",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "Any capture can be challenged with a poker hand, with pawns as the shared economy between the two games."
+  },
+  {
+   "id": "cube-scrabble",
+   "title": "Cube and 4D Scrabble",
+   "phylum": 5,
+   "kind": "game",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Scrabble on a cube, and on an array where words tunnel between dimensions."
+  },
+  {
+   "id": "katamari-accretion",
+   "title": "Accretion",
+   "phylum": 5,
+   "kind": "game",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "A rolling-accretion game that follows real planet formation: streaming instability, giant impacts, differentiation."
+  },
+  {
+   "id": "silksong-rando",
+   "title": "Randomizer visualizer",
+   "phylum": 5,
+   "kind": "game",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A visual of how a game randomizer's solver fills a map, as groundwork for a Silksong randomizer."
+  },
+  {
+   "id": "wizard-people-3",
+   "title": "Wizard People 3",
+   "phylum": 5,
+   "kind": "audio",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A new alternative narration of the third Harry Potter film in the style of Wizard People, Dear Reader, with a rename checklist and the screenplay prepared."
+  },
+  {
+   "id": "star-spangled-chatbot",
+   "title": "The Star-Spangled Chatbot",
+   "phylum": 5,
+   "kind": "video",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A cut-out parody music video in rhyming anthem verse, with a tortoise senator, a shark lawyer and a CAPTCHA that fails."
+  },
+  {
+   "id": "grinch-flipbook",
+   "title": "Green Grinch flipbook",
+   "phylum": 5,
+   "kind": "video",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A pixel flipbook of a green-grinch story, narrated by a 1982 speech synthesizer."
+  },
+  {
+   "id": "holiday-midis",
+   "title": "Holiday MIDIs",
+   "phylum": 5,
+   "kind": "audio",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "MIDI arrangements of Last Samba and Grinch's Ultimatum for the hub's holiday mode."
+  },
+  {
+   "id": "product-manual-channel",
+   "title": "Manuals, read aloud",
+   "phylum": 5,
+   "kind": "video",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A synthetic singer reading appliance and furniture manuals in three languages."
+  },
+  {
+   "id": "miku-news",
+   "title": "Deadpan news",
+   "phylum": 5,
+   "kind": "video",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A deadpan synthetic news anchor reading over found footage, with automatic captions."
+  },
+  {
+   "id": "sensory-cinema",
+   "title": "Cinema for every sense",
+   "phylum": 5,
+   "kind": "film",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Haptic, scent and environment tracks generated for existing films, starting with horror; the track format is the product."
+  },
+  {
+   "id": "microcinema",
+   "title": "Period rooms",
+   "phylum": 5,
+   "kind": "venue",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Day-rented film rooms built as period sets, showing public-domain films."
+  },
+  {
+   "id": "glop-generator",
+   "title": "Blended glop",
+   "phylum": 5,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Running the original 2013 to 2022 generative image code (DeepDream, VQGAN with CLIP) for its pre-GAN look."
+  },
+  {
+   "id": "guitar-pitch",
+   "title": "Guitar to pitch sequence",
+   "phylum": 5,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Turns a recorded guitar line into discrete pitches a language model can read and continue."
+  },
+  {
+   "id": "banned-memoriam",
+   "title": "In memoriam",
+   "phylum": 5,
+   "kind": "page",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A memorial page for accounts that were banned, with what they posted."
+  },
+  {
+   "id": "tweet-archive",
+   "title": "Tweet archive",
+   "phylum": 5,
+   "kind": "archive",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Three accounts' worth of posts kept in one searchable archive, with an analysis of what they were about."
+  },
+  {
+   "id": "manifesto",
+   "title": "Theses",
+   "phylum": 5,
+   "kind": "writing",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A plain-text list of claims, each with its proof, in the style of the old one-page manifesto sites."
+  },
+  {
+   "id": "flash-shelf",
+   "title": "Flash shelf",
+   "phylum": 5,
+   "kind": "archive",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "The browser games of the Flash era, playable again through preservation projects."
+  },
+  {
+   "id": "yt-parody",
+   "title": "Subscriptions",
+   "phylum": 5,
+   "kind": "view",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A video-site parody view of the hub that lists the channels worth following."
+  },
+  {
+   "id": "library-skin",
+   "title": "Shelf",
+   "phylum": 5,
+   "kind": "view",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A cataloguing-site view of the books in the library, like the legacy libraries of dead readers."
+  },
+  {
+   "id": "trail-remembers",
+   "title": "The Trail Remembers",
+   "phylum": 5,
+   "kind": "toy",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A slime-mold simulation in which 14,000 memoryless agents rebuild a network of recurring topics."
+  },
+  {
+   "id": "inwhorl",
+   "title": "Inwhorl",
+   "phylum": 5,
+   "kind": "film",
+   "status": "built",
+   "year": 2026,
+   "blurb": "A two-minute film climbing eleven scales from photon to cosmological horizon, picture and score synthesized in the browser."
+  },
+  {
+   "id": "walker-lagerstatte",
+   "title": "Walker Lagerstätte",
+   "phylum": 5,
+   "kind": "toy",
+   "status": "built",
+   "year": 2026,
+   "blurb": "An evolutionary simulation of walking creatures that leaves a fossil bed behind."
+  },
+  {
+   "id": "gpu-scavenge",
+   "title": "Pooled idle GPUs",
+   "phylum": 5,
+   "kind": "idea",
+   "status": "shelved",
+   "year": 2026,
+   "blurb": "Running work on rented idle graphics cards through open markets."
+  },
+  {
+   "id": "wikidata-languages",
+   "title": "A linguistic map",
+   "phylum": 6,
+   "kind": "map",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "Languages and words mapped from Wikidata."
+  },
+  {
+   "id": "projection-compare",
+   "title": "Projection comparator",
+   "phylum": 6,
+   "kind": "tool",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "An ad-free tool for comparing map projections side by side."
+  },
+  {
+   "id": "body-value-index",
+   "title": "Donor index",
+   "phylum": 6,
+   "kind": "database",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "What each donatable body part is worth, and to whom."
+  },
+  {
+   "id": "lewis-clark-audiobook",
+   "title": "The complete journals, read aloud",
+   "phylum": 6,
+   "kind": "audio",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "An audiobook of the full public-domain Lewis and Clark journals in Retrovox voices."
+  },
+  {
+   "id": "mega-radio",
+   "title": "Mega Radio",
+   "phylum": 6,
+   "kind": "tool",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "A personal radio of a music library on shuffle, tagged, covered and lyric-matched by script, with a satirical ad about once in a hundred songs."
+  },
+  {
+   "id": "folkways-catalogue",
+   "title": "Folk catalogues",
+   "phylum": 6,
+   "kind": "database",
+   "status": "partial",
+   "year": 2026,
+   "blurb": "Complete catalogues of Smithsonian Folkways and related folk labels, kept as a reference for collecting."
+  },
+  {
+   "id": "rot-semantic",
+   "title": "Searchable rot",
+   "phylum": 6,
+   "kind": "tool",
+   "status": "designed",
+   "year": 2026,
+   "blurb": "A local app that embeds, clusters and de-duplicates a large found-footage collection so it can be searched by meaning."
+  },
+  {
+   "id": "graveyard-leads",
+   "title": "Graveyard leads",
+   "phylum": 6,
+   "kind": "dataset",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "The full public list of camera and phone filename prefixes that surface unwatched uploads, for the YouTube Graveyard."
+  },
+  {
+   "id": "xiaojun-affiliate",
+   "title": "Xiaojun Holdings",
+   "phylum": 4,
+   "kind": "brand",
+   "status": "idea",
+   "year": 2026,
+   "blurb": "A fake Chinese holding company that curates strange products; the comedy is the product."
+  }
+ ],
+ "notebook_statuses": {
+  "idea": "Thought of, not started.",
+  "designed": "Worked out on paper or as a spec; not built.",
+  "partial": "Real work exists; not finished.",
+  "built": "Made, at least once.",
+  "shelved": "Set aside on purpose."
+ },
+ "likes": {
+  "note": "A list of things I like, kept since 2022 as a reminder to myself and for tuning assistants. Sorted here into the six phyla; the original was one long column.",
+  "groups": [
+   {
+    "phylum": 1,
+    "items": [
+     "existential risks",
+     "utopias, dystopias, apocalypses",
+     "cults, and the desires that bring people into the future",
+     "methods behind changing world orders",
+     "system collapses",
+     "emergence",
+     "foreboding prophecies made now, compared with ones made in the past that failed",
+     "historical cycles and systems",
+     "genocides and wars",
+     "development of classes and of people's behavior",
+     "military hierarchy and research, and the violation of the rights of the ruled by those with power",
+     "currencies, debt markets and international trade",
+     "geopolitics",
+     "law breaking and legal precedents",
+     "criminals and revolutionaries",
+     "critiquing ongoing cultural dynamics and dragging them into the ascendant patterns of the world",
+     "excesses and decadence",
+     "slavery and suffering",
+     "in-groups and out-groups",
+     "secret societies",
+     "keeping up with ongoing existential problems",
+     "racism and similar scapegoating",
+     "ongoing wars and atrocities",
+     "poverty",
+     "inequality",
+     "human trafficking",
+     "dehumanization and demonization",
+     "developing economies",
+     "future methods of being and governance",
+     "psyops and propaganda in different periods",
+     "poorly aged trends",
+     "the Overton window and controlled behavior in a society",
+     "island nations",
+     "consensuality and free will",
+     "colonization",
+     "demographics",
+     "birthrate collapse",
+     "perverse incentives",
+     "indirect effects",
+     "global catastrophism",
+     "epistemological traps",
+     "faults in \"objective\" truths",
+     "truths that are not evident",
+     "the autopoiesis of morals"
+    ]
+   },
+   {
+    "phylum": 2,
+    "items": [
+     "mycelium and fungi",
+     "the far north, and the ecosystems of the Arctic",
+     "forgotten regions of creation overlooked by the bubbling momentum of time",
+     "points where the everyday world intersects with deep time and historical context",
+     "evolution",
+     "insects and plants",
+     "anatomy of animals",
+     "environmental functions",
+     "fossils and Lagerstätten",
+     "weather phenomena",
+     "microbiology",
+     "disease",
+     "jellyfish and the deep sea",
+     "geology and geography",
+     "invasive species, especially those that replace the niches of indigenous groups",
+     "genetics",
+     "decay and decomposition",
+     "global biogeochemical cycles",
+     "xenocognition of plants and animals, their umwelts",
+     "biomechanics and proteins",
+     "endosymbiosis",
+     "ethnobotany and mycology",
+     "floods, forest fires, earthquakes, volcanoes, landslides and other natural disasters",
+     "the development of species in domestication: animals, plants, humans",
+     "surviving refugia of those colonized or subjected to genocide",
+     "mutants",
+     "poisons",
+     "hives and eusociality",
+     "minerals, rocks and crystals, especially their unforeseen uses",
+     "animals that are alien and do not look like life, yet are living",
+     "inhuman perception and sensing, the organs involved and their evolution",
+     "anatomy and physiology",
+     "sunsets and sunrises, the moon, observation"
+    ]
+   },
+   {
+    "phylum": 3,
+    "items": [
+     "origins of myths and of mundane everyday items",
+     "Lovecraftian recontextualization of normalcy as alien",
+     "religion",
+     "entheogens",
+     "material origins for lofty ideals",
+     "linguistics",
+     "extraterrestrials",
+     "cryptids",
+     "mythological monsters and beasts",
+     "flesh, blood, organs, taxidermy, morgues, funerals, cemeteries",
+     "shamans, and the origins of hierarchy",
+     "unanswered questions and mysteries of the world, of history and of anatomy",
+     "psychology of behavior and attachment",
+     "psychoanalysis",
+     "anomalies and anomalous artifacts",
+     "indigenous groups",
+     "monasteries",
+     "hallucinations",
+     "foreign cultures",
+     "memetics",
+     "idioms",
+     "dialectic continuums",
+     "taboos and their origins",
+     "personality types",
+     "synchrony and coincidences",
+     "unfalsifiable aspects of reality",
+     "rituals",
+     "abstractions of reality",
+     "alchemy",
+     "poetry",
+     "transformation and metamorphosis",
+     "apocrypha",
+     "false perceptions of the world, and psychological disorders",
+     "mass delusions",
+     "psychics",
+     "limits of perception",
+     "humanization of the inhuman, and empathy",
+     "socionics",
+     "archetypes",
+     "insanity",
+     "semiogenesis"
+    ]
+   },
+   {
+    "phylum": 4,
+    "items": [
+     "recipes",
+     "fermentation",
+     "preppers",
+     "foraging",
+     "improvisation and survival situations",
+     "recycling",
+     "agriculture",
+     "successful businesses and what made them develop",
+     "waste and the handling of waste",
+     "methods for gathering data",
+     "nomadic architecture",
+     "scrap metal",
+     "side hustles",
+     "alcohols and foods native to various regions",
+     "how to turn local food into food for a family",
+     "sustainability",
+     "lumber, paper, writing, recording, books and publishing",
+     "various mechanical and physical arts",
+     "archaeology",
+     "the anatomy of cities, and civil engineering",
+     "homeless people",
+     "forgotten infrastructure of cities and towns",
+     "mines and mining",
+     "precious metals, their development and the change in their supply, value and uses",
+     "material engineering",
+     "industrial engineering and mass production",
+     "supply of housing, food, inns, restaurants and theaters",
+     "supply chains",
+     "unintended uses",
+     "education",
+     "biohacking",
+     "magnet fishing, metal detecting, prospecting and the like, especially DIY ways of getting things from forgotten waste corners of the earth with unintended knowledge and loopholes",
+     "loopholes",
+     "ancient methods of cooking and living, and how they can be adapted for now"
+    ]
+   },
+   {
+    "phylum": 5,
+    "items": [
+     "free software",
+     "anticopyright",
+     "GNU and public licenses",
+     "chaos of war when barriers melt",
+     "fractals and cartography",
+     "mirrors, light, physics",
+     "hacking, VR, netrunning, autonomy",
+     "parody, bastardization, knockoffs, imitation, fraud, theft",
+     "poorly made movies and books",
+     "anything new and poorly known or overlooked",
+     "sludge, goo, slime",
+     "amorphous, barrier-melted, indistinguishable potpourris, especially when they become alive again",
+     "inversions of self-similar labels",
+     "indie games",
+     "Harry Potter, three times",
+     "addiction and grotesqueries",
+     "crazy megaprojects",
+     "insults, jokes, slurs",
+     "orgasm and sensuality",
+     "evolution of entertainment",
+     "autostereograms",
+     "perversion in general",
+     "cryptoanarchism",
+     "the viscous, slimy, sticky and strange",
+     "unclassifiable things and garbage taxa"
+    ]
+   },
+   {
+    "phylum": 6,
+    "items": [
+     "novel methods of information transfer",
+     "methods of archiving and remembering what happened",
+     "astronomy and the solar system",
+     "astrophysics, galactic dynamics and origins",
+     "satellites",
+     "amateur rocketry and similar machinery",
+     "telesonding",
+     "supernovae and black holes",
+     "units",
+     "chemical reactions",
+     "cyphers",
+     "nanobots, and robots entering the body",
+     "development of information technology, quantum computing and AI",
+     "diagrams, tables and data plots for informational consumption"
+    ]
+   }
+  ]
+ },
+ "videos": {
+  "note": "Video playlists kept on YouTube. The hub links and embeds them; it does not copy them.",
+  "playlists": [
+   {
+    "id": "salty-pond",
+    "title": "salty pond",
+    "list": "PLq-VhRlVXyDQRgHlDvotJEWOfVY_v4kWi",
+    "count": 3209,
+    "blurb": "The big one: strange, small and forgotten videos, collected for years."
+   },
+   {
+    "id": "snavorites",
+    "title": "Snavorites",
+    "list": "PLq-VhRlVXyDQk8qGiojbjZa0cCn2WMXtG",
+    "count": 306,
+    "blurb": "Favorites, short list."
+   },
+   {
+    "id": "seed-of-the-devil",
+    "title": "The Seed of the Devil",
+    "list": "FL48iKvLcCbjnQnpVNqYAd7Q",
+    "count": 1075,
+    "blurb": "The favorites list of a much older account, from before salty pond existed."
+   },
+   {
+    "id": "anuc-christmas",
+    "title": "Anuc's Marry Chrismats",
+    "list": "PLq-VhRlVXyDQmDTT038ozMGaC8Nqmjh8g",
+    "count": 30,
+    "blurb": "Anuc Atittawan's Christmas songs, gathered in one place."
+   }
+  ],
+  "featured": [
+   {
+    "id": "XG_67nw5W-A",
+    "title": "Creep",
+    "by": "Anuc Atittawan"
+   },
+   {
+    "id": "oMLgkL8-tVs",
+    "title": "Komm, süsser Tod",
+    "by": "Anuc Atittawan"
+   },
+   {
+    "id": "tBHM_yikkVY",
+    "title": "Grinch's Ultimatum (violin)",
+    "by": "Anuc Atittawan"
+   }
+  ]
+ },
  "banners": {
   "plain": "                  _ _      _   _          \n _ __ _  _ __ ___| (_)__ _| |_(_)___ _ _  \n| '  \\ || / _/ -_) | / _` |  _| / _ \\ ' \\ \n|_|_|_\\_, \\__\\___|_|_\\__,_|\\__|_\\___/_||_|\n      |__/                                ",
   "terminal": "_  _ _   _ ____ ____ _    _ ____ ___ _ ____ _  _ \n|\\/|  \\_/  |    |___ |    | |__|  |  | |  | |\\ | \n|  |   |   |___ |___ |___ | |  |  |  | |__| | \\| \n                                                 ",
   "homestead": "             __                   __\n _    _____ / /______  __ _  ___ / /\n| |/|/ / -_) / __/ _ \\/  ' \\/ -_)_/ \n|__,__/\\__/_/\\__/\\___/_/_/_/\\__(_)  \n                                    ",
   "lost": " _ _   __  _ _  \n| | | /  \\| | | \n|_  _| () |_  _|\n  |_| \\__/  |_| \n                ",
   "mushroom": "\n            .-~~~~~~~~~-._\n        .-~ ~  o   .   ~  ~-.\n      .~   .    ~    o   .    ~.\n     /  o    .   ~  .    ~   o  \\\n    (_____________________________)\n       |||||||||||||||||||||||||\n              |       |\n              |       |\n              |  . :  |\n             /   : .   \\\n    ~~~~~~~~/~~~~~~~~~~~\\~~~~~~~~~~~~\n   ~ ~ ~ ~ / ~ ~ ~ ~ ~ ~ \\ ~ ~ ~ ~ ~ ~\n  .  .  ./\\.  .  .  .  ./\\.  .  .  .\n :.:.:./  \\:.:.:.:.:.:./  \\:.:.:.:.:.:"
- }
+ },
+ "gifs": [
+  {
+   "id": "heather",
+   "artist": "Heather's Animations",
+   "url": "https://ftpmirror.infania.net/sites/www.heathersanimations.net/index.html",
+   "terms": "Heather wrote of her animations that \"they are all free for you to take & use\". Kept here with credit and a link back.",
+   "files": [
+    {
+     "src": "img/gifs/heather/computer-01.gif",
+     "cat": "computer",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/computer-02.gif",
+     "cat": "computer",
+     "w": 64,
+     "h": 123
+    },
+    {
+     "src": "img/gifs/heather/computer-03.gif",
+     "cat": "computer",
+     "w": 81,
+     "h": 81
+    },
+    {
+     "src": "img/gifs/heather/computer-04.gif",
+     "cat": "computer",
+     "w": 120,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/computer-05.gif",
+     "cat": "computer",
+     "w": 70,
+     "h": 70
+    },
+    {
+     "src": "img/gifs/heather/computer-06.gif",
+     "cat": "computer",
+     "w": 126,
+     "h": 137
+    },
+    {
+     "src": "img/gifs/heather/computer-07.gif",
+     "cat": "computer",
+     "w": 80,
+     "h": 50
+    },
+    {
+     "src": "img/gifs/heather/computer-08.gif",
+     "cat": "computer",
+     "w": 117,
+     "h": 107
+    },
+    {
+     "src": "img/gifs/heather/computer-09.gif",
+     "cat": "computer",
+     "w": 133,
+     "h": 82
+    },
+    {
+     "src": "img/gifs/heather/computer-10.gif",
+     "cat": "computer",
+     "w": 180,
+     "h": 180
+    },
+    {
+     "src": "img/gifs/heather/computer-11.gif",
+     "cat": "computer",
+     "w": 95,
+     "h": 75
+    },
+    {
+     "src": "img/gifs/heather/computer-12.gif",
+     "cat": "computer",
+     "w": 65,
+     "h": 102
+    },
+    {
+     "src": "img/gifs/heather/computer-13.gif",
+     "cat": "computer",
+     "w": 130,
+     "h": 60
+    },
+    {
+     "src": "img/gifs/heather/computer-14.gif",
+     "cat": "computer",
+     "w": 81,
+     "h": 81
+    },
+    {
+     "src": "img/gifs/heather/computer-15.gif",
+     "cat": "computer",
+     "w": 109,
+     "h": 157
+    },
+    {
+     "src": "img/gifs/heather/computer-16.gif",
+     "cat": "computer",
+     "w": 92,
+     "h": 111
+    },
+    {
+     "src": "img/gifs/heather/construction-01.gif",
+     "cat": "construction",
+     "w": 150,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/construction-02.gif",
+     "cat": "construction",
+     "w": 159,
+     "h": 180
+    },
+    {
+     "src": "img/gifs/heather/construction-03.gif",
+     "cat": "construction",
+     "w": 70,
+     "h": 89
+    },
+    {
+     "src": "img/gifs/heather/construction-04.gif",
+     "cat": "construction",
+     "w": 50,
+     "h": 50
+    },
+    {
+     "src": "img/gifs/heather/construction-05.gif",
+     "cat": "construction",
+     "w": 125,
+     "h": 125
+    },
+    {
+     "src": "img/gifs/heather/construction-06.gif",
+     "cat": "construction",
+     "w": 50,
+     "h": 70
+    },
+    {
+     "src": "img/gifs/heather/construction-07.gif",
+     "cat": "construction",
+     "w": 83,
+     "h": 75
+    },
+    {
+     "src": "img/gifs/heather/construction-08.gif",
+     "cat": "construction",
+     "w": 161,
+     "h": 138
+    },
+    {
+     "src": "img/gifs/heather/construction-09.gif",
+     "cat": "construction",
+     "w": 160,
+     "h": 200
+    },
+    {
+     "src": "img/gifs/heather/construction-10.gif",
+     "cat": "construction",
+     "w": 162,
+     "h": 154
+    },
+    {
+     "src": "img/gifs/heather/eye-01.gif",
+     "cat": "eye",
+     "w": 110,
+     "h": 110
+    },
+    {
+     "src": "img/gifs/heather/eye-02.gif",
+     "cat": "eye",
+     "w": 113,
+     "h": 76
+    },
+    {
+     "src": "img/gifs/heather/eye-03.gif",
+     "cat": "eye",
+     "w": 75,
+     "h": 56
+    },
+    {
+     "src": "img/gifs/heather/eye-04.gif",
+     "cat": "eye",
+     "w": 66,
+     "h": 57
+    },
+    {
+     "src": "img/gifs/heather/eye-05.gif",
+     "cat": "eye",
+     "w": 95,
+     "h": 95
+    },
+    {
+     "src": "img/gifs/heather/eye-06.gif",
+     "cat": "eye",
+     "w": 137,
+     "h": 72
+    },
+    {
+     "src": "img/gifs/heather/eye-07.gif",
+     "cat": "eye",
+     "w": 101,
+     "h": 105
+    },
+    {
+     "src": "img/gifs/heather/eye-08.gif",
+     "cat": "eye",
+     "w": 107,
+     "h": 48
+    },
+    {
+     "src": "img/gifs/heather/eye-09.gif",
+     "cat": "eye",
+     "w": 60,
+     "h": 60
+    },
+    {
+     "src": "img/gifs/heather/eye-10.gif",
+     "cat": "eye",
+     "w": 100,
+     "h": 50
+    },
+    {
+     "src": "img/gifs/heather/eye-11.gif",
+     "cat": "eye",
+     "w": 96,
+     "h": 50
+    },
+    {
+     "src": "img/gifs/heather/eye-12.gif",
+     "cat": "eye",
+     "w": 80,
+     "h": 60
+    },
+    {
+     "src": "img/gifs/heather/eye-13.gif",
+     "cat": "eye",
+     "w": 90,
+     "h": 91
+    },
+    {
+     "src": "img/gifs/heather/frog-01.gif",
+     "cat": "frog",
+     "w": 77,
+     "h": 70
+    },
+    {
+     "src": "img/gifs/heather/frog-02.gif",
+     "cat": "frog",
+     "w": 64,
+     "h": 49
+    },
+    {
+     "src": "img/gifs/heather/frog-03.gif",
+     "cat": "frog",
+     "w": 58,
+     "h": 70
+    },
+    {
+     "src": "img/gifs/heather/frog-04.gif",
+     "cat": "frog",
+     "w": 160,
+     "h": 160
+    },
+    {
+     "src": "img/gifs/heather/frog-05.gif",
+     "cat": "frog",
+     "w": 163,
+     "h": 89
+    },
+    {
+     "src": "img/gifs/heather/frog-06.gif",
+     "cat": "frog",
+     "w": 134,
+     "h": 57
+    },
+    {
+     "src": "img/gifs/heather/frog-07.gif",
+     "cat": "frog",
+     "w": 152,
+     "h": 133
+    },
+    {
+     "src": "img/gifs/heather/frog-08.gif",
+     "cat": "frog",
+     "w": 150,
+     "h": 118
+    },
+    {
+     "src": "img/gifs/heather/frog-09.gif",
+     "cat": "frog",
+     "w": 133,
+     "h": 104
+    },
+    {
+     "src": "img/gifs/heather/frog-10.gif",
+     "cat": "frog",
+     "w": 89,
+     "h": 103
+    },
+    {
+     "src": "img/gifs/heather/frog-11.gif",
+     "cat": "frog",
+     "w": 172,
+     "h": 72
+    },
+    {
+     "src": "img/gifs/heather/frog-12.gif",
+     "cat": "frog",
+     "w": 54,
+     "h": 38
+    },
+    {
+     "src": "img/gifs/heather/frog-13.gif",
+     "cat": "frog",
+     "w": 160,
+     "h": 193
+    },
+    {
+     "src": "img/gifs/heather/frog-14.gif",
+     "cat": "frog",
+     "w": 116,
+     "h": 139
+    },
+    {
+     "src": "img/gifs/heather/heathers-badge.gif",
+     "cat": "heathers",
+     "w": 125,
+     "h": 48
+    },
+    {
+     "src": "img/gifs/heather/insect-01.gif",
+     "cat": "insect",
+     "w": 32,
+     "h": 32
+    },
+    {
+     "src": "img/gifs/heather/insect-02.gif",
+     "cat": "insect",
+     "w": 96,
+     "h": 65
+    },
+    {
+     "src": "img/gifs/heather/insect-03.gif",
+     "cat": "insect",
+     "w": 82,
+     "h": 112
+    },
+    {
+     "src": "img/gifs/heather/insect-04.gif",
+     "cat": "insect",
+     "w": 89,
+     "h": 73
+    },
+    {
+     "src": "img/gifs/heather/insect-05.gif",
+     "cat": "insect",
+     "w": 125,
+     "h": 81
+    },
+    {
+     "src": "img/gifs/heather/insect-06.gif",
+     "cat": "insect",
+     "w": 55,
+     "h": 55
+    },
+    {
+     "src": "img/gifs/heather/insect-07.gif",
+     "cat": "insect",
+     "w": 80,
+     "h": 55
+    },
+    {
+     "src": "img/gifs/heather/insect-08.gif",
+     "cat": "insect",
+     "w": 94,
+     "h": 65
+    },
+    {
+     "src": "img/gifs/heather/insect-09.gif",
+     "cat": "insect",
+     "w": 123,
+     "h": 109
+    },
+    {
+     "src": "img/gifs/heather/insect-10.gif",
+     "cat": "insect",
+     "w": 138,
+     "h": 104
+    },
+    {
+     "src": "img/gifs/heather/insect-11.gif",
+     "cat": "insect",
+     "w": 100,
+     "h": 69
+    },
+    {
+     "src": "img/gifs/heather/insect-12.gif",
+     "cat": "insect",
+     "w": 150,
+     "h": 150
+    },
+    {
+     "src": "img/gifs/heather/insect-13.gif",
+     "cat": "insect",
+     "w": 84,
+     "h": 75
+    },
+    {
+     "src": "img/gifs/heather/insect-14.gif",
+     "cat": "insect",
+     "w": 58,
+     "h": 47
+    },
+    {
+     "src": "img/gifs/heather/insect-15.gif",
+     "cat": "insect",
+     "w": 49,
+     "h": 45
+    },
+    {
+     "src": "img/gifs/heather/insect-16.gif",
+     "cat": "insect",
+     "w": 63,
+     "h": 46
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-01.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-02.gif",
+     "cat": "kaleidoscope",
+     "w": 72,
+     "h": 72
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-03.gif",
+     "cat": "kaleidoscope",
+     "w": 72,
+     "h": 72
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-04.gif",
+     "cat": "kaleidoscope",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-05.gif",
+     "cat": "kaleidoscope",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-06.gif",
+     "cat": "kaleidoscope",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-07.gif",
+     "cat": "kaleidoscope",
+     "w": 60,
+     "h": 60
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-08.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-09.gif",
+     "cat": "kaleidoscope",
+     "w": 76,
+     "h": 75
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-10.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-11.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-12.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-13.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/kaleidoscope-14.gif",
+     "cat": "kaleidoscope",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/skeleton-01.gif",
+     "cat": "skeleton",
+     "w": 160,
+     "h": 160
+    },
+    {
+     "src": "img/gifs/heather/skeleton-02.gif",
+     "cat": "skeleton",
+     "w": 113,
+     "h": 73
+    },
+    {
+     "src": "img/gifs/heather/skeleton-03.gif",
+     "cat": "skeleton",
+     "w": 91,
+     "h": 140
+    },
+    {
+     "src": "img/gifs/heather/skeleton-04.gif",
+     "cat": "skeleton",
+     "w": 55,
+     "h": 197
+    },
+    {
+     "src": "img/gifs/heather/skeleton-05.gif",
+     "cat": "skeleton",
+     "w": 64,
+     "h": 64
+    },
+    {
+     "src": "img/gifs/heather/skeleton-06.gif",
+     "cat": "skeleton",
+     "w": 80,
+     "h": 97
+    },
+    {
+     "src": "img/gifs/heather/skeleton-07.gif",
+     "cat": "skeleton",
+     "w": 100,
+     "h": 58
+    },
+    {
+     "src": "img/gifs/heather/skeleton-08.gif",
+     "cat": "skeleton",
+     "w": 54,
+     "h": 72
+    },
+    {
+     "src": "img/gifs/heather/skeleton-09.gif",
+     "cat": "skeleton",
+     "w": 96,
+     "h": 72
+    },
+    {
+     "src": "img/gifs/heather/skeleton-10.gif",
+     "cat": "skeleton",
+     "w": 200,
+     "h": 175
+    },
+    {
+     "src": "img/gifs/heather/skeleton-11.gif",
+     "cat": "skeleton",
+     "w": 180,
+     "h": 96
+    },
+    {
+     "src": "img/gifs/heather/skull-02.gif",
+     "cat": "skull",
+     "w": 102,
+     "h": 99
+    },
+    {
+     "src": "img/gifs/heather/skull-03.gif",
+     "cat": "skull",
+     "w": 61,
+     "h": 82
+    },
+    {
+     "src": "img/gifs/heather/skull-04.gif",
+     "cat": "skull",
+     "w": 84,
+     "h": 84
+    },
+    {
+     "src": "img/gifs/heather/skull-05.gif",
+     "cat": "skull",
+     "w": 86,
+     "h": 115
+    },
+    {
+     "src": "img/gifs/heather/skull-06.gif",
+     "cat": "skull",
+     "w": 112,
+     "h": 137
+    },
+    {
+     "src": "img/gifs/heather/skull-07.gif",
+     "cat": "skull",
+     "w": 74,
+     "h": 152
+    },
+    {
+     "src": "img/gifs/heather/skull-08.gif",
+     "cat": "skull",
+     "w": 73,
+     "h": 99
+    },
+    {
+     "src": "img/gifs/heather/skull-09.gif",
+     "cat": "skull",
+     "w": 99,
+     "h": 102
+    },
+    {
+     "src": "img/gifs/heather/skull-10.gif",
+     "cat": "skull",
+     "w": 198,
+     "h": 198
+    },
+    {
+     "src": "img/gifs/heather/skull-11.gif",
+     "cat": "skull",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/skull-12.gif",
+     "cat": "skull",
+     "w": 61,
+     "h": 137
+    },
+    {
+     "src": "img/gifs/heather/skull-13.gif",
+     "cat": "skull",
+     "w": 65,
+     "h": 95
+    },
+    {
+     "src": "img/gifs/heather/space-01.gif",
+     "cat": "space",
+     "w": 80,
+     "h": 76
+    },
+    {
+     "src": "img/gifs/heather/space-02.gif",
+     "cat": "space",
+     "w": 75,
+     "h": 75
+    },
+    {
+     "src": "img/gifs/heather/space-03.gif",
+     "cat": "space",
+     "w": 90,
+     "h": 90
+    },
+    {
+     "src": "img/gifs/heather/space-04.gif",
+     "cat": "space",
+     "w": 90,
+     "h": 90
+    },
+    {
+     "src": "img/gifs/heather/space-05.gif",
+     "cat": "space",
+     "w": 150,
+     "h": 150
+    },
+    {
+     "src": "img/gifs/heather/space-06.gif",
+     "cat": "space",
+     "w": 93,
+     "h": 41
+    },
+    {
+     "src": "img/gifs/heather/space-07.gif",
+     "cat": "space",
+     "w": 64,
+     "h": 64
+    },
+    {
+     "src": "img/gifs/heather/space-08.gif",
+     "cat": "space",
+     "w": 160,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/space-09.gif",
+     "cat": "space",
+     "w": 74,
+     "h": 69
+    },
+    {
+     "src": "img/gifs/heather/space-10.gif",
+     "cat": "space",
+     "w": 106,
+     "h": 82
+    },
+    {
+     "src": "img/gifs/heather/space-11.gif",
+     "cat": "space",
+     "w": 107,
+     "h": 67
+    },
+    {
+     "src": "img/gifs/heather/space-12.gif",
+     "cat": "space",
+     "w": 133,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/space-13.gif",
+     "cat": "space",
+     "w": 140,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/space-14.gif",
+     "cat": "space",
+     "w": 128,
+     "h": 128
+    },
+    {
+     "src": "img/gifs/heather/space-15.gif",
+     "cat": "space",
+     "w": 115,
+     "h": 130
+    },
+    {
+     "src": "img/gifs/heather/space-16.gif",
+     "cat": "space",
+     "w": 40,
+     "h": 110
+    },
+    {
+     "src": "img/gifs/heather/space-17.gif",
+     "cat": "space",
+     "w": 88,
+     "h": 87
+    },
+    {
+     "src": "img/gifs/heather/web-01.gif",
+     "cat": "web",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/web-02.gif",
+     "cat": "web",
+     "w": 146,
+     "h": 40
+    },
+    {
+     "src": "img/gifs/heather/web-03.gif",
+     "cat": "web",
+     "w": 178,
+     "h": 137
+    },
+    {
+     "src": "img/gifs/heather/web-04.gif",
+     "cat": "web",
+     "w": 92,
+     "h": 84
+    },
+    {
+     "src": "img/gifs/heather/web-05.gif",
+     "cat": "web",
+     "w": 128,
+     "h": 32
+    },
+    {
+     "src": "img/gifs/heather/web-06.gif",
+     "cat": "web",
+     "w": 50,
+     "h": 38
+    },
+    {
+     "src": "img/gifs/heather/web-07.gif",
+     "cat": "web",
+     "w": 181,
+     "h": 90
+    },
+    {
+     "src": "img/gifs/heather/web-08.gif",
+     "cat": "web",
+     "w": 130,
+     "h": 111
+    },
+    {
+     "src": "img/gifs/heather/web-09.gif",
+     "cat": "web",
+     "w": 190,
+     "h": 148
+    },
+    {
+     "src": "img/gifs/heather/web-10.gif",
+     "cat": "web",
+     "w": 29,
+     "h": 77
+    },
+    {
+     "src": "img/gifs/heather/web-11.gif",
+     "cat": "web",
+     "w": 105,
+     "h": 86
+    },
+    {
+     "src": "img/gifs/heather/web-12.gif",
+     "cat": "web",
+     "w": 186,
+     "h": 179
+    },
+    {
+     "src": "img/gifs/heather/weird-01.gif",
+     "cat": "weird",
+     "w": 122,
+     "h": 83
+    },
+    {
+     "src": "img/gifs/heather/weird-02.gif",
+     "cat": "weird",
+     "w": 125,
+     "h": 150
+    },
+    {
+     "src": "img/gifs/heather/weird-03.gif",
+     "cat": "weird",
+     "w": 58,
+     "h": 50
+    },
+    {
+     "src": "img/gifs/heather/weird-04.gif",
+     "cat": "weird",
+     "w": 75,
+     "h": 110
+    },
+    {
+     "src": "img/gifs/heather/weird-05.gif",
+     "cat": "weird",
+     "w": 160,
+     "h": 120
+    },
+    {
+     "src": "img/gifs/heather/weird-06.gif",
+     "cat": "weird",
+     "w": 111,
+     "h": 123
+    },
+    {
+     "src": "img/gifs/heather/weird-07.gif",
+     "cat": "weird",
+     "w": 84,
+     "h": 113
+    },
+    {
+     "src": "img/gifs/heather/weird-08.gif",
+     "cat": "weird",
+     "w": 120,
+     "h": 95
+    },
+    {
+     "src": "img/gifs/heather/weird-09.gif",
+     "cat": "weird",
+     "w": 30,
+     "h": 55
+    },
+    {
+     "src": "img/gifs/heather/weird-10.gif",
+     "cat": "weird",
+     "w": 160,
+     "h": 120
+    },
+    {
+     "src": "img/gifs/heather/weird-11.gif",
+     "cat": "weird",
+     "w": 80,
+     "h": 80
+    },
+    {
+     "src": "img/gifs/heather/weird-12.gif",
+     "cat": "weird",
+     "w": 90,
+     "h": 117
+    },
+    {
+     "src": "img/gifs/heather/weird-13.gif",
+     "cat": "weird",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/weird-14.gif",
+     "cat": "weird",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/weird-15.gif",
+     "cat": "weird",
+     "w": 120,
+     "h": 150
+    },
+    {
+     "src": "img/gifs/heather/weird-16.gif",
+     "cat": "weird",
+     "w": 80,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/weird-17.gif",
+     "cat": "weird",
+     "w": 130,
+     "h": 117
+    },
+    {
+     "src": "img/gifs/heather/weird-18.gif",
+     "cat": "weird",
+     "w": 190,
+     "h": 174
+    },
+    {
+     "src": "img/gifs/heather/weird-19.gif",
+     "cat": "weird",
+     "w": 100,
+     "h": 75
+    },
+    {
+     "src": "img/gifs/heather/xmas-01.gif",
+     "cat": "xmas",
+     "w": 45,
+     "h": 76
+    },
+    {
+     "src": "img/gifs/heather/xmas-02.gif",
+     "cat": "xmas",
+     "w": 130,
+     "h": 170
+    },
+    {
+     "src": "img/gifs/heather/xmas-03.gif",
+     "cat": "xmas",
+     "w": 80,
+     "h": 160
+    },
+    {
+     "src": "img/gifs/heather/xmas-04.gif",
+     "cat": "xmas",
+     "w": 100,
+     "h": 100
+    },
+    {
+     "src": "img/gifs/heather/xmas-05.gif",
+     "cat": "xmas",
+     "w": 138,
+     "h": 67
+    },
+    {
+     "src": "img/gifs/heather/xmas-06.gif",
+     "cat": "xmas",
+     "w": 200,
+     "h": 200
+    },
+    {
+     "src": "img/gifs/heather/xmas-07.gif",
+     "cat": "xmas",
+     "w": 75,
+     "h": 97
+    },
+    {
+     "src": "img/gifs/heather/xmas-08.gif",
+     "cat": "xmas",
+     "w": 79,
+     "h": 93
+    },
+    {
+     "src": "img/gifs/heather/xmas-09.gif",
+     "cat": "xmas",
+     "w": 83,
+     "h": 83
+    },
+    {
+     "src": "img/gifs/heather/xmas-10.gif",
+     "cat": "xmas",
+     "w": 143,
+     "h": 188
+    },
+    {
+     "src": "img/gifs/heather/xmas-11.gif",
+     "cat": "xmas",
+     "w": 113,
+     "h": 138
+    },
+    {
+     "src": "img/gifs/heather/xmas-12.gif",
+     "cat": "xmas",
+     "w": 80,
+     "h": 90
+    },
+    {
+     "src": "img/gifs/heather/xmas-13.gif",
+     "cat": "xmas",
+     "w": 100,
+     "h": 100
+    }
+   ]
+  }
+ ]
 };
 window.LINKSTATUS = {};

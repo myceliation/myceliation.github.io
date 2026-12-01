@@ -28,8 +28,9 @@ MYC.register('homestead', {
 
     app.innerHTML =
       '<div class="hp">' +
-      '<div class="uc"><span>⚠ UNDER CONSTRUCTION ⚠</span> <small>this page is always under construction!! come back soon for more updates!!</small></div>' +
+      '<div class="uc">' + M.gifPick('construction', 1).map(function (g) { return M.gifImg(g, 'agif', 64); }).join('') + '<span>⚠ UNDER CONSTRUCTION ⚠</span> <small>this page is always under construction!! come back soon for more updates!!</small></div>' +
       '<pre class="wel">' + e(H.banners.homestead) + '</pre>' +
+      '<p class="center gifs">' + M.gifPick(M.holiday ? ['xmas'] : ['skull', 'eye', 'skeleton', 'kaleidoscope'], 3).map(function (g) { return M.gifImg(g, 'agif', 90); }).join(' ') + '</p>' +
       '<h1 class="rainbow">to the HOMEPAGE of <u>myceliation</u>!!!</h1>' +
       '<div class="mq" aria-hidden="true"><span>*** WELCOME to my corner of the world wide web *** ' + e(H.site.tagline) + ' *** sign my guestbook!! *** ' +
       e(M.fortune()) + ' *** you are visitor #' + hits + ' *** </span></div>' +
@@ -39,9 +40,10 @@ MYC.register('homestead', {
       '<li><a href="#about">About Me</a></li><li><a href="#works">My Projects</a></li><li><a href="#links">Cool Links</a></li>' +
       '<li><a href="#ring">Webrings</a></li><li><a href="#gb">Guestbook</a></li><li><a href="#mail">E-Mail Me</a></li></ul></div>' +
       '<div class="box center"><h3>Hit Counter</h3><div class="odo">' + digits + '</div><small>You are visitor #' + hits + ' to this page!! (this counter only counts YOU, so i am not spying on you)</small></div>' +
-      '<div class="box center"><h3>MIDI Jukebox</h3><button class="midi">▶ play background MIDI</button><br><small>now playing: "Greensleeves" (traditional, c. 1580). public domain!!</small></div>' +
+      '<div class="box center"><h3>MIDI Jukebox</h3>' + JUKEBOX.widget({ playLabel: '▶ play MIDI', inst: 'bagpipe' }) + '<small>all songs are public domain!! pick the bagpipe, trust me</small></div>' +
       '<div class="box center"><h3>Awards</h3><div class="award">★ Site of the Day ★<br><small>awarded by myself<br>' + e(M.date(H.site.updated)) + '</small></div>' +
       '<div class="award">☠ Cool Site of the Decay ☠</div></div>' +
+      '<div class="box center"><h3>My Pets</h3>' + M.gifPick(['frog', 'insect', 'computer'], 3).map(function (g) { return M.gifImg(g, 'agif', 80); }).join('<br>') + '<br><small>they are free!! ' + M.gifCredit() + '</small></div>' +
       '<div class="box center tiny"><p>Best viewed in <b>Netscape Navigator 4.0</b><br>at 800 × 600</p><p>This page is<br><b>Y2K COMPLIANT</b></p><p><a href="LICENSE">© all rights reversed</a></p></div>' +
       '</td><td class="mcol">' +
       '<div class="box" id="about"><h2>✧ About Me ✧</h2><p>Hi!! Welcome to my homepage on the World Wide Web!! My name is <b>myceliation</b> and this is my little corner of cyberspace. ' +
@@ -59,7 +61,7 @@ MYC.register('homestead', {
       '<div class="box" id="gb"><h2>✧ Guestbook ✧</h2><p>Please sign my guestbook before you go!! It only takes a minute. (Your entry will be public, so do not put anything private in it.)</p>' +
       '<p class="gbb"><a class="bigb" href="' + e(M.issueUrl('[guestbook] Hello from ', 'Name:\nWebsite:\nHow did you find this page:\nMessage:\n')) + '">✎ Sign My Guestbook</a> ' +
       '<a class="bigb" href="' + e(H.site.repo + '/issues?q=' + encodeURIComponent('[guestbook] in:title')) + '">📖 Read My Guestbook</a></p></div>' +
-      '<div class="box" id="mail"><h2>✧ E-Mail Me ✧</h2><pre class="env" aria-hidden="true">  _______\n |\\     /|\n | \\   / |\n |  \\_/  |\n |_______|</pre>' +
+      '<div class="box" id="mail"><h2>✧ E-Mail Me ✧</h2>' + M.gifPick('web', 1).map(function (g) { return '<p class="center">' + M.gifImg(g, 'agif', 90) + '</p>'; }).join('') +
       '<p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' + M.contactForm({ kind: 'guestbook' }) + '</div>' +
       '</td></tr></table>' +
       '<div class="box center" id="ring"><h3>~ This site is a member of ' + e(H.ring.name) + ' ~</h3>' +
@@ -83,30 +85,8 @@ MYC.register('homestead', {
     banners();
     M.timers.push(setInterval(banners, 7000));
 
-    var playing = null;
-    app.querySelector('.midi').addEventListener('click', function (ev) {
-      var btn = ev.currentTarget;
-      if (playing) { playing.close(); playing = null; btn.textContent = '▶ play background MIDI'; return; }
-      M.egg('midi');
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return M.toast('Your browser cannot play MIDI. Neither could most of them in 1998.');
-      var ctx = new AC(); playing = ctx; btn.textContent = '■ stop';
-      var N = { E4: 329.63, 'G#4': 415.3, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46 };
-      var tune = [['A4', 2], ['C5', 4], ['D5', 2], ['E5', 3], ['F5', 1], ['E5', 2], ['D5', 4], ['B4', 2], ['G4', 3], ['A4', 1], ['B4', 2], ['C5', 4], ['A4', 2],
-        ['A4', 3], ['G#4', 1], ['A4', 2], ['B4', 4], ['G#4', 2], ['E4', 4], ['A4', 2], ['C5', 4], ['D5', 2], ['E5', 3], ['F5', 1], ['E5', 2], ['D5', 4], ['B4', 2],
-        ['G4', 3], ['A4', 1], ['B4', 2], ['C5', 3], ['B4', 1], ['A4', 2], ['G#4', 3], ['F5', 1], ['G#4', 2], ['A4', 6]];
-      var t = ctx.currentTime + .05, beat = .19;
-      tune.forEach(function (n) {
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'square'; o.frequency.value = N[n[0]];
-        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + n[1] * beat * .95);
-        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + n[1] * beat);
-        t += n[1] * beat;
-      });
-      var stopAt = (t - ctx.currentTime) * 1000 + 200;
-      setTimeout(function () { if (playing === ctx) { ctx.close(); playing = null; btn.textContent = '▶ play background MIDI'; } }, stopAt);
-    });
-    this._ctx = function () { if (playing) playing.close(); };
+    JUKEBOX.wire(app.querySelector('.jukebox'), function () { M.egg('midi'); });
+    this._ctx = function () { JUKEBOX.stop(); };
   },
   destroy: function () { if (this._ctx) this._ctx(); }
 });

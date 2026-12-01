@@ -4,7 +4,7 @@
 Run from the repository root:  python tools/build.py
 
 Reads   data/hub.json, data/banners.json, data/linkstatus.json (optional)
-Writes  data/hub.js, feed.xml, sitemap.xml, llms.txt, and the <noscript>
+Writes  data/hub.js (with the img/gifs index), feed.xml, sitemap.xml, llms.txt, and the <noscript>
         directory inside index.html.
 
 Standard library only, so it runs on GitHub Actions with no installs.
@@ -73,9 +73,45 @@ def validate(hub):
         sys.exit(1)
 
 
+def build_gifs():
+    """Index img/gifs/<set>/*.gif. Each set folder holds a CREDIT.txt with artist:, url: and terms: lines.
+    To add GIFs, drop them in a set folder (or a new one with its own CREDIT.txt) and run this script."""
+    root = p("img", "gifs")
+    sets = []
+    if not os.path.isdir(root):
+        return sets
+    for d in sorted(os.listdir(root)):
+        folder = os.path.join(root, d)
+        if not os.path.isdir(folder):
+            continue
+        meta = {"id": d, "artist": d, "url": None, "terms": None}
+        cf = os.path.join(folder, "CREDIT.txt")
+        if os.path.exists(cf):
+            for line in open(cf, encoding="utf-8"):
+                k, _, v = line.partition(":")
+                if k.strip() in ("artist", "url", "terms") and v.strip():
+                    meta[k.strip()] = v.strip()
+        files = []
+        for name in sorted(os.listdir(folder)):
+            if not name.lower().endswith(".gif"):
+                continue
+            with open(os.path.join(folder, name), "rb") as f:
+                head = f.read(10)
+            if not head.startswith(b"GIF8"):
+                continue
+            w = int.from_bytes(head[6:8], "little"); h = int.from_bytes(head[8:10], "little")
+            cat = name.rsplit(".", 1)[0].split("-")[0]
+            files.append({"src": "img/gifs/%s/%s" % (d, name), "cat": cat, "w": w, "h": h})
+        if files:
+            meta["files"] = files
+            sets.append(meta)
+    return sets
+
+
 def build_js(hub, banners, linkstatus):
     data = dict(hub)
     data["banners"] = banners
+    data["gifs"] = build_gifs()
     body = json.dumps(data, ensure_ascii=False, indent=1)
     ls = json.dumps(linkstatus or {}, ensure_ascii=False)
     return (
@@ -152,8 +188,13 @@ def build_llms(hub):
         "",
     ]
     for w in hub["works"]:
-        u = href(w) or "(no public address)"
-        lines.append("- [%s](%s) [%s] %s" % (w["title"], u, w["status"], w["blurb"]))
+        u = href(w)
+        name = "[%s](%s)" % (w["title"], u) if u else w["title"] + " (no public address)"
+        lines.append("- %s [%s] %s" % (name, w["status"], w["blurb"]))
+    if hub.get("notebook"):
+        lines += ["", "## Notebook (ideas and half-built projects)", ""]
+        for i in hub["notebook"]:
+            lines.append("- %s [%s] %s" % (i["title"], i["status"], i["blurb"]))
     lines += ["", "## Elsewhere", ""]
     for e in hub["elsewhere"]:
         lines.append("- [%s](%s) %s" % (e["title"], e["url"], e["blurb"]))
@@ -192,6 +233,21 @@ def patch_index(hub):
     write(path, new)
 
 
+def build_sums():
+    """SHA-256 checksum of every published file, so an offline copy can be verified later."""
+    import hashlib
+    rows = []
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if not d.startswith(".git"))
+        for name in sorted(files):
+            rel = os.path.relpath(os.path.join(base, name), ROOT).replace(os.sep, "/")
+            if rel in ("data/SHA256SUMS.txt",) or rel.startswith(".git/"):
+                continue
+            with open(os.path.join(base, name), "rb") as f:
+                rows.append("%s  %s" % (hashlib.sha256(f.read()).hexdigest(), rel))
+    return "\n".join(rows) + "\n"
+
+
 def main():
     hub = load("hub.json")
     validate(hub)
@@ -202,6 +258,7 @@ def main():
     write(p("sitemap.xml"), build_sitemap(hub))
     write(p("llms.txt"), build_llms(hub))
     patch_index(hub)
+    write(p("data", "SHA256SUMS.txt"), build_sums())
 
 
 if __name__ == "__main__":

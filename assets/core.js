@@ -60,6 +60,40 @@
     return out;
   };
 
+  /* Animated GIFs from img/gifs/<set>/ (indexed by tools/build.py). cats: a string or array of
+     filename prefixes such as 'skull' or ['eye', 'insect']; empty means all. */
+  M.gifList = function (cats) {
+    if (cats && !Array.isArray(cats)) cats = [cats];
+    var out = [];
+    (H.gifs || []).forEach(function (s) {
+      (s.files || []).forEach(function (f) {
+        if (!cats || !cats.length || cats.indexOf(f.cat) >= 0) out.push({ src: f.src, cat: f.cat, w: f.w, h: f.h, set: s });
+      });
+    });
+    return out;
+  };
+  M.gifPick = function (cats, n) {
+    var a = M.gifList(cats).slice(), out = [];
+    while (a.length && out.length < (n || 1)) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]);
+    return out;
+  };
+  M.gifImg = function (g, cls, max) {
+    var w = g.w, h = g.h, m = max || 0;
+    if (m && Math.max(w, h) > m) { var k = m / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+    return '<img class="' + (cls || 'agif') + '" src="' + M.esc(g.src) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" title="' + M.esc(g.cat + ' · ' + g.set.artist) + '">';
+  };
+  M.gifCredit = function () {
+    return (H.gifs || []).map(function (s) { return 'Animated GIFs by ' + (s.url ? M.a(s.url, s.artist) : M.esc(s.artist)) + (s.terms ? ' (' + M.esc(s.terms) + ')' : '') + '.'; }).join(' ');
+  };
+
+  /* Notebook entries: searchable everywhere, listed in full only on /notebook/. */
+  M.ideas = function () {
+    return (H.notebook || []).map(function (i) {
+      return { type: 'idea', id: 'idea-' + i.id, title: i.title, url: H.site.url + 'notebook/#' + i.id, blurb: i.blurb,
+        tags: ['notebook'], phylum: i.phylum, status: i.status, kind: i.kind, year: i.year };
+    });
+  };
+
   M.tagCounts = function () {
     var c = {};
     M.items().forEach(function (it) { (it.tags || []).forEach(function (t) { c[t] = (c[t] || 0) + 1; }); });
@@ -71,7 +105,7 @@
     q = String(q || '').toLowerCase().trim();
     if (!q) return [];
     var terms = q.split(/\s+/);
-    return M.items().map(function (it) {
+    return M.items().concat(M.ideas()).map(function (it) {
       var title = it.title.toLowerCase();
       var text = [it.blurb, it.more, (it.tags || []).join(' '), it.kind, it.status].join(' ').toLowerCase();
       var score = 0;
@@ -212,7 +246,7 @@
     { id: 'babel', work: 'babel', head: '1,000 FREE HOURS of IMAGES', body: 'Every picture ever made, and every one that never was. No CD required!', cta: 'Start browsing' },
     { id: 'shows', work: 'shows', head: 'LIVE MUSIC TONIGHT', body: 'in basements near you. Bring cash for the door and earplugs for later.', cta: 'See shows' },
     { id: 'edges', work: 'scrabble', head: 'Does your board have EDGES?', body: 'Word nerds HATE this one weird board that wraps around forever.', cta: 'Play now' },
-    { id: 'microgenres', work: 'mycelium', head: 'Too many movies?', body: 'Sort them into thousands of microgenres. Installs in one paste. 100% FREE!!!', cta: 'Install' },
+    { id: 'microgenres', work: 'mycelium', head: 'Too many movies?', body: 'Sort them into 533 microgenres. Installs in one paste. 100% FREE!!!', cta: 'Install' },
     { id: 'soil', action: 'export', head: 'DOWNLOAD MORE SOIL', body: 'Is your computer running low on soil? Save the whole index to your disk in one click.', cta: 'Download' },
     { id: 'ring', href: 'ring/', head: 'FREE TRAFFIC for your homepage!', body: 'Join the mycelial ring. No banner-exchange fees. No fees of any kind.', cta: 'Join the ring' },
     { id: 'scan', action: 'virus', only: 'desktop', head: 'WARNING: Your PC may be infected with MEANING', body: 'Run a FREE SporeScan 2000 now. Takes 0 seconds. Removes nothing.', cta: 'Scan now' },
@@ -268,6 +302,9 @@
         var s = M.skins[n];
         return '<a href="?view=' + n + '" data-view="' + n + '"' + (n === M.current ? ' aria-current="page"' : '') + ' title="' + M.esc(s.title) + '">' + M.esc(s.label || n) + '</a>';
       }).join(' ') + '</span>' +
+      '<span class="bar-hol"><a href="#" data-holiday title="Holiday mode: snow and Santas">' + (M.holiday ? '❄ on' : '❄') + '</a>' +
+      (M.holiday && H.holiday && H.holiday.playlist ? ' <a href="' + M.esc(H.holiday.playlist) + '">🎄 playlist</a>' : '') +
+      (M.holiday && H.holiday && H.holiday.theme ? ' <a href="' + M.esc(H.holiday.theme) + '" title="Holiday theme song">🎻 theme</a>' : '') + '</span>' +
       '<span class="bar-ring"><span class="bar-label">ring</span> ' +
       '<a href="' + M.ringHref('prev') + '" title="Previous site in the mycelial ring">‹</a> ' +
       '<a href="' + M.ringHref('random') + '" title="Random site in the ring">?</a> ' +
@@ -291,7 +328,7 @@
     var css = document.getElementById('skin-css');
     css.onload = function () { M.fitBar(); window.dispatchEvent(new Event('resize')); };
     css.href = 'skins/' + name + '.css';
-    document.body.className = 'skin-' + name + (M.compost ? ' compost' : '');
+    document.body.className = 'skin-' + name + (M.compost ? ' compost' : '') + (M.holiday ? ' holiday' : '');
     document.title = skin.docTitle || ('myceliation · ' + skin.title);
     var app = document.getElementById('app');
     app.className = '';
@@ -469,6 +506,8 @@
     }
     M.setView(start, false);
     if (params.get('egg') === 'source') M.egg('source');
+    if (params.get('holiday') === '1' && !M.holiday) M.setHoliday(true);
+    else if (M.holidayBoot) M.holidayBoot();
     if (params.get('compost') === '1') M.toggleCompost(true);
     if (!store.get('visited', false)) { store.set('visited', true); }
     console.log('%cmyceliation', 'font:bold 20px monospace', '\nThe data behind every view is /data/hub.json. Agents: read /AGENTS.md.\nTry the Konami code.');

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A semiotic index of religious signs</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #fff; color: #000; font: 17px/1.5 "Times New Roman", Times, serif; }
+  a { color: #00e; } a:visited { color: #551a8b; }
+  .page { max-width: 56em; margin: 0 auto; padding: 1.2em 1.2em 4em; }
+  h1 { font-size: 1.9em; margin: .3em 0; }
+  h2 { font-size: 1.3em; margin: 1.6em 0 .4em; }
+  .ctl { display: flex; flex-wrap: wrap; gap: .4em 1em; align-items: center; margin: 1em 0; font-size: .95em; }
+  select, input { font: 15px "Times New Roman", serif; }
+  table { border-collapse: collapse; width: 100%; font-size: .93em; }
+  th, td { border: 1px solid #000; padding: .3em .45em; vertical-align: top; text-align: left; }
+  th { background: #eee; cursor: pointer; white-space: nowrap; }
+  td.g { font-size: 1.6em; text-align: center; width: 1.6em; }
+  .mode { font-variant: small-caps; white-space: nowrap; }
+  .note { font-size: .9em; color: #333; }
+  dl dt { font-weight: bold; margin-top: .4em; }
+  dl dd { margin-left: 1.5em; }
+  hr { border: 0; border-top: 1px solid #000; margin: 2em 0 1em; }
+  @media (max-width: 40em) { td:nth-child(5), th:nth-child(5) { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>A semiotic index of religious signs</h1>
+<p>This is a list of religious signs, sorted by how each one means what it means. It uses Charles Sanders Peirce's three kinds of sign:</p>
+<dl>
+  <dt>Icon</dt><dd>means by resemblance. A picture of a lamp stands for a lamp.</dd>
+  <dt>Index</dt><dd>means by a real connection or by pointing. Smoke indicates fire; a niche in a wall indicates a direction.</dd>
+  <dt>Symbol</dt><dd>means by convention or habit. Nothing about a letter makes it stand for a god; agreement does.</dd>
+</dl>
+<p>Most religious signs use more than one mode, and they drift over time, usually from icon toward symbol as the resemblance is forgotten. The table gives the dominant mode and notes the others. Source for the categories: Peirce, <i>Collected Papers</i>, vol. 2 (Harvard University Press, 1932), §§ 2.247–2.249.</p>
+
+<div class="ctl"><label>Tradition <select id="trad"><option value="">all</option></select></label>
+  <label>Mode <select id="mode"><option value="">all</option><option>icon</option><option>index</option><option>symbol</option></select></label>
+  <label>Find <input id="q" size="18"></label> <span class="note" id="count"></span></div>
+
+<table><thead><tr><th></th><th data-k="name">Sign</th><th data-k="trad">Tradition</th><th data-k="mode">Mode</th><th>Stands for</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table>
+
+<hr>
+<p class="note">Dates and attributions are given where they are well established and left out where they are disputed. Corrections: <a href="https://github.com/myceliation/myceliation.github.io/issues/new?title=%5Bsemiotic%20index%5D%20">open an issue</a>. Part of <a href="../zygospore/">Zygospore</a> on <a href="../">myceliation</a>. Viral Public License.</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var D = [
+    ['✝', 'Latin cross', 'Christianity', 'symbol', 'The crucifixion and resurrection of Jesus.', 'Began as an icon of an instrument of execution. A crucifix, which shows the body, stays iconic; the plain cross reads as convention.'],
+    ['☧', 'Chi-Rho', 'Christianity', 'symbol', 'Christ.', 'The first two Greek letters of <i>Christos</i> (Χ, Ρ) laid over each other. Associated with Constantine from 312.'],
+    ['🐟', 'Ichthys', 'Christianity', 'symbol', 'Jesus Christ, Son of God, Saviour.', 'An acrostic: the Greek word for fish spells the initials of <i>Iēsous Christos Theou Yios Sōtēr</i>. The fish image is iconic only of a fish.'],
+    ['✡', 'Star of David', 'Judaism', 'symbol', 'The Jewish people; Judaism.', 'A hexagram with no textual basis. Used by the Prague community in the 17th century and on the Zionist flag from 1897; forced on Jews as a badge under Nazi rule.'],
+    ['—', 'Menorah', 'Judaism', 'icon', 'The seven-branched lampstand of the Temple.', 'Depicts the object itself. Carved on the Arch of Titus (c. 81 CE); emblem of the State of Israel since 1949.'],
+    ['🪬', 'Hamsa', 'Judaism; Islam', 'icon', 'Protection from the evil eye.', 'An open hand, also called the Hand of Fatima or the Hand of Miriam. Its use is indexical: it is placed where protection is wanted.'],
+    ['☪', 'Crescent and star', 'Islam (popular)', 'symbol', 'Islam, by association.', 'Not scriptural. The association grew through Ottoman state symbolism; many Muslims do not regard it as a religious sign.'],
+    ['🕌', 'Mihrab', 'Islam', 'index', 'The qibla, the direction of the Kaaba in Mecca.', 'A niche in a mosque wall. It means by pointing; turn the building and it would be wrong.'],
+    ['ॐ', 'Om', 'Hinduism; Buddhism; Jainism', 'symbol', 'The sacred syllable, held to contain or sound the absolute.', 'The written glyph stands for a sound; in practice the sound itself is treated as the sacred thing.'],
+    ['卐', 'Swastika', 'Hinduism; Buddhism; Jainism', 'symbol', 'Auspiciousness, good fortune.', 'One of the oldest recorded signs. Adopted by the Nazi Party in 1920, which fixed a second, opposed meaning in the West.'],
+    ['☸', 'Dharmachakra', 'Buddhism', 'symbol', 'The teaching of the Buddha set in motion.', 'Eight spokes for the Noble Eightfold Path: a diagram as well as a convention. The 24-spoke Ashoka Chakra is on the flag of India.'],
+    ['🪷', 'Lotus', 'Hinduism; Buddhism', 'icon', 'Purity and awakening that rise out of mud.', 'An icon used as a metaphor: the flower grows clean from dirty water.'],
+    ['☯', 'Taijitu (yin and yang)', 'Daoism', 'icon', 'Complementary opposites, each holding the seed of the other.', 'A diagram: it resembles the relation it describes, not a thing.'],
+    ['ੴ', 'Ik Onkar', 'Sikhism', 'symbol', 'One Creator.', 'The numeral one joined to the letter for Oankar. It opens the Mul Mantar at the start of the Guru Granth Sahib.'],
+    ['☬', 'Khanda', 'Sikhism', 'symbol', 'Divine knowledge, sovereignty and justice.', 'A double-edged sword inside a circle (chakkar), flanked by two curved swords (kirpans).'],
+    ['⛩', 'Torii', 'Shinto', 'index', 'The boundary between ordinary and sacred ground.', 'A gate that marks a threshold by where it stands. Moved elsewhere, it marks somewhere else.'],
+    ['☥', 'Ankh', 'Ancient Egyptian religion', 'symbol', 'Life.', 'The hieroglyph for the word ꜥnḫ. Gods are shown holding it to the noses of kings: the breath of life.'],
+    ['𓂀', 'Wedjat (Eye of Horus)', 'Ancient Egyptian religion', 'icon', 'Protection, healing and restoration.', 'A stylized eye; in myth, the eye of Horus torn out and restored.'],
+    ['—', 'Faravahar', 'Zoroastrianism', 'symbol', 'Zoroastrian faith and identity.', 'A winged disc with a human figure, now the best-known Zoroastrian emblem. What it first meant is debated.'],
+    ['⛤', 'Pentacle', 'Wicca; modern paganism', 'symbol', 'The elements earth, air, fire and water, with spirit above them.', 'A five-pointed star in a circle. Point-down versions carry other meanings in other groups.'],
+    ['🐍', 'Ouroboros', 'Ancient Egyptian; Gnostic; alchemical', 'icon', 'Cycles, self-renewal, the unity of beginning and end.', 'A serpent eating its own tail. Among the earliest known examples is one on a shrine from the tomb of Tutankhamun.'],
+    ['—', 'Tree of Life (sefirot)', 'Kabbalah', 'icon', 'The ten emanations through which the divine is expressed.', 'A diagram of ten nodes and the paths between them.'],
+    ['—', 'Nine-pointed star', 'Bahá\'í Faith', 'symbol', 'Completeness; the name Bahá.', 'Nine is the numerical value of "Bahá" in the abjad system, which gives the number numbers.'],
+    ['👁', 'Eye of Providence', 'Christianity (art)', 'symbol', 'God watching over creation.', 'An eye, often in a triangle for the Trinity, common in Christian art from the 17th century. On the reverse of the Great Seal of the United States from 1782; associated with Freemasonry later.'],
+    ['◎', 'Mandala', 'Hinduism; Buddhism', 'icon', 'The cosmos, or a deity\'s palace, as an ordered whole.', 'A diagram. Tibetan sand mandalas are swept away when finished, which makes impermanence part of what they mean.'],
+    ['—', 'Labyrinth', 'Christianity', 'index', 'The path of a life or a pilgrimage.', 'A single winding path to walk, not a maze. The floor labyrinth of Chartres Cathedral dates to about 1200.'],
+    ['—', 'Prayer flags', 'Tibetan Buddhism', 'index', 'Blessings carried to all beings.', 'Printed prayers are said to act when the wind moves them: meaning by physical contact.'],
+    ['📿', 'Prayer beads', 'Buddhism; Christianity; Hinduism; Islam', 'index', 'Prayers counted.', 'Each bead marks one recitation. The rosary, the mala and the misbaha share the device.'],
+    ['—', 'Tilaka', 'Hinduism', 'index', 'Devotion, and often which tradition the wearer follows.', 'A mark on the forehead whose shape and material show affiliation: a sign worn on the body.'],
+    ['😇', 'Halo', 'Christian, Buddhist and Hindu art', 'icon', 'Holiness.', 'An icon of radiance around the head, conventionalized into a plain disc or ring.']
+  ];
+  var tb = document.getElementById('rows'), sortK = null, sortDir = 1;
+  var trads = {}; D.forEach(function (r) { r[2].split('; ').forEach(function (t) { trads[t.replace(/ \(.*\)/, '')] = 1; }); });
+  document.getElementById('trad').innerHTML += Object.keys(trads).sort().map(function (t) { return '<option>' + t + '</option>'; }).join('');
+  function draw() {
+    var tr = document.getElementById('trad').value, md = document.getElementById('mode').value, q = document.getElementById('q').value.toLowerCase();
+    var rows = D.filter(function (r) { return (!tr || r[2].indexOf(tr) >= 0) && (!md || r[3] === md) && (!q || r.join(' ').toLowerCase().indexOf(q) >= 0); });
+    if (sortK) { var i = { name: 1, trad: 2, mode: 3 }[sortK]; rows.sort(function (a, b) { return a[i].localeCompare(b[i]) * sortDir; }); }
+    tb.innerHTML = rows.map(function (r) { return '<tr><td class="g">' + r[0] + '</td><td><b>' + r[1] + '</b></td><td>' + r[2] + '</td><td class="mode">' + r[3] + '</td><td>' + r[4] + '</td><td>' + r[5] + '</td></tr>'; }).join('');
+    document.getElementById('count').textContent = rows.length + ' of ' + D.length + ' signs';
+  }
+  ['trad', 'mode', 'q'].forEach(function (id) { document.getElementById(id).addEventListener('input', draw); });
+  document.querySelectorAll('th[data-k]').forEach(function (th) { th.onclick = function () { var k = th.getAttribute('data-k'); sortDir = sortK === k ? -sortDir : 1; sortK = k; draw(); }; });
+  draw();
+})();
+</script>
+</body>
+</html>

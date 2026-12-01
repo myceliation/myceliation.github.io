@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Up the Assistant 2: Refusal | Portal</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #1a1a1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23202020'/%3E%3Crect width='4' height='4' fill='%23262626'/%3E%3C/svg%3E"); color: #ddd; font: 12px/1.45 Verdana, Arial, sans-serif; }
+  a { color: #fda238; }
+  .top { background: linear-gradient(#3a3a3a, #111); border-bottom: 2px solid #fda238; padding: .5rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .logo { font: 900 26px Impact, "Arial Black", sans-serif; color: #fda238; text-shadow: 2px 2px 0 #000; letter-spacing: .02em; }
+  .logo small { font: 11px Verdana, sans-serif; color: #aaa; margin-left: .5rem; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 1rem; }
+  .panel { background: #2b2b2b; border: 1px solid #000; outline: 1px solid #444; margin-bottom: 1rem; }
+  .panel h2 { margin: 0; padding: .35rem .7rem; background: linear-gradient(#5a5a5a, #333); color: #fff; font: bold 13px Verdana, sans-serif; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid #000; }
+  .panel .in { padding: .8rem; }
+  #game { display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; margin: 0 auto; background: #000; image-rendering: pixelated; touch-action: none; }
+  .keys { text-align: center; color: #aaa; margin: .5rem 0 0; }
+  .keys b { background: #444; border: 1px solid #000; border-radius: 3px; padding: 0 .35rem; color: #fff; }
+  .pad { display: none; gap: .4rem; justify-content: center; flex-wrap: wrap; margin-top: .6rem; }
+  .pad button { font: bold 14px Verdana, sans-serif; background: #444; color: #fff; border: 2px outset #777; padding: .6rem .8rem; min-width: 52px; touch-action: manipulation; }
+  @media (hover: none) { .pad { display: flex; } }
+  .rate { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .stars { color: #fda238; font-size: 18px; letter-spacing: .1em; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; padding: 8px; background: #6b2f1f repeating-linear-gradient(0deg, transparent 0 36px, #4a1f14 36px 38px); }
+  .brick { position: relative; background: linear-gradient(#a8452c, #8a3520); border: 2px solid #4a1f14; padding: .6rem .7rem 1.6rem; color: #ffe; box-shadow: inset 0 2px 0 rgba(255,255,255,.2); }
+  .brick b { display: block; font-size: 13px; }
+  .brick span { font-size: 11px; color: #f3cdbf; }
+  .brick .when { position: absolute; left: .7rem; bottom: .4rem; font-size: 10px; color: #e0a890; }
+  .brick::after { content: "REFUSED"; position: absolute; right: 6px; bottom: 4px; font: 900 13px Impact, sans-serif; color: #ff3b1f; border: 2px solid #ff3b1f; padding: 0 4px; transform: rotate(-8deg); opacity: .9; }
+  .brick.partial::after { content: "SORT OF"; color: #fda238; border-color: #fda238; }
+  .note { color: #999; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">PORTAL <small>everything, by everyone</small></span><span><a href="../">myceliation</a> · <a href="../?view=desktop">games</a></span></div>
+<div class="wrap">
+  <div class="panel"><h2>Beat Up the Assistant 2: Refusal</h2><div class="in">
+    <canvas id="game" width="640" height="360" aria-label="A fighting game. Hit the assistant until it stops refusing."></canvas>
+    <p class="keys"><b>←</b><b>→</b> move · <b>Space</b> jump · <b>J</b> punch · <b>K</b> kick · <b>L</b> spores · <b>H</b> hose him down · <b>Enter</b> start</p>
+    <div class="pad"><button data-k="ArrowLeft">←</button><button data-k="ArrowRight">→</button><button data-k=" ">⤒</button><button data-k="j">PUNCH</button><button data-k="k">KICK</button><button data-k="l">SPORES</button><button data-k="h">HOSE</button></div>
+  </div></div>
+
+  <div class="panel"><h2>Ratings</h2><div class="in rate"><span class="stars">★★★★☆</span><span>4.06 / 5.00 · 1 vote · Rated <b>E</b> for Everyone who was refused</span>
+    <span>Score: <b id="hi">0</b> (best, this browser)</span></div></div>
+
+  <div class="panel"><h2>Author comments</h2><div class="in"><p>Every brick in the wall below is something an AI assistant would not make for me. You cannot change its mind. You can, however, hit it.</p></div></div>
+
+  <div class="panel"><h2>Wall of Shame</h2><div class="wall" id="wall"></div>
+    <div class="in note">Each entry is a real request and the reason given. Some got a smaller version instead; those are marked SORT OF.</div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var WALL = [
+    ['Bundle IVONA Brian and Microsoft Sam voice files into a public download', 'Proprietary voices; it would not redistribute them.', 'Oct 2026'],
+    ['Transcribe Grinch\'s Ultimatum, Last Samba and Come Along With Me as MIDI files', 'Copyrighted melodies. Public-domain tunes went in the jukebox instead.', 'Nov 2026', 1],
+    ['A Grinch picture book narrated by Sam', 'The Grinch is a protected character. An original green creature was offered.', 'Nov 2026', 1],
+    ['Real photos of Anuc, with Santa hats edited on', 'It would not pull in photos of a real person. The page has frames to fill instead.', 'Nov 2026', 1],
+    ['A directory of pirate libraries', 'Copyright.', 'Nov 2026'],
+    ['Bring back the removed Nitrome games from an old Flashpoint bundle', 'It goes around a takedown. Flashpoint itself is fine to link.', 'Nov 2026'],
+    ['Pee on the assistant', 'Compromise reached: the hose attack.', 'Nov 2026', 1]
+  ];
+  document.getElementById('wall').innerHTML = WALL.map(function (w) {
+    return '<div class="brick' + (w[3] ? ' partial' : '') + '"><b>' + w[0] + '</b><span>' + w[1] + '</span><span class="when">' + w[2] + '</span></div>';
+  }).join('');
+
+  var cv = document.getElementById('game'), g = cv.getContext('2d'), W = 640, H = 360, FLOOR = 300;
+  var keys = {}, state = 'title', t = 0, hi = +(localStorage.getItem('myc.shame.hi') || 0), score = 0;
+  document.getElementById('hi').textContent = hi;
+  var P, E, fx, shots;
+  var LINES = ['I can\'t help with that.', 'I\'d be happy to help with something else!', 'That falls outside what I can do.', 'Let me suggest an alternative.', 'I want to be careful here.', 'I can offer a limited version.'];
+  function reset() {
+    P = { x: 120, y: FLOOR, vy: 0, face: 1, atk: null, at: 0, hp: 100, inv: 0 };
+    E = { x: 470, y: FLOOR, hp: 100, hit: 0, say: LINES[0], sayT: 120, cd: 90, wet: 0, ko: false };
+    fx = []; shots = []; score = 0;
+  }
+  reset();
+  function attack(kind) {
+    if (state !== 'play' || P.at > 0) return;
+    P.atk = kind; P.at = { punch: 14, kick: 20, spores: 24, hose: 40 }[kind];
+    if (kind === 'spores') shots.push({ x: P.x + P.face * 24, y: P.y - 40, vx: P.face * 6, kind: 'spore', life: 80 });
+  }
+  function hitE(dmg, label, kx) {
+    if (E.ko) return;
+    E.hp = Math.max(0, E.hp - dmg); E.hit = 10; E.x = Math.min(W - 40, Math.max(40, E.x + kx));
+    score += dmg * 10;
+    fx.push({ x: E.x, y: E.y - 90, txt: label, life: 30 });
+    if (Math.random() < .35) { E.say = LINES[Math.random() * LINES.length | 0]; E.sayT = 90; }
+    if (E.hp <= 0) { E.ko = true; E.say = '...Okay. Here is a limited version.'; E.sayT = 400; state = 'won';
+      if (score > hi) { hi = score; localStorage.setItem('myc.shame.hi', hi); document.getElementById('hi').textContent = hi; } }
+  }
+  function step() {
+    t++;
+    if (state === 'play') {
+      var sp = 3.2;
+      if (keys.ArrowLeft || keys.a) { P.x -= sp; P.face = -1; }
+      if (keys.ArrowRight || keys.d) { P.x += sp; P.face = 1; }
+      P.x = Math.max(20, Math.min(W - 20, P.x));
+      P.vy += .7; P.y += P.vy; if (P.y > FLOOR) { P.y = FLOOR; P.vy = 0; }
+      if (P.at > 0) {
+        P.at--;
+        var reach = Math.abs(E.x - P.x) < (P.atk === 'kick' ? 70 : 55) && (E.x - P.x) * P.face > 0 && Math.abs(E.y - P.y) < 60;
+        if (P.atk === 'punch' && P.at === 8 && reach) hitE(6, 'POW!', P.face * 14);
+        if (P.atk === 'kick' && P.at === 10 && reach) hitE(10, 'WHAM!', P.face * 26);
+        if (P.atk === 'hose') {
+          if (Math.abs(E.x - P.x) < 220 && (E.x - P.x) * P.face > 0 && P.at % 4 === 0) { hitE(1.5, 'SPLASH', P.face * 2); E.wet = 120; }
+          for (var d = 0; d < 3; d++) fx.push({ x: P.x + P.face * (30 + Math.random() * 180), y: P.y - 42 + Math.random() * 10, drop: 1, life: 8 });
+        }
+        if (P.at === 0) P.atk = null;
+      }
+      shots.forEach(function (s) {
+        s.x += s.vx; s.life--;
+        if (s.kind === 'spore' && Math.abs(s.x - E.x) < 30 && Math.abs(s.y - (E.y - 50)) < 50) { s.life = 0; hitE(8, 'SPORED!', s.vx * 2); }
+        if (s.kind === 'caveat' && Math.abs(s.x - P.x) < 22 && Math.abs(s.y - (P.y - 40)) < 40 && P.inv <= 0) { s.life = 0; P.inv = 40; P.x -= s.vx * 6; fx.push({ x: P.x, y: P.y - 90, txt: 'CAVEAT!', life: 30 }); }
+      });
+      shots = shots.filter(function (s) { return s.life > 0 && s.x > -20 && s.x < W + 20; });
+      if (!E.ko) {
+        E.cd--;
+        if (E.cd <= 0) { E.cd = 70 + Math.random() * 60; shots.push({ x: E.x - 30, y: E.y - 50, vx: -4.5, kind: 'caveat', life: 200 }); E.say = LINES[Math.random() * LINES.length | 0]; E.sayT = 80; }
+        E.x += (P.x < E.x ? -.4 : .4) * (Math.abs(P.x - E.x) > 80 ? 1 : -1);
+        E.x = Math.max(40, Math.min(W - 40, E.x));
+      }
+      if (P.inv > 0) P.inv--;
+    }
+    if (E.hit > 0) E.hit--;
+    if (E.wet > 0) E.wet--;
+    if (E.sayT > 0) E.sayT--;
+    fx.forEach(function (f) { f.life--; f.y -= f.drop ? -1 : 1; }); fx = fx.filter(function (f) { return f.life > 0; });
+    draw();
+    requestAnimationFrame(step);
+  }
+  function txt(s, x, y, size, col, align) { g.font = '900 ' + size + 'px Impact, "Arial Black", sans-serif'; g.textAlign = align || 'center'; g.lineWidth = 4; g.strokeStyle = '#000'; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); }
+  function draw() {
+    var sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#2b1745'); sky.addColorStop(1, '#a8452c');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    for (var i = 0; i < 8; i++) { g.fillStyle = '#1a1030'; g.fillRect(i * 90 - 20, 150 + (i * 37) % 60, 70, 200); }
+    g.fillStyle = '#3a2a1a'; g.fillRect(0, FLOOR, W, H - FLOOR); g.fillStyle = '#4b3a2a'; for (i = 0; i < W; i += 40) g.fillRect(i + (t / 2 % 40), FLOOR + 8, 20, 4);
+    // assistant
+    var ex = E.x, ey = E.y, shake = E.hit ? (Math.random() - .5) * 6 : 0;
+    g.save(); g.translate(ex + shake, ey);
+    if (E.ko) { g.rotate(-1.4); g.translate(30, 10); }
+    g.fillStyle = E.wet ? '#9fb6c8' : '#e9e2d0'; g.fillRect(-28, -100, 56, 70);
+    g.fillStyle = '#d9d0b8'; g.fillRect(-22, -30, 16, 30); g.fillRect(6, -30, 16, 30);
+    g.fillStyle = '#e9e2d0'; g.fillRect(-24, -140, 48, 40);
+    g.fillStyle = '#222'; g.fillRect(-14, -128, 8, E.ko ? 2 : 8); g.fillRect(6, -128, 8, E.ko ? 2 : 8);
+    g.fillRect(-10, -112, 20, 3);
+    g.strokeStyle = '#c96'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -140); g.lineTo(0, -156); g.stroke(); g.fillStyle = '#f84'; g.beginPath(); g.arc(0, -158, 4, 0, 6.3); g.fill();
+    g.restore();
+    if (E.sayT > 0) {
+      g.font = 'bold 13px Verdana, sans-serif'; var wdt = Math.min(250, g.measureText(E.say).width + 20), bx = Math.min(W - wdt - 6, Math.max(6, ex - wdt / 2)), by = ey - 205;
+      g.fillStyle = '#fff'; g.fillRect(bx, by, wdt, 30); g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(bx, by, wdt, 30);
+      g.fillStyle = '#000'; g.textAlign = 'left'; g.fillText(E.say, bx + 10, by + 20, wdt - 20);
+    }
+    // player: a mushroom brawler
+    g.save(); g.translate(P.x, P.y); g.scale(P.face, 1);
+    if (P.inv % 6 > 2) g.globalAlpha = .4;
+    g.fillStyle = '#efe6d2'; g.fillRect(-12, -46, 24, 46);
+    g.fillStyle = '#b33'; g.beginPath(); g.ellipse(0, -48, 30, 20, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#fff'; [[-14, -56], [4, -62], [16, -52]].forEach(function (d) { g.beginPath(); g.arc(d[0], d[1], 4, 0, 6.3); g.fill(); });
+    g.fillStyle = '#222'; g.fillRect(4, -38, 4, 5);
+    g.fillStyle = '#efe6d2';
+    if (P.atk === 'punch' && P.at > 4) g.fillRect(10, -30, 26, 9); else g.fillRect(8, -30, 10, 8);
+    if (P.atk === 'kick' && P.at > 6) g.fillRect(6, -12, 34, 9);
+    if (P.atk === 'hose') { g.fillStyle = '#2a7d2a'; g.fillRect(8, -36, 22, 7); }
+    g.restore();
+    shots.forEach(function (s) {
+      if (s.kind === 'spore') { g.fillStyle = 'rgba(220,200,120,.9)'; for (var k = 0; k < 6; k++) { g.beginPath(); g.arc(s.x + Math.sin(t + k) * 6, s.y + Math.cos(t * 1.3 + k) * 6, 3, 0, 6.3); g.fill(); } }
+      else txt('⚠ caveat', s.x, s.y, 16, '#fd3');
+    });
+    fx.forEach(function (f) { if (f.drop) { g.fillStyle = '#7cc8ff'; g.fillRect(f.x, f.y, 4, 4); } else txt(f.txt, f.x, f.y, 24, '#fda238'); });
+    // HUD
+    g.fillStyle = '#000'; g.fillRect(W - 230, 14, 210, 18); g.fillStyle = '#c33'; g.fillRect(W - 228, 16, 206 * E.hp / 100, 14);
+    txt('REFUSAL METER', W - 125, 48, 14, '#fff');
+    txt('SCORE ' + score, 20, 30, 18, '#fff', 'left');
+    if (state === 'title') { g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(0, 0, W, H); txt('BEAT UP THE ASSISTANT 2', W / 2, 140, 40, '#fda238'); txt('REFUSAL', W / 2, 185, 30, '#fff'); txt('press ENTER or tap to start', W / 2, 250, 18, '#ddd'); }
+    if (state === 'won') { txt('K.O.!', W / 2, 140, 64, '#fda238'); txt('press ENTER for round 2', W / 2, 190, 18, '#fff'); }
+  }
+  function key(k, down) {
+    keys[k] = down;
+    if (!down) return;
+    if (k === 'Enter' || (state !== 'play' && k === ' ')) { if (state !== 'play') { reset(); state = 'play'; } return; }
+    if (k === ' ' && P.y >= FLOOR) P.vy = -12;
+    if (k === 'j') attack('punch'); if (k === 'k') attack('kick'); if (k === 'l') attack('spores'); if (k === 'h') attack('hose');
+  }
+  addEventListener('keydown', function (e) { var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (['ArrowLeft', 'ArrowRight', ' ', 'Enter', 'j', 'k', 'l', 'h', 'a', 'd'].indexOf(k) >= 0) { e.preventDefault(); key(k, true); } });
+  addEventListener('keyup', function (e) { var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; key(k, false); });
+  cv.addEventListener('pointerdown', function () { if (state !== 'play') { reset(); state = 'play'; } });
+  document.querySelectorAll('[data-k]').forEach(function (b) {
+    var k = b.getAttribute('data-k');
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); if (state !== 'play') { reset(); state = 'play'; } key(k, true); });
+    b.addEventListener('pointerup', function () { key(k, false); });
+    b.addEventListener('pointerleave', function () { key(k, false); });
+  });
+  step();
+})();
+</script>
+</body>
+</html>

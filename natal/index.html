@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birth chart with error bars</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #fff; color: #000; font: 16px/1.5 "Times New Roman", Times, serif; }
+  a { color: #00e; } a:visited { color: #551a8b; }
+  .page { max-width: 48em; margin: 0 auto; padding: 1.2em 1.2em 4em; }
+  h1 { font-size: 1.8em; margin: .3em 0; }
+  h2 { font-size: 1.25em; margin: 1.6em 0 .4em; }
+  form { display: grid; grid-template-columns: repeat(auto-fill, minmax(14em, 1fr)); gap: .5em 1em; border: 1px solid #000; padding: .8em; }
+  label { display: grid; gap: .1em; font-size: .95em; }
+  input, select, button { font: 15px "Times New Roman", serif; padding: .15em; }
+  button { grid-column: 1 / -1; justify-self: start; padding: .25em 1em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  th, td { border: 1px solid #000; padding: .3em .45em; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { display: flex; height: 1.1em; border: 1px solid #000; margin-top: .2em; }
+  .bar span { display: block; height: 100%; font-size: 10px; line-height: 1.1em; color: #fff; overflow: hidden; white-space: nowrap; padding-left: 2px; }
+  .note { font-size: .9em; color: #333; }
+  .warn { border-left: 4px solid #b00; padding-left: .6em; }
+  hr { border: 0; border-top: 1px solid #000; margin: 2em 0 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Birth chart with error bars</h1>
+<p>Most birth charts give one answer to the degree, as if the birth time were exact. It rarely is. This page computes the Sun, Moon, ascendant and midheaven for a birth time <em>and the uncertainty around it</em>, and shows how likely each sign is across that range. It also shows how fast each point moves, so you can see which parts of a chart a few minutes' error can change.</p>
+<p class="note">Nothing you enter leaves this page. Coordinates are typed by hand; there is no place lookup. <a href="../">myceliation</a></p>
+
+<form id="f">
+  <label>Date of birth <input name="date" type="date" required value="1999-06-15"></label>
+  <label>Local clock time <input name="time" type="time" required value="12:00"></label>
+  <label>UTC offset at birth (hours) <input name="tz" type="number" step="0.25" value="-4"></label>
+  <label>Time uncertainty <select name="err">
+    <option value="0">exact</option><option value="5">± 5 minutes</option><option value="15" selected>± 15 minutes</option><option value="30">± 30 minutes</option>
+    <option value="60">± 1 hour</option><option value="120">± 2 hours</option><option value="720">unknown (any time that day)</option></select></label>
+  <label>Latitude (°, north +) <input name="lat" type="number" step="0.0001" value="40" required></label>
+  <label>Longitude (°, east +) <input name="lon" type="number" step="0.0001" value="-75" required></label>
+  <label>Zodiac <select name="zod"><option value="t">tropical (Western)</option><option value="s">sidereal (Lahiri, approximate)</option></select></label>
+  <button>Calculate</button>
+</form>
+
+<div id="out"></div>
+
+<h2>Where errors come from</h2>
+<table>
+<tr><th>Source</th><th>Typical size</th><th>What it changes</th></tr>
+<tr><td>Rounding on the birth record</td><td>to the nearest 5, 15 or 30 minutes</td><td>Ascendant and midheaven. The ascendant moves about one sign every two hours on average, faster or slower by latitude and sign.</td></tr>
+<tr><td>Clock or recording error</td><td>a few minutes, sometimes more</td><td>Same as above.</td></tr>
+<tr><td>Wrong time zone or daylight saving</td><td>exactly one hour, or more</td><td>Everything that depends on time; often the ascendant sign. Check whether daylight saving was in force on that date at that place.</td></tr>
+<tr><td>Coordinates of the town, not the hospital</td><td>a few kilometres</td><td>Ascendant by a fraction of a degree. Rarely matters.</td></tr>
+<tr><td>The calculation itself</td><td>Sun ±0.01°, Moon ±0.3°, angles ±0.1°</td><td>Only matters within a degree of a sign boundary. This page uses Jean Meeus's low-precision formulas (<i>Astronomical Algorithms</i>, 2nd ed., Willmann-Bell, 1998).</td></tr>
+<tr><td>Sidereal offset</td><td>±0.1° between published ayanamsas</td><td>Only the sidereal zodiac.</td></tr>
+</table>
+
+<hr>
+<p class="note">This page computes where things were. It makes no claim about what they mean. Tropical positions are measured from the March equinox; sidereal positions subtract an approximation of the Lahiri ayanamsa (23.853° in 2000, growing about 50.3″ a year). Planets other than the Sun and Moon are not included.</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  var COLS = ['#b33', '#6a8f3a', '#c08b2c', '#3a6ea8', '#d0782a', '#7a6a3a', '#a85a8a', '#5a1f3a', '#7a3ad0', '#444', '#2a8ab0', '#3a8a7a'];
+  var R = Math.PI / 180;
+  function norm(a) { a %= 360; return a < 0 ? a + 360 : a; }
+  function S(a) { return Math.sin(a * R); } function C(a) { return Math.cos(a * R); }
+  function positions(ms, lat, lon, sid) {
+    var jd = ms / 86400000 + 2440587.5, T = (jd - 2451545) / 36525;
+    var L0 = 280.46646 + 36000.76983 * T, Ms = 357.52911 + 35999.05029 * T;
+    var Cc = (1.914602 - .004817 * T) * S(Ms) + (.019993 - .000101 * T) * S(2 * Ms) + .000289 * S(3 * Ms);
+    var om = 125.04 - 1934.136 * T, sun = norm(L0 + Cc - .00569 - .00478 * S(om));
+    var Lp = 218.3164477 + 481267.88123421 * T, D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T,
+      Mp = 134.9633964 + 477198.8675055 * T, F = 93.2720950 + 483202.0175233 * T;
+    var moon = norm(Lp + 6.289 * S(Mp) - 1.274 * S(2 * D - Mp) + .658 * S(2 * D) + .214 * S(2 * Mp) - .186 * S(M) - .059 * S(2 * D - 2 * Mp)
+      - .057 * S(2 * D - M - Mp) + .053 * S(2 * D + Mp) + .046 * S(2 * D - M) + .041 * S(Mp - M) - .035 * S(D) - .031 * S(Mp + M)
+      - .015 * S(2 * F - 2 * D) + .011 * S(Mp - 4 * D));
+    var eps = 23.439291 - .0130042 * T;
+    var gmst = norm(280.46061837 + 360.98564736629 * (jd - 2451545) + .000387933 * T * T);
+    var th = norm(gmst + lon);
+    var mc = norm(Math.atan2(S(th), C(th) * C(eps)) / R);
+    var asc = norm(Math.atan2(C(th), -(S(th) * C(eps) + Math.tan(lat * R) * S(eps))) / R);
+    var out = { Sun: sun, Moon: moon, Ascendant: asc, Midheaven: mc };
+    if (sid) { var y = 2000 + (jd - 2451545) / 365.25, ay = 23.853 + .013965 * (y - 2000); Object.keys(out).forEach(function (k) { out[k] = norm(out[k] - ay); }); }
+    return out;
+  }
+  function fmt(l) { var s = Math.floor(l / 30), d = l - s * 30, dg = Math.floor(d), mn = Math.round((d - dg) * 60); if (mn === 60) { dg++; mn = 0; } return dg + '°' + (mn < 10 ? '0' : '') + mn + '′ ' + SIGNS[s]; }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function run(f) {
+    var p = f.date.value.split('-'), t = f.time.value.split(':'), tz = +f.tz.value, err = +f.err.value, lat = +f.lat.value, lon = +f.lon.value, sid = f.zod.value === 's';
+    if (Math.abs(lat) > 66) return '<p class="warn">Above about 66° latitude the ascendant can jump or stall. Results there are unreliable by any method.</p>';
+    var ms = Date.UTC(+p[0], +p[1] - 1, +p[2], +t[0], +t[1]) - tz * 3600000;
+    var nom = positions(ms, lat, lon, sid), N = err ? 361 : 1, counts = {}, mins = {}, maxs = {}, changes = {};
+    var start = err === 720 ? Date.UTC(+p[0], +p[1] - 1, +p[2], 0, 0) - tz * 3600000 : ms - err * 60000, span = err === 720 ? 86400000 : err * 120000;
+    var prev = null;
+    for (var i = 0; i < N; i++) {
+      var tt = N === 1 ? ms : start + span * i / (N - 1), pos = positions(tt, lat, lon, sid);
+      Object.keys(pos).forEach(function (k) {
+        var s = Math.floor(pos[k] / 30);
+        counts[k] = counts[k] || {}; counts[k][s] = (counts[k][s] || 0) + 1;
+        var rel = norm(pos[k] - nom[k] + 180) - 180;
+        mins[k] = Math.min(mins[k] == null ? 0 : mins[k], rel); maxs[k] = Math.max(maxs[k] == null ? 0 : maxs[k], rel);
+        if (prev && Math.floor(prev[k] / 30) !== s) { changes[k] = changes[k] || []; changes[k].push({ t: tt, to: SIGNS[s] }); }
+      });
+      prev = pos;
+    }
+    var later = positions(ms + 3600000, lat, lon, sid);
+    function local(tt) { var d = new Date(tt + tz * 3600000); return d.toISOString().slice(11, 16); }
+    var rows = Object.keys(nom).map(function (k) {
+      var rate = norm(later[k] - nom[k] + 180) - 180, deg = nom[k] % 30, toNext = (30 - deg) / Math.max(rate, 1e-9), toPrev = deg / Math.max(rate, 1e-9);
+      var c = counts[k], total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
+      var bar = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).map(function (s) { var pc = Math.round(c[s] / total * 100); return '<span style="width:' + (c[s] / total * 100) + '%;background:' + COLS[s] + '" title="' + SIGNS[s] + ' ' + pc + '%">' + SIGNS[s] + ' ' + pc + '%</span>'; }).join('');
+      var ch = (changes[k] || []).slice(0, 4).map(function (x) { return x.to + ' at ' + local(x.t); }).join('; ');
+      return '<tr><td><b>' + k + '</b></td><td class="num">' + fmt(nom[k]) + '</td><td class="num">' + (err ? (mins[k] >= 0 ? '+' : '') + mins[k].toFixed(1) + '° to +' + maxs[k].toFixed(1) + '°' : '—') + '</td>' +
+        '<td class="num">' + rate.toFixed(2) + '°/h<br><span class="note">' + (toPrev < 48 ? 'sign began ' + Math.round(toPrev * 60) + ' min earlier' : '') + (toNext < 48 ? '<br>next sign in ' + Math.round(toNext * 60) + ' min' : '') + '</span></td>' +
+        '<td>' + (err ? '<div class="bar">' + bar + '</div>' + (ch ? '<span class="note">Changes: ' + esc(ch) + '</span>' : '') : SIGNS[Math.floor(nom[k] / 30)]) + '</td></tr>';
+    }).join('');
+    var verdict = Object.keys(counts).filter(function (k) { return Object.keys(counts[k]).length > 1; });
+    return '<h2>Result</h2><table><tr><th>Point</th><th>At the stated time</th><th>Range over the uncertainty</th><th>Speed</th><th>Sign across the range</th></tr>' + rows + '</table>' +
+      '<p>' + (err === 0 ? 'No uncertainty was entered, so each point has one value. Real birth times are rarely exact.' :
+        verdict.length ? 'Within the uncertainty you gave, <b>' + verdict.join(', ') + '</b> can fall in more than one sign. Treat ' + (verdict.length > 1 ? 'those signs' : 'that sign') + ' as unsettled until the birth time is better known.' :
+          'Every point stays in one sign across the whole range you gave.') + '</p>';
+  }
+  var f = document.getElementById('f');
+  f.onsubmit = function (e) { e.preventDefault(); document.getElementById('out').innerHTML = run(f); };
+  document.getElementById('out').innerHTML = run(f);
+})();
+</script>
+</body>
+</html>

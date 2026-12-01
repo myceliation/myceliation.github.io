@@ -22,6 +22,8 @@ MYC.register('desktop', {
       ring: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="#000" stroke-width="5"/><circle cx="16" cy="16" r="11" fill="none" stroke="#e8c35a" stroke-width="3"/></svg>',
       voice: '<svg viewBox="0 0 32 32"><path d="M4 12h6l8-6v20l-8-6H4z" fill="#c0c0c0" stroke="#000"/><path d="M22 11c2 3 2 7 0 10M25 8c4 5 4 11 0 16" fill="none" stroke="#000" stroke-width="2"/></svg>',
       run: '<svg viewBox="0 0 32 32"><path d="M3 6h26v20H3z" fill="#c0c0c0" stroke="#000"/><path d="M3 6h26v4H3z" fill="#000080"/><path d="M8 20l5-5-5-5" fill="none" stroke="#000" stroke-width="2"/><path d="M15 21h9" stroke="#000" stroke-width="2"/></svg>',
+      globe2: '<svg viewBox="0 0 32 32"><circle cx="16" cy="14" r="11" fill="#cfe8ff" stroke="#000"/><path d="M8 25h16l2 5H6z" fill="#8b5a2b" stroke="#000"/><path d="M12 18c0-3 2-5 4-5s4 2 4 5z" fill="#b33"/><rect x="14.5" y="18" width="3" height="4" fill="#efe6d2"/><circle cx="11" cy="9" r="1" fill="#fff"/><circle cx="20" cy="7" r="1" fill="#fff"/><circle cx="22" cy="13" r="1" fill="#fff"/></svg>',
+      midi: '<svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" fill="#c0c0c0" stroke="#000"/><path d="M6 22V12h3v10M11 22V12h3v10M16 22V12h3v10M21 22V12h3v10" fill="#fff" stroke="#000"/><path d="M8 12v6M13 12v6M18 12v6M23 12v6" stroke="#000" stroke-width="2"/></svg>',
       spore: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="#6a8f3a" stroke="#000"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7M6 6l5 5M21 21l5 5M26 6l-5 5M11 21l-5 5" stroke="#000"/></svg>',
       shroom: '<svg viewBox="0 0 32 32"><path d="M3 16C3 8 9 4 16 4s13 4 13 12z" fill="#b33" stroke="#000"/><circle cx="10" cy="11" r="2" fill="#fff"/><circle cx="19" cy="8" r="2" fill="#fff"/><circle cx="23" cy="13" r="1.5" fill="#fff"/><path d="M12 16h8l1 12h-10z" fill="#f2e6cf" stroke="#000"/></svg>'
     };
@@ -148,7 +150,96 @@ MYC.register('desktop', {
           wrap('- Changes you make to this file are not saved.', 72), '', rule, '',
           '5. LICENSE', '', wrap(H.site.license.name + '. ' + H.site.license.summary, 72), '']).join(nl);
     }
-    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'fortune'];
+    APPS.midi = { title: 'MIDI Player', icon: 'midi', w: 360, body: function () {
+      return '<div class="pane">' + JUKEBOX.widget({ inst: 'square' }) + '<p class="small">All tunes are in the public domain. Instruments are synthesized; no sound files are used.</p></div>';
+    }, init: function (w) { JUKEBOX.wire(w.querySelector('.jukebox'), function () { M.egg('midi'); }); } };
+    APPS.gifs = { title: 'Animated GIFs', icon: 'folder', w: 560, body: function () {
+      var by = {};
+      M.gifList().forEach(function (g) { (by[g.cat] = by[g.cat] || []).push(g); });
+      return '<div class="pane gifdir">' + Object.keys(by).sort().map(function (c) {
+        return '<h4>' + e(c.toUpperCase()) + ' <small>(' + by[c].length + ' objects)</small></h4><div class="gifrow">' + by[c].map(function (g) { return M.gifImg(g, 'agif', 72); }).join('') + '</div>';
+      }).join('') + '<p class="small">' + M.gifCredit() + ' Right-click any picture and choose Save Picture As to keep it.</p></div>';
+    } };
+    APPS.snowglobe = { title: 'Snow Globe', icon: 'globe2', w: 300, body: function () {
+      return '<div class="pane sg"><canvas width="260" height="300" aria-label="A snow globe. Click or drag to shake it."></canvas>' +
+        '<p class="btnrow"><button data-wind>Wind up</button> <button data-shake>Shake</button></p></div>';
+    }, init: function (w) { snowGlobe(w); } };
+    function snowGlobe(w) {
+      var cv = w.querySelector('canvas'), g = cv.getContext('2d'), flakes = [], cx = 130, cy = 130, R = 112, alive = true;
+      for (var i = 0; i < 140; i++) flakes.push({ x: cx + (Math.random() - .5) * 150, y: cy + 60 + Math.random() * 40, vx: 0, vy: 0, r: 1 + Math.random() * 1.8 });
+      function shake(p) { flakes.forEach(function (f) { f.vx = (Math.random() - .5) * 6 * p; f.vy = -2 - Math.random() * 5 * p; }); }
+      function draw() {
+        if (!alive || !document.body.contains(cv)) return;
+        g.clearRect(0, 0, 260, 300);
+        var bg = g.createRadialGradient(cx - 30, cy - 40, 10, cx, cy, R); bg.addColorStop(0, '#eaf6ff'); bg.addColorStop(1, '#7fb2d9');
+        g.fillStyle = bg; g.beginPath(); g.arc(cx, cy, R, 0, 6.28); g.fill();
+        g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 6.28); g.clip();
+        g.fillStyle = '#f4f8fb'; g.beginPath(); g.ellipse(cx, cy + 92, 120, 34, 0, 0, 6.28); g.fill();
+        g.fillStyle = '#efe6d2'; g.fillRect(cx - 18, cy + 30, 36, 34);
+        g.fillStyle = '#6b3f1d'; g.fillRect(cx - 7, cy + 44, 14, 20);
+        g.fillStyle = '#b33'; g.beginPath(); g.ellipse(cx, cy + 32, 46, 30, 0, Math.PI, 0); g.fill();
+        g.fillStyle = '#fff'; [[-25, 18], [0, 12], [22, 20], [-10, 22], [12, 26]].forEach(function (d) { g.beginPath(); g.arc(cx + d[0], cy + 32 - d[1], 4, 0, 6.28); g.fill(); });
+        g.fillStyle = '#fff';
+        flakes.forEach(function (f) {
+          f.vy += .05; f.vx *= .985; f.vy *= .985; f.x += f.vx; f.y += f.vy * .5 + .25;
+          var dx = f.x - cx, dy = f.y - cy, d = Math.sqrt(dx * dx + dy * dy);
+          if (d > R - 3) { f.x = cx + dx / d * (R - 3); f.y = cy + dy / d * (R - 3); f.vx *= -.3; f.vy *= -.3; }
+          if (f.y > cy + 80) { f.y = cy + 80 + Math.random() * 6; f.vy = 0; f.vx *= .5; }
+          g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.28); g.fill();
+        });
+        g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; g.beginPath(); g.arc(cx - 20, cy - 30, 70, 3.6, 4.4); g.stroke();
+        g.fillStyle = '#5a3a1e'; g.beginPath(); g.moveTo(cx - 90, cy + 98); g.lineTo(cx + 90, cy + 98); g.lineTo(cx + 110, 290); g.lineTo(cx - 110, 290); g.closePath(); g.fill();
+        g.fillStyle = '#e8c35a'; g.font = 'bold 12px Tahoma, sans-serif'; g.textAlign = 'center'; g.fillText('GREETINGS FROM THE UNDERGROUND', cx, 278);
+        requestAnimationFrame(draw);
+      }
+      cv.addEventListener('pointerdown', function () { shake(1); });
+      cv.addEventListener('pointermove', function (e) { if (e.buttons) shake(.4); });
+      w.querySelector('[data-shake]').onclick = function () { shake(1.2); };
+      w.querySelector('[data-wind]').onclick = function () { JUKEBOX.play('jingle', 'musicbox'); shake(.6); };
+      shake(1); draw();
+    }
+
+    /* ---------- the desktop buddy ---------- */
+    var ELF_JOKES = [
+      'Why did the mushroom get invited to every party? Because he was a fungi.',
+      'What room has no doors and no windows? A mushroom.',
+      'Why did the toadstool go to the doctor? It was feeling a little moldy.',
+      'What did the log say to the fungus? You are breaking me down. In a good way.',
+      'Knock knock. Who is there? Decay. Decay who? Decay is coming for all of us. Happy holidays!'
+    ];
+    function elf() {
+      if (app.querySelector('.elf')) return;
+      var hol = M.holiday;
+      var el = document.createElement('div');
+      el.className = 'elf';
+      el.innerHTML = '<div class="bubble"><p class="say"></p><p class="opts">' +
+        ['joke:Tell me a joke', 'sing:Sing a song', 'fortune:Read my fortune', 'search:Search the Internet', 'bye:Go away'].map(function (o) {
+          var p = o.split(':'); return '<button data-elf="' + p[0] + '">' + p[1] + '</button>';
+        }).join('') + '</p></div>' +
+        '<div class="body3d" title="Sporzi"><i class="hat"></i><i class="bell"></i><i class="head"></i><i class="eye l"></i><i class="eye r"></i><i class="grin"></i><i class="torso"></i></div>';
+      desk.appendChild(el);
+      var say = el.querySelector('.say');
+      function talk(t, speak) {
+        say.textContent = t; el.classList.add('open');
+        if (speak && window.speechSynthesis) { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.pitch = 1.8; u.rate = 1.05; speechSynthesis.speak(u); }
+      }
+      talk(hol ? 'Merry Christmas! I\'m Sporzi, your desktop buddy! I can tell jokes, sing carols and search the Internet for you!' :
+        'Hi! I\'m Sporzi, your desktop buddy! I can tell jokes, sing songs and search the Internet for you! (Sporzi does not collect your personal information. Unlike some buddies.)');
+      el.querySelector('.body3d').onclick = function () { el.classList.toggle('open'); };
+      el.querySelectorAll('[data-elf]').forEach(function (b) {
+        b.onclick = function () {
+          var a = b.getAttribute('data-elf');
+          if (a === 'joke') talk(M.pick(ELF_JOKES), true);
+          else if (a === 'sing') { var t = hol ? M.pick(['jingle', 'wish', 'auld']) : M.pick(['greensleeves', 'ode', 'twinkle']); talk('La la la! Here is ' + JUKEBOX.TUNES[t].title + '!', false); JUKEBOX.play(t, M.pick(['kazoo', 'bagpipe', 'square'])); }
+          else if (a === 'fortune') talk(M.fortune(), true);
+          else if (a === 'search') { talk('Opening Spore! It is my favorite search engine. It is the only one I know.', false); T(function () { M.setView('search'); }, 1500); }
+          else if (a === 'bye') { talk('Okay! I will be back in two minutes. I always come back.', true); T(function () { el.remove(); T(elf, 120000); }, 2200); }
+        };
+      });
+    }
+
+    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'midi', 'snowglobe', 'gifs', 'fortune'];
 
     function open(key, extra) {
       var a = APPS[key];
@@ -420,11 +511,27 @@ MYC.register('desktop', {
     function scheduleAd(ms) { T(function () { popAd(); scheduleAd(35000 + Math.random() * 30000); }, ms); }
     scheduleAd(9000 + Math.random() * 6000);
 
+    /* a few animated GIFs loose on the wallpaper; Christmas ones in holiday mode */
+    (function () {
+      var desk = app.querySelector('.desk');
+      var picks = M.gifPick(M.holiday ? ['xmas'] : ['skull', 'insect', 'frog', 'space', 'eye', 'skeleton', 'weird'], 4);
+      picks.forEach(function (g, i) {
+        var a = document.createElement('a');
+        a.href = '#'; a.className = 'loosegif'; a.title = 'Animated GIFs';
+        a.style.right = (12 + (i % 2) * 120 + Math.random() * 60) + 'px';
+        a.style.top = (40 + Math.floor(i / 2) * 150 + Math.random() * 60) + 'px';
+        a.innerHTML = M.gifImg(g, 'agif', 96);
+        a.onclick = function (ev) { ev.preventDefault(); open('gifs'); };
+        desk.appendChild(a);
+      });
+    })();
+    T(elf, 7000);
     open('readme');
   },
   destroy: function () {
     (this._later || []).forEach(clearTimeout);
     if (this._ov) { this._ov.remove(); this._ov = null; }
     if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (window.JUKEBOX) JUKEBOX.stop();
   }
 });

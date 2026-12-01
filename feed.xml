@@ -5,69 +5,97 @@
   <link href="https://myceliation.github.io/"/>
   <link rel="self" href="https://myceliation.github.io/feed.xml"/>
   <id>https://myceliation.github.io/</id>
-  <updated>2026-11-29T15:17:02Z</updated>
+  <updated>2026-11-30T23:46:55Z</updated>
   <author><name>myceliation</name></author>
   <rights>Viral Public License</rights>
   <entry>
     <title>myceliation</title>
     <link href="https://myceliation.github.io/"/>
-    <id>https://myceliation.github.io/#log-2026-11-29-0</id>
+    <id>https://myceliation.github.io/#log-2026-11-30-0</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>168 animated GIFs from Heather&#x27;s Animations now live in the 98 desktop (an Animated GIFs folder and a few loose on the wallpaper) and on the Homestead page. The Anuc page has his real links, and holiday mode plays his Christmas covers.</summary>
+  </entry>
+  <entry>
+    <title>myceliation</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-30-1</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>New: the Notebook, a register of 119 ideas and half-built projects, and Likes, the list of things I like. Retrovox now covers Miku &amp; Friends.</summary>
+  </entry>
+  <entry>
+    <title>myceliation</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-29-2</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Corrected entries against the project files: the muscle and tendon repositories, Ethno and Things status, Mycelium, Retrovox and Toroidal Scrabble. Added The Spitzen-Körper Thelema, Archive of Rot, Anthropogenic Minerals in Situ and the API Registry.</summary>
+  </entry>
+  <entry>
+    <title>myceliation</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-29-3</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Holiday mode, a snow globe and a desktop buddy. New: Saprophyte 7, Sporify, Letterbog, a genogram builder, a birth chart with error bars, a semiotic index, Zygospore and a game.</summary>
+  </entry>
+  <entry>
+    <title>myceliation</title>
+    <link href="https://myceliation.github.io/"/>
+    <id>https://myceliation.github.io/#log-2026-11-29-4</id>
     <updated>2026-11-29T00:00:00Z</updated>
     <summary>Added the sidenotes view. Each view now follows the writing standards of its period. The site opens in a random view.</summary>
   </entry>
   <entry>
     <title>myceliation</title>
     <link href="https://myceliation.github.io/"/>
-    <id>https://myceliation.github.io/#log-2026-11-29-1</id>
+    <id>https://myceliation.github.io/#log-2026-11-29-5</id>
     <updated>2026-11-29T00:00:00Z</updated>
     <summary>Compost mode now grows mycelium across the page. The Compost Bin can be emptied. The ring has a classic banner.</summary>
   </entry>
   <entry>
     <title>Decay Atlas</title>
     <link href="https://myceliation.github.io/vap/"/>
-    <id>https://myceliation.github.io/#log-2026-11-26-2</id>
+    <id>https://myceliation.github.io/#log-2026-11-26-6</id>
     <updated>2026-11-26T00:00:00Z</updated>
     <summary>The Decay Atlas became the main map at /vap/.</summary>
   </entry>
   <entry>
     <title>myceliation</title>
     <link href="https://myceliation.github.io/"/>
-    <id>https://myceliation.github.io/#log-2026-11-28-3</id>
+    <id>https://myceliation.github.io/#log-2026-11-28-7</id>
     <updated>2026-11-28T00:00:00Z</updated>
     <summary>This index went up. Nine views of one list, a webring, a guestbook and export buttons.</summary>
   </entry>
   <entry>
     <title>Copyright Status Register</title>
     <link href="https://myceliation.github.io/"/>
-    <id>https://myceliation.github.io/#log-2026-11-01-4</id>
+    <id>https://myceliation.github.io/#log-2026-11-01-8</id>
     <updated>2026-11-01T00:00:00Z</updated>
     <summary>The Copyright Status Register was specified: white, grey and black.</summary>
   </entry>
   <entry>
     <title>Coolshows Atlas</title>
     <link href="https://myceliation.github.io/shows/"/>
-    <id>https://myceliation.github.io/#log-2026-10-5</id>
+    <id>https://myceliation.github.io/#log-2026-10-9</id>
     <updated>2026-10-01T00:00:00Z</updated>
     <summary>The Coolshows Atlas went up at /shows/ and began updating itself.</summary>
   </entry>
   <entry>
     <title>Pinacotheca of Babel</title>
     <link href="https://myceliation.github.io/babel/"/>
-    <id>https://myceliation.github.io/#log-2026-10-03-6</id>
+    <id>https://myceliation.github.io/#log-2026-10-03-10</id>
     <updated>2026-10-03T00:00:00Z</updated>
     <summary>The Pinacotheca of Babel was published at /babel/.</summary>
   </entry>
   <entry>
     <title>Mycelium (Stremio add-on)</title>
     <link href="https://mycelium.myceliation.workers.dev/"/>
-    <id>https://myceliation.github.io/#log-2026-10-7</id>
+    <id>https://myceliation.github.io/#log-2026-10-11</id>
     <updated>2026-10-01T00:00:00Z</updated>
     <summary>Work began on Mycelium, a public Stremio add-on, and a separate Watch History add-on.</summary>
   </entry>
   <entry>
     <title>Ethno</title>
-    <link href="https://myceliation.github.io/ethno/"/>
-    <id>https://myceliation.github.io/#log-2026-04-8</id>
+    <link href="https://github.com/myceliation/ethno"/>
+    <id>https://myceliation.github.io/#log-2026-04-12</id>
     <updated>2026-04-01T00:00:00Z</updated>
     <summary>Ethno began as chained iNaturalist searches for entheogens. It did not stay that small.</summary>
   </entry>

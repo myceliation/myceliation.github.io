@@ -71,3 +71,7 @@ body.skin-homestead { --hypha: rgba(255, 140, 240, .45); --hypha-blend: screen; 
 .skin-homestead .bn-b { background: #000080; color: #0ff; }
 .skin-homestead .bn-c { background: repeating-linear-gradient(45deg, #2d1b0e 0 10px, #3a2614 10px 20px); color: #e8c35a; }
 .skin-homestead .bn-d { background: linear-gradient(90deg, #f0f, #0ff); color: #000; }
+
+.skin-homestead .jukebox { display: grid; gap: .35rem; font-size: 12px; margin-bottom: .3rem; }
+.skin-homestead .jukebox select { width: 100%; font: 12px "Comic Sans MS", cursive; }
+.skin-homestead .jukebox .jb-play { font: bold 13px "Comic Sans MS", cursive; background: #c0c0c0; border: 2px outset #fff; padding: .3rem .6rem; cursor: pointer; }

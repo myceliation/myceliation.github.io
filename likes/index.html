@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things I like</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #fffdf6; color: #000; font: 17px/1.5 "Times New Roman", Times, serif; }
+  a { color: #00e; } a:visited { color: #551a8b; }
+  .page { max-width: 54em; margin: 0 auto; padding: 1.2em 1.2em 4em; }
+  h1 { font-size: 1.9em; margin: .3em 0; }
+  h2 { font-size: 1.25em; margin: 1.6em 0 .2em; }
+  h2 small { font-weight: normal; font-size: .75em; color: #444; }
+  ul.likes { columns: 2 20em; column-gap: 2.5em; margin: .4em 0; padding-left: 1.2em; }
+  ul.likes li { break-inside: avoid; margin: .12em 0; }
+  .note { font-size: .9em; color: #333; }
+  .fav { border: 1px solid #000; padding: .6em 1em; margin: 1.2em 0; background: #fff; }
+  .fav p { margin: .25em 0; }
+  .toc a { margin-right: .8em; }
+  hr { border: 0; border-top: 1px solid #000; margin: 2em 0 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="note"><a href="../">myceliation</a> / likes</p>
+<h1>Things I like</h1>
+<p id="lede"></p>
+<div class="fav" id="fav"></div>
+<p class="toc" id="toc"></p>
+<div id="out"></div>
+<hr>
+<p class="note">The groups are the same six phyla the rest of the site is sorted by. If you like most of the same things, <a id="mail" href="#">write</a>. See also the <a href="../notebook/">Notebook</a> and the <a href="../?view=films">film shelf</a>. Viral Public License.</p>
+</div>
+<script src="../data/hub.js"></script>
+<script>
+(function () {
+  'use strict';
+  var H = window.HUB, L = H.likes || { groups: [] };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var ph = {}; H.phyla.forEach(function (p) { ph[p.id] = p; });
+  $('lede').textContent = L.note || '';
+  $('mail').href = 'mailto:' + H.site.email + '?subject=' + encodeURIComponent('Things we both like');
+
+  var f = [], m = H.music || {}, fl = H.films || {};
+  if (fl.favorites && fl.favorites.length) f.push('<p><b>Films:</b> ' + fl.favorites.concat(fl.loved || []).map(function (x) { return esc(x.title) + (x.year ? ' (' + x.year + ')' : ''); }).join('; ') + '.</p>');
+  if (fl.scene) f.push('<p><b>Scene:</b> ' + esc(String(fl.scene.text || '').replace(/\.$/, '')) + ', in <i>' + esc(fl.scene.film) + '</i> (' + fl.scene.year + ').</p>');
+  var songs = ((m.playlists || []).filter(function (p) { return p.id === 'favorites'; })[0] || {}).tracks || [];
+  if (songs.length) f.push('<p><b>Songs:</b> ' + songs.map(function (t) { return esc(t.title) + (t.artist ? ' by ' + esc(t.artist) : ''); }).join('; ') + '.</p>');
+  f.push('<p><b>Painters:</b> Hieronymus Bosch above all; then Beksiński, Haeckel, Bruegel and Giger.</p>');
+  f.push('<p><b>Thinkers:</b> Terence McKenna and Slavoj Žižek.</p>');
+  f.push('<p><b>Covers:</b> anything by <a href="../anuc/">Anuc</a>.</p>');
+  $('fav').innerHTML = f.join('');
+
+  var total = 0;
+  $('out').innerHTML = L.groups.map(function (g) {
+    var p = ph[g.phylum] || { name: 'Other' }; total += g.items.length;
+    return '<h2 id="g' + g.phylum + '">' + esc(p.name) + ' <small>(' + g.items.length + ')</small></h2><ul class="likes">' +
+      g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+  }).join('');
+  $('toc').innerHTML = L.groups.map(function (g) { return '<a href="#g' + g.phylum + '">' + esc((ph[g.phylum] || {}).name) + '</a>'; }).join('') + ' <span class="note">(' + total + ' in all)</span>';
+})();
+</script>
+</body>
+</html>

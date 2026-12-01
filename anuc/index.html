@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~*~ ANUC APPRECIATION PAGE ~*~</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; color: #fff; font: 15px/1.5 "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    background-color: #2a0d2e; background-image: radial-gradient(circle at 20px 20px, rgba(255,120,200,.35) 0 3px, transparent 4px), radial-gradient(circle at 60px 50px, rgba(255,255,255,.25) 0 2px, transparent 3px);
+    background-size: 80px 80px; }
+  a { color: #ff9ce6; } a:visited { color: #d9a6ff; } a:hover { color: #ff0; }
+  .page { max-width: 860px; margin: 0 auto; padding: 1rem .8rem 4rem; text-align: center; }
+  h1 { font: bold clamp(28px, 6vw, 44px) "Times New Roman", serif; margin: .5rem 0; background: linear-gradient(90deg, #ff5fa2, #ffb3d9, #fff, #ffb3d9, #ff5fa2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hearts { font-size: 22px; letter-spacing: .3em; color: #ff5fa2; animation: beat 1.2s ease-in-out infinite; }
+  @keyframes beat { 50% { transform: scale(1.12); } }
+  .mq { overflow: hidden; white-space: nowrap; background: #000; border: 3px ridge #ff9ce6; color: #ff0; font: 14px "Courier New", monospace; padding: .2rem 0; margin: .8rem 0; }
+  .mq span { display: inline-block; padding-left: 100%; animation: mq 30s linear infinite; }
+  @keyframes mq { to { transform: translateX(-100%); } }
+  .box { background: rgba(20, 0, 25, .85); border: 3px ridge #ff9ce6; padding: .8rem 1rem; margin: 1rem 0; text-align: left; }
+  .box h2 { text-align: center; color: #ff9ce6; font: bold 22px "Times New Roman", serif; margin: .2rem 0 .7rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .frame { position: relative; aspect-ratio: 3 / 4; border: 6px ridge #ffcce9; background: #3a1540 repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px);
+    display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: #ffcce9; overflow: visible; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame .cap { position: absolute; left: 0; right: 0; bottom: -1.6rem; font-size: 12px; }
+  .frame::after { content: "♥"; position: absolute; right: -10px; top: -12px; font-size: 26px; color: #ff5fa2; text-shadow: 0 0 6px #fff; }
+  .hat { display: none; position: absolute; width: 56%; left: var(--hx, 20%); top: var(--hy, -18%); transform: rotate(var(--hr, -14deg)) scaleX(var(--hs, 1)); pointer-events: none; z-index: 2; }
+  body.holiday .hat { display: block; }
+  ul.links { list-style: none; padding: 0; }
+  ul.links li { margin: .35rem 0; }
+  ul.links li::before { content: "♥ "; color: #ff5fa2; }
+  .note { font-size: 12px; color: #d9b3d0; }
+  .btns { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; background: #c0c0c0; color: #000 !important; border: 3px outset #fff; padding: .3rem .8rem; font-weight: bold; text-decoration: none; cursor: pointer; font: bold 13px "Comic Sans MS", cursive; }
+  .xmas { display: none; }
+  body.holiday .xmas { display: block; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  body.holiday::before, body.holiday::after { content: ""; position: fixed; left: 0; right: 0; z-index: 40; pointer-events: none; background-repeat: repeat-x; background-image: var(--santa); }
+  body.holiday::before { top: 0; height: 22px; background-size: 60px 22px; }
+  body.holiday::after { bottom: 0; height: 40px; background-size: 18px 40px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="hearts">♥ ♥ ♥ ♥ ♥</p>
+  <h1>~*~ The Anuc Appreciation Page ~*~</h1>
+  <p class="hearts">♥ ♥ ♥ ♥ ♥</p>
+  <div class="mq"><span>*** welcome to my page for ANUC *** his covers are some of the most emotional things i have ever heard *** komm, süsser tod *** creep *** country roads *** sign my guestbook!! *** </span></div>
+
+  <div class="box xmas"><h2>❄ Merry Christmas, Anuc!! ❄</h2>
+    <p style="text-align:center">Happy holidays from me to you!! Everybody on this page got a Santa hat (I did them myself).</p>
+    <p style="text-align:center" id="xplay"></p></div>
+
+  <div class="box"><h2>~ Why this page exists ~</h2>
+    <p>This page is for Anuc. His covers of <i>Komm, süsser Tod</i>, <i>Creep</i> and <i>Country Roads</i>, and a violin version, are among the most emotional things I have ever heard. I made this page so they are easy to find, and to say thank you.</p></div>
+
+  <div class="box"><h2>~ Gallery ~</h2>
+    <div class="gallery" id="gallery"></div>
+    <p class="note" style="margin-top:2.2rem">To add pictures, put image files you have permission to use in <code>anuc/photos/</code> and list them in <code>anuc/anuc.js</code>.</p></div>
+
+  <div class="box"><h2>~ His music ~</h2><ul class="links" id="music"></ul></div>
+  <div class="box"><h2>~ Find him here ~</h2><ul class="links" id="socials"></ul></div>
+
+  <div class="box" style="text-align:center"><h2>~ Guestbook ~</h2>
+    <p>Leave a note for Anuc!!</p>
+    <p class="btns"><a class="btn" id="gb" href="#">✎ Sign the guestbook</a> <a class="btn" href="#" id="hol">❄ holiday mode</a></p></div>
+
+  <p><a href="../?view=homestead">&lt;&lt; back to my homepage</a> · <a href="../">myceliation</a></p>
+  <p class="note">This is a fan page for Anuc Atittawan. It is not run by or affiliated with him.</p>
+</div>
+<script src="../data/hub.js"></script>
+<script src="anuc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.ANUC || { photos: [], socials: [], music: [] };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* a crude Santa hat, placed slightly wrong on purpose */
+  var HAT = '<svg class="hat" viewBox="0 0 100 70" aria-hidden="true"><path d="M8 58C20 20 55 2 82 18l10 34-10 4-6-26C60 18 38 30 24 60z" fill="#d0102a"/><rect x="2" y="52" width="70" height="14" rx="7" fill="#fff"/><circle cx="90" cy="54" r="9" fill="#fff"/></svg>';
+  var g = document.getElementById('gallery');
+  var photos = A.photos.length ? A.photos : [null, null, null, null];
+  g.innerHTML = photos.map(function (p, i) {
+    var hx = (8 + (i * 37) % 40) + '%', hy = (-26 + (i * 13) % 14) + '%', hr = (-28 + (i * 17) % 40) + 'deg', hs = (i % 3 === 0 ? 1.25 : i % 3 === 1 ? .8 : 1);
+    return '<div class="frame" style="--hx:' + hx + ';--hy:' + hy + ';--hr:' + hr + ';--hs:' + hs + '">' + HAT +
+      (p ? '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || 'Anuc') + '" loading="lazy">' : '<span>your favorite<br>picture here ♥</span>') +
+      '<span class="cap">' + esc(p && p.caption || '') + '</span></div>';
+  }).join('');
+  document.getElementById('music').innerHTML = A.music.map(function (m) { return '<li><a href="' + esc(m.link) + '">' + esc(m.title) + '</a>' + (m.note ? ' <span class="note">' + esc(m.note) + '</span>' : '') + '</li>'; }).join('');
+  document.getElementById('socials').innerHTML = A.socials.length ? A.socials.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.name) + '</a></li>'; }).join('') :
+    '<li class="note">No links yet. Add his accounts to <code>anuc/anuc.js</code>.</li>';
+  var repo = (window.HUB && HUB.site.repo) || 'https://github.com/myceliation/myceliation.github.io';
+  document.getElementById('gb').href = repo + '/issues/new?title=' + encodeURIComponent('[anuc guestbook] ') + '&body=' + encodeURIComponent('Name:\nMessage for Anuc:\n');
+  var pl = window.HUB && HUB.holiday && HUB.holiday.playlist;
+  document.getElementById('xplay').innerHTML = pl ? '<a class="btn" href="' + esc(pl) + '">🎄 my Christmas playlist</a>' : '';
+
+  var SANTA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M9 17c2-10 16-13 22-6l5 9-4 1-4-6c-4-3-12-3-15 4z" fill="#c8102e"/><circle cx="36" cy="21" r="3" fill="#fff"/><rect x="7" y="15" width="25" height="5" rx="2.5" fill="#fff"/><circle cx="20" cy="24" r="7" fill="#f1c9a5"/><circle cx="17.5" cy="22.5" r="1" fill="#222"/><circle cx="22.5" cy="22.5" r="1" fill="#222"/><path d="M11 26c2 11 16 11 18 0-3 3-6 4-9 4s-6-1-9-4z" fill="#fff"/></svg>';
+  document.documentElement.style.setProperty('--santa', 'url("data:image/svg+xml,' + encodeURIComponent(SANTA) + '")');
+  var cv, raf;
+  function snow(on) {
+    if (!on) { if (cv) { cancelAnimationFrame(raf); cv.remove(); cv = null; } return; }
+    if (cv) return;
+    cv = document.createElement('canvas'); cv.id = 'snow'; document.body.appendChild(cv);
+    var c = cv.getContext('2d'), W, H, f = [];
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < 120; i++) f.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.5, s: .4 + Math.random() });
+    (function fr() { c.clearRect(0, 0, W, H); c.fillStyle = '#fff'; f.forEach(function (p) { p.y += p.s; p.x += Math.sin(p.y / 40) * .5; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill(); }); raf = requestAnimationFrame(fr); })();
+  }
+  function inSeason() { var d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); }
+  var pref = null; try { pref = JSON.parse(localStorage.getItem('myc.holiday')); } catch (e) {}
+  var on = pref === null ? inSeason() : !!pref;
+  function set(v) { on = v; document.body.classList.toggle('holiday', on); snow(on); try { localStorage.setItem('myc.holiday', JSON.stringify(on)); } catch (e) {} }
+  set(on);
+  document.getElementById('hol').onclick = function (e) { e.preventDefault(); set(!on); };
+})();
+</script>
+</body>
+</html>

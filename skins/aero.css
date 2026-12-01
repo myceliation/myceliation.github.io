@@ -1,0 +1,89 @@
+/* Saprophyte 7: glass, gloss, sky, bubbles and a green hill. Segoe UI throughout. */
+body.skin-aero { margin: 0; overflow: hidden; font: 12px/1.4 "Segoe UI", Tahoma, Arial, sans-serif; color: #1e395b; }
+.skin-aero #bar { background: rgba(255,255,255,.75); color: #1e395b; border-color: #9fc4e8; }
+.skin-aero #app { position: fixed; inset: 0; top: var(--bar, 30px); }
+.skin-aero a { color: #0066cc; }
+.skin-aero .aero { position: absolute; inset: 0; overflow: hidden; }
+.skin-aero .wall { position: absolute; inset: 0; background: linear-gradient(180deg, #1a6fc4 0%, #5db4f0 45%, #c8ecff 70%, #e9f8ff 100%); }
+.skin-aero .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 200deg at 85% -10%, rgba(255,255,255,.14) 0 6deg, transparent 6deg 14deg); mix-blend-mode: screen; }
+.skin-aero .hill { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 60%; border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 10%, #b9f56a 0%, #59c234 35%, #2b8a1c 75%); box-shadow: 0 -10px 40px rgba(255,255,255,.5) inset; }
+.skin-aero .bub { position: absolute; bottom: -100px; width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.25) 20%, rgba(180,230,255,.15) 55%, rgba(255,255,255,.55) 72%, transparent 74%);
+  animation: rise var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes rise { to { transform: translateY(-120vh) translateX(40px); } }
+.skin-aero .win7 { position: absolute; left: 3%; top: 4%; width: min(760px, 70%); height: min(520px, 76%); display: flex; flex-direction: column;
+  border-radius: 8px; border: 1px solid rgba(0,30,70,.6); background: rgba(200,225,250,.55); backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.8); overflow: hidden; }
+.skin-aero .cap { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 4px 12px; color: #000; text-shadow: 0 0 8px #fff, 0 0 4px #fff; }
+.skin-aero .wbtn { display: flex; }
+.skin-aero .wbtn i { font-style: normal; width: 28px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,.4); background: linear-gradient(#eaf2fb, #b8cfe6); color: #234; margin-left: -1px; text-decoration: none; }
+.skin-aero .wbtn .x { width: 44px; background: linear-gradient(#e8a493, #c43b1c 50%, #a52a10); color: #fff; border-radius: 0 0 4px 0; cursor: pointer; }
+.skin-aero .addr { display: flex; gap: 8px; padding: 2px 8px 6px; }
+.skin-aero .crumb { flex: 1; background: rgba(255,255,255,.85); border: 1px solid #8aa7c6; border-radius: 3px; padding: 3px 8px; }
+.skin-aero .srch { width: 200px; border: 1px solid #8aa7c6; border-radius: 3px; padding: 3px 8px; font: italic 12px "Segoe UI", sans-serif; }
+.skin-aero .tb { display: flex; gap: 18px; padding: 5px 12px; background: linear-gradient(#f5faff, #dfeaf7); border-top: 1px solid #fff; border-bottom: 1px solid #a9c0da; }
+.skin-aero .tb a, .skin-aero .tb span { color: #1e395b; text-decoration: none; }
+.skin-aero .body { flex: 1; display: grid; grid-template-columns: 170px 1fr; min-height: 0; background: #fff; }
+.skin-aero .nav { background: linear-gradient(90deg, #f1f6fc, #e6eff9); border-right: 1px solid #d5e1ee; padding: 8px 6px; overflow: auto; }
+.skin-aero .nav b { display: block; margin: 8px 4px 2px; color: #1e395b; }
+.skin-aero .nav a { display: block; padding: 2px 8px 2px 18px; color: #1e395b; text-decoration: none; border-radius: 3px; }
+.skin-aero .nav a:hover, .skin-aero .nav a.on { background: linear-gradient(#f2f8ff, #cce4fc); outline: 1px solid #99c6f3; }
+.skin-aero .main { overflow: auto; padding: 10px; }
+.skin-aero .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.skin-aero .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 3px; background: none; font: 12px "Segoe UI", sans-serif; color: #000; cursor: pointer; text-align: center; }
+.skin-aero .tile:hover { background: linear-gradient(#f7fbff, #e4f0fd); border-color: #b8d6fb; }
+.skin-aero .tile.on { background: linear-gradient(#e6f2ff, #c4e0fd); border-color: #7da2ce; }
+.skin-aero .ico { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.95) 0 10%, transparent 40%), linear-gradient(160deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 60%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: 0 2px 4px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.8); color: #fff; font: bold 22px "Segoe UI", sans-serif; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.skin-aero .det { display: flex; gap: 12px; align-items: center; padding: 8px 12px; background: linear-gradient(#f4f8fd, #dbe7f5); border-top: 1px solid #b6c9df; min-height: 66px; }
+.skin-aero .det.empty { color: #555; }
+.skin-aero .det .ico { flex: none; }
+.skin-aero .det .dim { color: #5a6d83; }
+.skin-aero .btn, .skin-aero button { font: 12px "Segoe UI", sans-serif; padding: 4px 14px; border: 1px solid #707070; border-radius: 3px; background: linear-gradient(#f2f2f2 50%, #dddddd 50%, #cfcfcf); color: #000; text-decoration: none; cursor: pointer; }
+.skin-aero .btn:hover, .skin-aero button:hover { background: linear-gradient(#eaf6fd 50%, #bee6fd 50%, #a7d9f5); border-color: #3c7fb1; }
+.skin-aero .det .btn { margin-left: auto; }
+.skin-aero .none { color: #555; }
+.skin-aero .gadgets { position: absolute; right: 14px; top: 14px; width: 170px; display: flex; flex-direction: column; gap: 12px; }
+.skin-aero .gad { background: linear-gradient(rgba(30,40,60,.75), rgba(10,15,25,.8)); color: #fff; border-radius: 6px; padding: 8px; box-shadow: 0 3px 10px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3); }
+.skin-aero .gt { margin: 0 0 4px; font-size: 11px; color: #bcd; }
+.skin-aero .clock { background: none; box-shadow: none; display: flex; justify-content: center; }
+.skin-aero .face { position: relative; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #fff, #dfe7ee 60%, #9aa8b5); border: 4px solid #2b3440; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.skin-aero .face i { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; background: #222; border-radius: 2px; }
+.skin-aero .hh { width: 4px; height: 30px; margin-left: -2px; }
+.skin-aero .mm { width: 3px; height: 44px; margin-left: -1.5px; }
+.skin-aero .ss { width: 1px; height: 48px; margin-left: -.5px; background: #c00 !important; }
+.skin-aero .sl { display: block; color: #fff; text-decoration: none; min-height: 70px; }
+.skin-aero .sl span { display: block; font-size: 11px; color: #cde; }
+.skin-aero .dials { display: flex; justify-content: space-around; text-align: center; font-size: 11px; }
+.skin-aero .dials b { font-size: 20px; color: #9f6; }
+.skin-aero .heads p { font-size: 11px; margin: 0 0 4px; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 3px; }
+.skin-aero .heads a { color: #9cf; font-size: 11px; }
+.skin-aero .tbar { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 6px;
+  background: linear-gradient(rgba(255,255,255,.35), rgba(30,60,90,.55) 50%, rgba(10,30,50,.7)); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,.5); }
+.skin-aero .orb { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0,0,0,.5); padding: 0; font-size: 20px; color: #fff;
+  background: radial-gradient(circle at 50% 30%, #d9ffb0 0 15%, #59c234 45%, #1e6a12 80%) !important; box-shadow: 0 0 10px rgba(140,255,120,.7), inset 0 2px 2px rgba(255,255,255,.8); }
+.skin-aero .pin { width: 52px; height: 34px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); }
+.skin-aero .pin:hover { background: rgba(255,255,255,.3); }
+.skin-aero .tray { margin-left: auto; color: #fff; text-align: center; font-size: 11px; line-height: 1.3; padding: 0 10px; }
+.skin-aero .start7 { position: absolute; left: 4px; bottom: 42px; width: 400px; max-width: 96%; display: grid; grid-template-columns: 1fr 150px; border-radius: 8px 8px 0 0;
+  background: rgba(30,60,100,.65); backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,.6); padding: 8px; gap: 8px; z-index: 50; box-shadow: 0 0 20px rgba(0,0,0,.5); }
+.skin-aero .start7[hidden], .skin-aero .gs[hidden], .skin-aero .jb7[hidden] { display: none; }
+.skin-aero .start7 .left { background: #fff; border-radius: 4px; padding: 6px; display: flex; flex-direction: column; gap: 2px; max-height: 60vh; overflow: auto; }
+.skin-aero .start7 .left a { color: #000; text-decoration: none; padding: 4px 6px; border-radius: 3px; }
+.skin-aero .start7 .left a:hover { background: linear-gradient(#e6f2ff, #c4e0fd); }
+.skin-aero .ssrch { margin-top: auto; border: 1px solid #8aa7c6; border-radius: 3px; padding: 4px 6px; font: italic 12px "Segoe UI", sans-serif; }
+.skin-aero .start7 .right { display: flex; flex-direction: column; gap: 2px; }
+.skin-aero .start7 .right b, .skin-aero .start7 .right a { color: #fff; text-decoration: none; padding: 4px 6px; border-radius: 3px; text-shadow: 0 0 4px #000; }
+.skin-aero .start7 .right a:hover { background: rgba(255,255,255,.2); }
+.skin-aero .shut { margin-top: auto; background: linear-gradient(#e8a493, #c43b1c) !important; text-align: center; }
+.skin-aero .gs, .skin-aero .jb7 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.15); z-index: 60; }
+.skin-aero .gsin, .skin-aero .jb7 .jukebox { background: rgba(255,255,255,.92); border: 1px solid #7da2ce; border-radius: 8px; padding: 1rem 1.4rem; max-width: 420px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.skin-aero .jb7 { flex-direction: column; gap: 8px; }
+.skin-aero .jb7 .jukebox { display: grid; gap: 6px; }
+.skin-aero .gsin h2 { font: 300 22px "Segoe UI Light", "Segoe UI", sans-serif; color: #1e395b; margin: 0 0 .5rem; }
+.skin-aero .small { font-size: 11px; color: #666; }
+@media (max-width: 760px) { .skin-aero .gadgets { display: none; } .skin-aero .win7 { width: 94%; left: 3%; } .skin-aero .body { grid-template-columns: 1fr; } .skin-aero .nav { display: none; } }
+
+/* compost mode */
+body.skin-aero { --hypha: rgba(40, 90, 30, .45); }
