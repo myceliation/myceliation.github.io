@@ -117,6 +117,11 @@ body.skin-desktop { --hypha: rgba(236, 226, 196, .75); --hypha-blend: normal; }
 @media (prefers-reduced-motion: reduce) { .apoc .grow, .apoc .spot, .apoc .earth, .apoc.bsop { transition-duration: .01s !important; } }
 
 /* pop-up ads */
+.skin-desktop .ad-bosch { background: #f4ecd0; color: #3a1a0a; text-align: center; padding: 0 0 .5rem; font: bold 12px/1.35 "Times New Roman", serif; }
+.skin-desktop .ad-bosch .scene canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-bottom: 3px double #3a1a0a; }
+.skin-desktop .ad-bosch .ah { font: 900 19px/1.1 "Times New Roman", serif; letter-spacing: .08em; color: #8a0f1a; margin: .4rem .5rem .2rem; animation: adblink .9s steps(2, start) infinite; }
+.skin-desktop .ad-bosch p { margin: .25rem .7rem; }
+.skin-desktop .ad-bosch .small { font: normal 10px Arial, sans-serif; color: #6a4a2a; }
 .skin-desktop .ad-gaudy { background: linear-gradient(180deg, #ffff00, #ff9900); color: #c00; text-align: center; padding: .6rem; border: 3px dashed #c00; font: bold 13px/1.35 Arial, sans-serif; }
 .skin-desktop .ad-gaudy .ah { font: 900 20px/1.1 Impact, "Arial Black", sans-serif; color: #0000cc; margin: .2rem 0 .5rem; text-shadow: 1px 1px #fff; animation: adblink .7s steps(2, start) infinite; }
 .skin-desktop .ad-gaudy .big { display: inline-block; background: #00cc00; color: #fff; padding: .35rem .7rem; border: 3px outset #6f6; font: 900 15px Arial, sans-serif; text-decoration: none; }
@@ -169,3 +174,15 @@ body.holiday.skin-desktop .elf .bubble { border-color: #c8102e; }
 .skin-desktop .gifdir h4 { margin: .5em 0 .2em; font: bold 11px Tahoma, sans-serif; border-bottom: 1px solid #808080; }
 .skin-desktop .gifrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
 .skin-desktop .gifrow img { background: #fff; }
+
+/* abrasive ads: shaking windows and the spore scanner */
+.win.adshake { animation: adshake .5s steps(4) 4; }
+@keyframes adshake { 25% { translate: -4px 2px; } 50% { translate: 4px -2px; } 75% { translate: -2px -3px; } 100% { translate: 0 0; } }
+.ad-scan { background: #000; color: #f00; padding: .5rem; font: bold 13px/1.35 "Courier New", monospace; }
+.ad-scan .ah { animation: blink 1s steps(2, start) infinite; color: #ff0; margin: 0 0 .3rem; }
+.ad-scan .scanbar { height: 14px; border: 2px inset #c0c0c0; background: #fff; margin: .3rem 0; }
+.ad-scan .scanbar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); animation: scanfill 6s steps(30) forwards; }
+@keyframes scanfill { to { width: 100%; } }
+.ad-scan .found { color: #0f0; }
+.ad-scan .btn { color: #fff; background: #c00; }
+@media (prefers-reduced-motion: reduce) { .win.adshake, .ad-scan .ah { animation: none; } }

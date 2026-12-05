@@ -9,10 +9,23 @@
     greensleeves: { title: 'Greensleeves', year: 'trad., c. 1580', beat: .19, root: 'A2', notes: [['A4', 2], ['C5', 4], ['D5', 2], ['E5', 3], ['F5', 1], ['E5', 2], ['D5', 4], ['B4', 2], ['G4', 3], ['A4', 1], ['B4', 2], ['C5', 4], ['A4', 2], ['A4', 3], ['G#4', 1], ['A4', 2], ['B4', 4], ['G#4', 2], ['E4', 4], ['A4', 2], ['C5', 4], ['D5', 2], ['E5', 3], ['F5', 1], ['E5', 2], ['D5', 4], ['B4', 2], ['G4', 3], ['A4', 1], ['B4', 2], ['C5', 3], ['B4', 1], ['A4', 2], ['G#4', 3], ['F#4', 1], ['G#4', 2], ['A4', 6]] },
     ode: { title: 'Ode to Joy', year: 'Beethoven, 1824', beat: .17, root: 'C3', notes: [['E4', 2], ['E4', 2], ['F4', 2], ['G4', 2], ['G4', 2], ['F4', 2], ['E4', 2], ['D4', 2], ['C4', 2], ['C4', 2], ['D4', 2], ['E4', 2], ['E4', 3], ['D4', 1], ['D4', 4], ['E4', 2], ['E4', 2], ['F4', 2], ['G4', 2], ['G4', 2], ['F4', 2], ['E4', 2], ['D4', 2], ['C4', 2], ['C4', 2], ['D4', 2], ['E4', 2], ['D4', 3], ['C4', 1], ['C4', 4]] },
     twinkle: { title: 'Twinkle, Twinkle, Little Star', year: 'trad., 1806', beat: .17, root: 'C3', notes: [['C4', 2], ['C4', 2], ['G4', 2], ['G4', 2], ['A4', 2], ['A4', 2], ['G4', 4], ['F4', 2], ['F4', 2], ['E4', 2], ['E4', 2], ['D4', 2], ['D4', 2], ['C4', 4], ['G4', 2], ['G4', 2], ['F4', 2], ['F4', 2], ['E4', 2], ['E4', 2], ['D4', 4], ['G4', 2], ['G4', 2], ['F4', 2], ['F4', 2], ['E4', 2], ['E4', 2], ['D4', 4], ['C4', 2], ['C4', 2], ['G4', 2], ['G4', 2], ['A4', 2], ['A4', 2], ['G4', 4], ['F4', 2], ['F4', 2], ['E4', 2], ['E4', 2], ['D4', 2], ['D4', 2], ['C4', 4]] },
-    jingle: { title: 'Jingle Bells', year: 'Pierpont, 1857', holiday: true, beat: .15, root: 'C3', notes: [['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['G4', 2], ['C4', 3], ['D4', 1], ['E4', 8], ['F4', 2], ['F4', 2], ['F4', 3], ['F4', 1], ['F4', 2], ['E4', 2], ['E4', 2], ['E4', 1], ['E4', 1], ['E4', 2], ['D4', 2], ['D4', 2], ['E4', 2], ['D4', 4], ['G4', 4], ['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['G4', 2], ['C4', 3], ['D4', 1], ['E4', 8], ['F4', 2], ['F4', 2], ['F4', 3], ['F4', 1], ['F4', 2], ['E4', 2], ['E4', 2], ['E4', 1], ['E4', 1], ['G4', 2], ['G4', 2], ['F4', 2], ['D4', 2], ['C4', 8]] },
-    wish: { title: 'We Wish You a Merry Christmas', year: 'trad., 16th c.', holiday: true, beat: .17, root: 'C3', notes: [['G3', 2], ['C4', 2], ['C4', 1], ['D4', 1], ['C4', 1], ['B3', 1], ['A3', 2], ['A3', 2], ['A3', 2], ['D4', 2], ['D4', 1], ['E4', 1], ['D4', 1], ['C4', 1], ['B3', 2], ['G3', 2], ['G3', 2], ['E4', 2], ['E4', 1], ['F4', 1], ['E4', 1], ['D4', 1], ['C4', 2], ['A3', 2], ['G3', 1], ['G3', 1], ['A3', 2], ['D4', 2], ['B3', 2], ['C4', 6]] },
-    auld: { title: 'Auld Lang Syne', year: 'trad., 1788', holiday: true, beat: .18, root: 'C3', notes: [['G3', 2], ['C4', 3], ['C4', 1], ['C4', 2], ['E4', 2], ['D4', 3], ['C4', 1], ['D4', 2], ['E4', 2], ['C4', 3], ['C4', 1], ['E4', 2], ['G4', 2], ['A4', 6], ['A4', 2], ['G4', 3], ['E4', 1], ['E4', 2], ['C4', 2], ['D4', 3], ['C4', 1], ['D4', 2], ['E4', 2], ['C4', 3], ['A3', 1], ['A3', 2], ['G3', 2], ['C4', 6]] }
+    jingle: { title: 'Jingle Bells', year: 'Pierpont, 1857', season: 'christmas', beat: .15, root: 'C3', notes: [['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['G4', 2], ['C4', 3], ['D4', 1], ['E4', 8], ['F4', 2], ['F4', 2], ['F4', 3], ['F4', 1], ['F4', 2], ['E4', 2], ['E4', 2], ['E4', 1], ['E4', 1], ['E4', 2], ['D4', 2], ['D4', 2], ['E4', 2], ['D4', 4], ['G4', 4], ['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['E4', 2], ['E4', 4], ['E4', 2], ['G4', 2], ['C4', 3], ['D4', 1], ['E4', 8], ['F4', 2], ['F4', 2], ['F4', 3], ['F4', 1], ['F4', 2], ['E4', 2], ['E4', 2], ['E4', 1], ['E4', 1], ['G4', 2], ['G4', 2], ['F4', 2], ['D4', 2], ['C4', 8]] },
+    wish: { title: 'We Wish You a Merry Christmas', year: 'trad., 16th c.', season: 'christmas', beat: .17, root: 'C3', notes: [['G3', 2], ['C4', 2], ['C4', 1], ['D4', 1], ['C4', 1], ['B3', 1], ['A3', 2], ['A3', 2], ['A3', 2], ['D4', 2], ['D4', 1], ['E4', 1], ['D4', 1], ['C4', 1], ['B3', 2], ['G3', 2], ['G3', 2], ['E4', 2], ['E4', 1], ['F4', 1], ['E4', 1], ['D4', 1], ['C4', 2], ['A3', 2], ['G3', 1], ['G3', 1], ['A3', 2], ['D4', 2], ['B3', 2], ['C4', 6]] },
+    auld: { title: 'Auld Lang Syne', year: 'trad., 1788', season: 'newyear', beat: .18, root: 'C3', notes: [['G3', 2], ['C4', 3], ['C4', 1], ['C4', 2], ['E4', 2], ['D4', 3], ['C4', 1], ['D4', 2], ['E4', 2], ['C4', 3], ['C4', 1], ['E4', 2], ['G4', 2], ['A4', 6], ['A4', 2], ['G4', 3], ['E4', 1], ['E4', 2], ['C4', 2], ['D4', 3], ['C4', 1], ['D4', 2], ['E4', 2], ['C4', 3], ['A3', 1], ['A3', 2], ['G3', 2], ['C4', 6]] }
   };
+
+  /* extra tunes (assets/tunes-holiday.js) and the season each belongs to */
+  if (window.MYC_TUNES_EXTRA) Object.keys(window.MYC_TUNES_EXTRA).forEach(function (k) { TUNES[k] = window.MYC_TUNES_EXTRA[k]; });
+  function seasonsNow(d) {
+    if (window.MYC && MYC.occasionSeasons) return MYC.occasionSeasons(d);
+    d = d || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    var s = { 12: ['christmas', 'winter'], 1: ['newyear', 'winter'], 2: ['winter'], 3: ['stpatrick', 'spring'], 4: ['easter', 'spring'], 5: ['spring'],
+      6: ['summer'], 7: ['july4', 'summer'], 8: ['summer'], 9: ['autumn'], 10: ['halloween', 'autumn'], 11: ['autumn'] }[m].slice();
+    if (m === 12 && day > 26) s.unshift('newyear');
+    return s;
+  }
+  function inSeason(t) { return !!t.holiday || seasonsNow().indexOf(t.season) >= 0; }
 
   var INSTRUMENTS = {
     square: 'Square wave (1998 sound card)',
@@ -71,6 +84,7 @@
       osc(c, 'sawtooth', d2, t, t + total + .3, out, .04, .25);
     }
     tune.notes.forEach(function (n) {
+      if (n[0] === 'R') { t += n[1] * beat; return; }
       var f = hz(n[0]), len = n[1] * beat, end = t + len * .96;
       if (inst === 'square') osc(c, 'square', f, t, end, out, .07);
       else if (inst === 'musicbox') osc(c, 'triangle', f * 2, t, t + Math.min(len, .5) + .35, out, .18, .004);
@@ -108,23 +122,28 @@
   function widget(opts) {
     opts = opts || {};
     var holiday = window.MYC && window.MYC.holiday;
-    var tunes = Object.keys(TUNES).sort(function (a, b) { return (holiday ? (TUNES[b].holiday ? 1 : 0) - (TUNES[a].holiday ? 1 : 0) : 0); });
+    var tunes = Object.keys(TUNES).sort(function (a, b) { return (inSeason(TUNES[b]) ? 1 : 0) - (inSeason(TUNES[a]) ? 1 : 0); });
     return '<div class="jukebox' + (opts.cls ? ' ' + opts.cls : '') + '">' +
       '<label>Tune <select class="jb-tune">' + tunes.map(function (k) { return '<option value="' + k + '">' + TUNES[k].title + ' (' + TUNES[k].year + ')</option>'; }).join('') + '</select></label> ' +
       '<label>Instrument <select class="jb-inst">' + Object.keys(INSTRUMENTS).map(function (k) { return '<option value="' + k + '"' + (k === (opts.inst || 'square') ? ' selected' : '') + '>' + INSTRUMENTS[k] + '</option>'; }).join('') + '</select></label> ' +
+      '<label><input type="checkbox" class="jb-loop" checked> Loop</label> ' +
       '<button type="button" class="jb-play">' + (opts.playLabel || '▶ Play') + '</button></div>';
   }
   function wire(root, onPlay) {
     var btn = root.querySelector('.jb-play'), tune = root.querySelector('.jb-tune'), inst = root.querySelector('.jb-inst');
     if (!btn) return;
     var playing = false, label = btn.textContent;
-    function done() { playing = false; btn.textContent = label; }
+    var loop = root.querySelector('.jb-loop');
+    function done() {
+      if (playing && loop && loop.checked && play(tune.value, inst.value, done)) return;
+      playing = false; btn.textContent = label;
+    }
     btn.onclick = function () {
-      if (playing) { stop(); done(); return; }
+      if (playing) { stop(); playing = false; btn.textContent = label; return; }
       if (play(tune.value, inst.value, done)) { playing = true; btn.textContent = '■ Stop'; if (onPlay) onPlay(); }
       else if (window.MYC) window.MYC.toast('This browser cannot make sound.');
     };
   }
 
-  window.JUKEBOX = { TUNES: TUNES, INSTRUMENTS: INSTRUMENTS, play: play, stop: stop, widget: widget, wire: wire };
+  window.JUKEBOX = { seasonsNow: seasonsNow, inSeason: inSeason, TUNES: TUNES, INSTRUMENTS: INSTRUMENTS, play: play, stop: stop, widget: widget, wire: wire };
 })();

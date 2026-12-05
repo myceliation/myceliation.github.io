@@ -19,7 +19,6 @@ License: Viral Public License. Copyleft (ɔ) All Rights Reversed. Use, copy and 
 - Retrovox (no public address) [building] A voice tool built on Applio. A base voice reads the text and RVC converts it to Hatsune Miku, Kasane Teto and friends, in many languages; IVONA Brian and Microsoft Sam ride along as voices of their own.
 - [Human Musculoskeletal Database](https://github.com/myceliation/human_muscles.csv) [live] A plain-text and CSV compendium of 313 muscles and 58 tendons, written to be read by people and by language models.
 - [Toroidal Scrabble](https://myceliation.github.io/toroidal-scrabble/) [live] Scrabble on a board whose edges wrap around, as a torus or a Möbius strip, so the board has no corners and no edge.
-- [Wetlands Tracker](https://wetlandstracker.netlify.app/) [live] A live coastal dashboard for a tidal marsh: tides, weather, ocean conditions, wildlife, fishing, the night sky and flood risk.
 - YouTube Graveyard (no public address) [building] An explorer for videos that almost nobody has watched, with an adjustable view-count target.
 - Copyright Status Register (no public address) [planned] A wiki-style register of works that are public domain (white), out of copyright (black) or in a grey zone: protected on paper, unenforced in practice.
 - Clickable Body (no public address) [planned] A clickable human body that catalogues the near-universal non-human residents living on and in it.

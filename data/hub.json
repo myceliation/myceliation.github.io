@@ -254,26 +254,6 @@
       "more": "The 15 by 30 board floats in 3D and can be flattened. It has two starting squares, a 200-tile bag, a computer opponent, peer-to-peer online play with no server, and a trainer mode in which two- and three-letter words score nothing."
     },
     {
-      "id": "wetlandstracker",
-      "title": "Wetlands Tracker",
-      "url": "https://wetlandstracker.netlify.app/",
-      "repo": null,
-      "status": "live",
-      "kind": "tool",
-      "phylum": 2,
-      "year": 2026,
-      "tags": [
-        "tides",
-        "weather",
-        "phenology",
-        "wetlands",
-        "marsh",
-        "dashboard"
-      ],
-      "blurb": "A live coastal dashboard for a tidal marsh: tides, weather, ocean conditions, wildlife, fishing, the night sky and flood risk.",
-      "more": null
-    },
-    {
       "id": "graveyard",
       "title": "YouTube Graveyard",
       "url": null,
@@ -1191,7 +1171,7 @@
   ],
   "holiday": {
     "playlist": "https://www.youtube.com/playlist?list=PLq-VhRlVXyDQmDTT038ozMGaC8Nqmjh8g",
-    "note": "Holiday mode links Anuc's Marry Chrismats playlist, with his violin Grinch's Ultimatum as the theme song.",
+    "note": "Holiday mode links Anuc's Marry Chrismats playlist. The theme song is Pilotredsun's Grinch's Ultimatum, played on violin by Latchezar Dimitrov.",
     "theme": "https://www.youtube.com/watch?v=tBHM_yikkVY"
   },
   "music": {
@@ -1218,8 +1198,8 @@
             "link": "https://www.youtube.com/@Anuc7777tawan/search?query=country%20roads"
           },
           {
-            "title": "Grinch's Ultimatum (violin)",
-            "artist": "Anuc Atittawan",
+            "title": "Grinch's Ultimatum (violin, arr. Fsh)",
+            "artist": "Pilotredsun, played by Latchezar Dimitrov",
             "link": "https://www.youtube.com/watch?v=tBHM_yikkVY"
           }
         ]
@@ -2682,8 +2662,8 @@
       },
       {
         "id": "tBHM_yikkVY",
-        "title": "Grinch's Ultimatum (violin)",
-        "by": "Anuc Atittawan"
+        "title": "Grinch's Ultimatum (violin, arr. Fsh)",
+        "by": "Pilotredsun, played by Latchezar Dimitrov"
       }
     ]
   }

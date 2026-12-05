@@ -86,7 +86,45 @@ MYC.register('homestead', {
     M.timers.push(setInterval(banners, 7000));
 
     JUKEBOX.wire(app.querySelector('.jukebox'), function () { M.egg('midi'); });
-    this._ctx = function () { JUKEBOX.stop(); };
+    var stopSky = comets();
+    this._ctx = function () { JUKEBOX.stop(); stopSky(); };
+
+    /* Pixel comets that cross the starfield behind the page boxes, drawn at one third of
+       screen resolution and scaled up without smoothing. */
+    function comets() {
+      var cv = document.createElement('canvas'), S = 3, raf = 0, list = [], next = 0, gone = false;
+      cv.id = 'comets'; cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated';
+      document.body.appendChild(cv);
+      var g = cv.getContext('2d');
+      function size() { cv.width = Math.ceil(innerWidth / S); cv.height = Math.ceil(innerHeight / S); }
+      size(); addEventListener('resize', size);
+      var HEAD = ['#ffffff', '#fff6c0', '#c8f0ff', '#ffd0f0'];
+      function spawn() {
+        var w = cv.width, h = cv.height, fromLeft = Math.random() < .5, sp = .6 + Math.random() * 1.2;
+        list.push({ x: fromLeft ? -5 : w + 5, y: Math.random() * h * .5, vx: (fromLeft ? 1 : -1) * sp, vy: sp * (.25 + Math.random() * .45),
+          len: 10 + Math.floor(Math.random() * 18), c: M.pick(HEAD), big: Math.random() < .3 });
+      }
+      function frame(t) {
+        if (gone) return;
+        if (t > next) { spawn(); next = t + 3500 + Math.random() * 6000; }
+        g.clearRect(0, 0, cv.width, cv.height);
+        list = list.filter(function (c) {
+          c.x += c.vx; c.y += c.vy;
+          for (var i = c.len; i > 0; i--) {
+            /* ordered dither: the tail thins out towards its end */
+            if ((i * 7) % 10 >= 10 - 10 * (1 - i / c.len)) continue;
+            g.fillStyle = i < 3 ? c.c : (i < c.len / 2 ? '#8fb8ff' : '#4a5a9a');
+            g.fillRect(Math.round(c.x - c.vx * i), Math.round(c.y - c.vy * i), 1, 1);
+          }
+          g.fillStyle = c.c; g.fillRect(Math.round(c.x), Math.round(c.y), c.big ? 2 : 1, c.big ? 2 : 1);
+          return c.x > -40 && c.x < cv.width + 40 && c.y < cv.height + 40;
+        });
+        raf = requestAnimationFrame(frame);
+      }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(frame);
+      return function () { gone = true; cancelAnimationFrame(raf); removeEventListener('resize', size); cv.remove(); };
+    }
   },
   destroy: function () { if (this._ctx) this._ctx(); }
 });

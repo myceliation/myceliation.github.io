@@ -35,7 +35,7 @@ MYC.register('search', {
         '<div class="boxrow"><input name="q" aria-label="Search" autocomplete="off" autofocus size="41" maxlength="2048">' +
         '<span class="side"><a href="#" data-q="how search works">Advanced Search</a><br><a href="#" data-q="privacy">Preferences</a><br><a href="#" data-q="latin">Language Tools</a></span></div>' +
         '<div class="btns"><button type="submit">Spore Search</button> <button type="button" class="lucky">I\'m Feeling Saprotrophic</button></div></form>' +
-        '<p class="langs">Spore offered in: <a href="#" data-q="latin">Latina</a> <a href="#" data-q="hyphal">Hyphal</a></p>' +
+        '<p class="langs">Spore offered in: <a href="#" data-q="latin">Latinx</a> <a href="#" data-q="hyphal">Hyphal</a></p>' +
         '<p class="hp"><a href="#" data-homepage>Make Spore Your Homepage!</a></p>' +
         '</div>' + footer();
       wire();
@@ -50,6 +50,7 @@ MYC.register('search', {
       var l = q.toLowerCase().trim();
       if (l === 'recursion') { M.egg('recursion'); return '<p class="dym">Did you mean: <a href="#" data-q="recursion"><b><i>recursion</i></b></a></p>'; }
       if (l === 'do a barrel roll') { M.egg('barrel'); app.classList.add('roll'); setTimeout(function () { app.classList.remove('roll'); }, 2100); }
+      if (l === 'hyphal') { M.hyphal(); return ''; }
       if (l === 'askew' || l === 'tilt') app.classList.add('askew');
       if (l === 'rot' || l === 'decay' || l === 'compost') M.toast('Try the Konami code.', 3000);
       var canned = {
@@ -58,8 +59,7 @@ MYC.register('search', {
         'privacy': 'Spore does not keep your searches. They stay in your browser and are gone when you close the window.',
         'terms': 'By using Spore you agree to nothing. Everything on this site is under the Viral Public License.',
         'how search works': 'Spore splits your query into words. A word found in a title scores 5; a word found anywhere else scores 1. Results are sorted by score.',
-        'hyphal': '~~~~ ~~ ~~~~~~~ ~~~ ~~~~~~ ~~ ~~~~~~~~~. (Hyphal has no vowels and is spoken through soil.)',
-        'latin': 'Quaere et invenies. Most results are in English.'
+                'latin': 'Quaere et invenies. Most results are in English.'
       };
       if (canned[l]) return '<p class="answer">' + e(canned[l]) + '</p>';
       return '';

@@ -1,7 +1,7 @@
 /* terminal: phosphor on black, scanlines, a blinking caret. */
 body.skin-terminal { background: #050805; margin: 0; }
-.skin-terminal #bar { background: #000; color: #3f3; border-color: #143; }
-.skin-terminal .term { --fg: #33ff66; --dim: #1f8f3f; --glow: rgba(51,255,102,.35);
+.skin-terminal #bar { background: #000; color: #9ef7a4; border-color: #143; }
+.skin-terminal .term { --fg: #9ef7a4; --dim: #5a9a62; --glow: rgba(158,247,164,.28);
   min-height: calc(100vh - var(--bar, 30px)); padding: 1rem 1.25rem 4rem; color: var(--fg);
   font: 15px/1.45 "IBM Plex Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; text-shadow: 0 0 4px var(--glow);
   background: #050805 repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); overflow-wrap: anywhere; }

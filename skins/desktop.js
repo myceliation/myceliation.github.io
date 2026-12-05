@@ -67,9 +67,10 @@ MYC.register('desktop', {
           Object.keys(M.exportMeta).map(function (k) { return '<li><a href="#" data-export="' + k + '">' + ICON.note + e(M.exportMeta[k][0]) + '</a></li>'; }).join('') +
           '</ul><p><a href="' + e(M.saveUrl(H.site.url)) + '">Save this site to the Wayback Machine</a></p></div>';
       } },
-      ring: { title: 'Webring.lnk', icon: 'ring', w: 360, body: function () {
-        return '<div class="pane"><p><b>' + e(H.ring.name) + '</b></p><p>' + e(H.ring.blurb) + '</p><p class="btnrow">' +
-          '<a class="btn" href="' + M.ringHref('prev') + '">&lt; Back</a> <a class="btn" href="' + M.ringHref('random') + '">Random</a> <a class="btn" href="' + M.ringHref('next') + '">Next &gt;</a></p></div>';
+      ring: { title: H.ring.name, icon: 'ring', w: 340, body: function () {
+        return '<div class="pane msgbox"><div class="mi">' + ICON.ring + '</div><p>Continue along the great wheel?</p></div><p class="btnrow">' +
+          '<a class="btn" href="' + M.ringHref('prev') + '">&lt; Yes</a> <a class="btn" href="' + M.ringHref('next') + '">Yes &gt;</a> ' +
+          '<a class="btn" href="' + M.ringHref('random') + '">Random</a> <button data-close>No</button></p>';
       } },
       fortune: { title: 'fortune.exe', icon: 'shroom', w: 340, body: function () {
         return '<div class="pane msgbox"><div class="mi">' + ICON.shroom + '</div><p>' + e(M.fortune()) + '</p></div><p class="btnrow"><button data-close>OK</button> <button data-again>Another</button></p>';
@@ -89,14 +90,28 @@ MYC.register('desktop', {
         sel.innerHTML = vs.map(function (v, i) { return '<option value="' + i + '">' + e(v.name) + ' (' + e(v.lang) + ')</option>'; }).join('') || '<option>Default voice</option>';
       }
       fill(); synth.onvoiceschanged = fill;
+      var st = document.createElement('p'); st.className = 'small rv-st'; st.textContent = 'Ready.';
+      w.querySelector('.rv .btnrow').after(st);
       w.querySelector('[data-say]').onclick = function () {
+        var text = w.querySelector('.rv-t').value.trim();
+        if (!text) { st.textContent = 'Type something to say first.'; return; }
         synth.cancel();
-        var u = new SpeechSynthesisUtterance(w.querySelector('.rv-t').value);
-        var v = synth.getVoices()[+sel.value]; if (v) u.voice = v;
-        u.rate = +w.querySelector('.rv-r').value; u.pitch = +w.querySelector('.rv-p').value;
-        synth.speak(u); M.egg('say');
+        /* Chrome drops an utterance queued in the same tick as cancel(), and can stay paused;
+           keep a reference so the utterance is not garbage-collected mid-sentence. */
+        setTimeout(function () {
+          var u = new SpeechSynthesisUtterance(text);
+          var v = synth.getVoices()[+sel.value]; if (v) u.voice = v;
+          u.rate = +w.querySelector('.rv-r').value; u.pitch = +w.querySelector('.rv-p').value;
+          u.onstart = function () { st.textContent = 'Speaking…'; };
+          u.onend = function () { st.textContent = 'Done.'; };
+          u.onerror = function (ev) { st.textContent = 'The speech engine refused (' + (ev.error || 'unknown error') + '). Try another voice.'; };
+          window.__rvU = u;
+          synth.resume(); synth.speak(u); M.egg('say');
+          st.textContent = 'Starting…';
+          setTimeout(function () { if (!synth.speaking && st.textContent === 'Starting…') st.textContent = 'No sound? This browser has no working voice. Try Edge or Chrome, or pick another voice.'; }, 2500);
+        }, 60);
       };
-      w.querySelector('[data-hush]').onclick = function () { synth.cancel(); };
+      w.querySelector('[data-hush]').onclick = function () { synth.cancel(); st.textContent = 'Stopped.'; };
     } };
     APPS.run = { title: 'Run', icon: 'run', w: 360, body: function () {
       return '<div class="pane msgbox"><div class="mi">' + ICON.run + '</div><p>Type the name of a program, folder, document, or view, and Saprophyte will open it for you.</p></div>' +
@@ -222,7 +237,7 @@ MYC.register('desktop', {
       var say = el.querySelector('.say');
       function talk(t, speak) {
         say.textContent = t; el.classList.add('open');
-        if (speak && window.speechSynthesis) { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.pitch = 1.8; u.rate = 1.05; speechSynthesis.speak(u); }
+        if (speak && window.speechSynthesis) { speechSynthesis.cancel(); setTimeout(function () { var u = new SpeechSynthesisUtterance(t); u.pitch = 1.8; u.rate = 1.05; window.__elfU = u; speechSynthesis.resume(); speechSynthesis.speak(u); }, 60); }
       }
       talk(hol ? 'Merry Christmas! I\'m Sporzi, your desktop buddy! I can tell jokes, sing carols and search the Internet for you!' :
         'Hi! I\'m Sporzi, your desktop buddy! I can tell jokes, sing songs and search the Internet for you! (Sporzi does not collect your personal information. Unlike some buddies.)');
@@ -363,74 +378,15 @@ MYC.register('desktop', {
     };
     clock();
     M.timers.push(setInterval(clock, 10000));
-    /* ---------- emptying the Compost Bin: growth without limit, then the Blue Screen of Peace ---------- */
+    /* ---------- emptying the Compost Bin: see assets/compost98.js ---------- */
     var later = [], infected = false;
     function T(fn, ms) { later.push(setTimeout(fn, ms)); }
     self._later = later;
-    var CAPS = [
-      '2×. The bin takes in more than it gives back.',
-      '4×. Sedimentation: loose matter settles into layers.',
-      '8×. Folding: the layers harden into a form.',
-      '16×. The compost becomes a stratum.',
-      '32×. The stratum swallows the desktop.',
-      '64×. The room.',
-      '128×. The town.',
-      '256×. The county.',
-      '512×. The continent.',
-      '1,024×. The bin and the Earth are now the same size.'
-    ];
     function apocalypse() {
       M.egg('bsop');
       Object.keys(wins).forEach(function (k) { close(wins[k]); });
-      var icon = app.querySelector('[data-open="bin"] svg').getBoundingClientRect();
-      var ov = document.createElement('div');
-      ov.className = 'apoc';
-      ov.innerHTML = '<div class="grow">' + ICON.bin + '</div><div class="apcap"><b class="mult">1×</b><span class="cap">The Compost Bin begins to empty itself into the world.</span></div>';
-      document.body.appendChild(ov);
-      self._ov = ov;
-      var g = ov.querySelector('.grow'), mult = ov.querySelector('.mult'), cap = ov.querySelector('.cap');
-      g.style.left = icon.left + 'px'; g.style.top = icon.top + 'px';
-      var n = 0;
-      function dbl() {
-        n++;
-        g.style.transform = 'scale(' + Math.pow(2, n) + ')';
-        mult.textContent = Math.pow(2, n).toLocaleString() + '×';
-        if (n === 6) ov.classList.add('filled');
-        cap.textContent = CAPS[n - 1].replace(/^[\d,]+×\. /, '');
-        if (n < CAPS.length) T(dbl, 900); else T(earth, 1400);
-      }
-      T(dbl, 900);
-      function earth() {
-        var spots = '';
-        for (var i = 0; i < 26; i++) {
-          var a = Math.random() * 6.28, r = Math.random() * 88;
-          spots += '<circle class="spot" cx="' + (100 + Math.cos(a) * r).toFixed(1) + '" cy="' + (100 + Math.sin(a) * r).toFixed(1) + '" r="' + (14 + Math.random() * 26).toFixed(1) + '" style="transition-delay:' + (i * 90) + 'ms"/>';
-        }
-        ov.classList.add('space');
-        ov.innerHTML = '<svg class="earth" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="eclip"><circle cx="100" cy="100" r="92"/></clipPath></defs>' +
-          '<circle cx="100" cy="100" r="92" fill="#1f5fa8"/><g clip-path="url(#eclip)"><path d="M40 60c20-25 55-20 60 0s-20 30-10 45-30 25-45 10-20-35-5-55zM120 40c25 0 45 20 40 40s-25 15-30 35 10 40-15 45-15-30-25-50 5-70 30-70zM60 150c15-5 35 5 30 20s-30 10-30-20z" fill="#3c8a3f"/>' +
-          spots + '</g><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>' +
-          '<div class="apcap"><b class="mult">2,048×</b><span class="cap">The Earth is one compost bin. Every layer laid down by growth is a layer of something that died.</span></div>';
-        T(function () { ov.classList.add('covered'); }, 200);
-        T(function () { ov.querySelector('.cap').textContent = 'Growth without a limit is indistinguishable from death. The strata judge nothing; they only settle.'; }, 4200);
-        T(function () { ov.classList.add('rotting'); ov.querySelector('.cap').textContent = 'Then the stratum itself begins to rot.'; ov.querySelector('.mult').textContent = '0×'; }, 8000);
-        T(bsop, 11000);
-      }
-      function bsop() {
-        ov.className = 'apoc bsop';
-        ov.innerHTML = '<div class="bs"><p class="badge">Saprophyte</p>' +
-          '<p>A peaceful exception 0D has occurred at 0028:C0MP0ST in VXD SOIL(01).<br>Everything that grew has returned to the ground.</p>' +
-          '<p>*&nbsp; Nothing has been lost. It has been digested.<br>*&nbsp; The strata will form again, more slowly.<br>*&nbsp; You are free to go.</p>' +
-          '<p class="any">Press any key to return to the surface <span class="blink">_</span></p>' +
-          '<p class="after">after Deleuze and Guattari, "10,000 B.C.: The Geology of Morals," <i>A Thousand Plateaus</i> (1980)</p></div>';
-        function back() {
-          document.removeEventListener('keydown', back); ov.removeEventListener('click', back);
-          ov.classList.add('shrink');
-          ov.style.transformOrigin = (icon.left + 16) + 'px ' + (icon.top + 16) + 'px';
-          T(function () { ov.remove(); self._ov = null; M.setView('desktop', false); }, 3200);
-        }
-        T(function () { document.addEventListener('keydown', back); ov.addEventListener('click', back); }, 600);
-      }
+      var r = app.querySelector('[data-open="bin"] svg').getBoundingClientRect();
+      self._ov = window.MYC_COMPOST98.run({ icon: ICON.bin, x: r.left, y: r.top, onDone: function () { self._ov = null; M.setView('desktop', false); } });
     }
 
     /* ---------- fungal viruses: a random chance on every visit, or Run… by name ---------- */
@@ -471,9 +427,9 @@ MYC.register('desktop', {
     if (Math.random() < .25) T(function () { infect(M.pick(Object.keys(VIRUSES))); }, 15000 + Math.random() * 25000);
 
     /* ---------- pop-up ads ---------- */
-    var adN = 0, STYLES = ['gaudy', 'alert', 'punch', 'gaudy', 'cd', 'alert'];
+    var adN = 0, STYLES = ['gaudy', 'scan', 'bosch', 'alert', 'punch', 'gaudy', 'cd', 'scan', 'bosch', 'alert'];
     function popAd(force) {
-      if (!force && (!M.adsOn() || app.querySelector('.apoc') || document.querySelectorAll('.win.adwin').length >= 2)) return;
+      if (!force && (!M.adsOn() || document.querySelector('.apoc') || document.querySelectorAll('.win.adwin').length >= 4)) return;
       var ad = M.pick(M.adsFor('desktop')), st = STYLES[adN++ % STYLES.length];
       var body;
       if (st === 'punch') {
@@ -482,19 +438,36 @@ MYC.register('desktop', {
       } else if (st === 'alert') {
         body = '<div class="adunit ad-alert pane msgbox"><div class="mi">' + ICON.app + '</div><div><p><b>' + e(ad.head) + '</b></p><p>' + e(ad.body) + '</p></div></div>' +
           '<p class="btnrow adunit">' + M.adLink(ad, ad.cta, 'btn') + ' <button data-close>Cancel</button></p>';
+      } else if (st === 'scan') {
+        body = '<div class="adunit ad-scan"><p class="ah">WARNING!! Your computer may be infected with SPORES!</p><p>Spore Scan 98 is checking C:\\ now...</p>' +
+          '<div class="scanbar"><i></i></div><p class="found"><b class="n">0</b> spores found in C:\\WINDOWS\\SYSTEM</p>' +
+          '<p class="go"><a href="#" class="btn" data-ad-action="virus">REMOVE ALL SPORES NOW!</a></p><p class="small">' + e(ad.head) + ' ' + M.adLink(ad, ad.cta) + '</p></div>';
+      } else if (st === 'bosch') {
+        body = '<div class="adunit ad-bosch"><div class="scene"></div><p class="ah">EARTHLY DELIGHTS TIMESHARE</p>' +
+          '<p>Own one week a year in a GARDEN of fruit, glass spheres and owls!! Towers inspected by a qualified owl. Fire wing optional.</p>' +
+          '<p class="go">' + M.adLink(ad, ad.cta + ' >>', 'btn') + '</p><p class="small">' + e(ad.head) + '. Painting after Hieronymus Bosch (public domain), redrawn by hand in pixels.</p></div>';
       } else if (st === 'cd') {
         body = '<div class="adunit ad-cd"><div class="disc"><span>' + e(ad.head) + '</span></div><p>' + e(ad.body) + '</p><p class="go">' + M.adLink(ad, 'INSTALL NOW!', 'btn') + '</p><p class="small">Free trial. Cancel anytime. There is nothing to cancel.</p></div>';
       } else {
         body = '<div class="adunit ad-gaudy"><p class="ah">' + e(ad.head) + '</p><p>' + e(ad.body) + '</p><p class="go">' + M.adLink(ad, '>>> ' + ad.cta + ' <<<', 'big') + '</p>' +
           '<p class="small">This is an advertisement for something free. <a href="#" data-noads>Never show ads</a></p></div>';
       }
-      APPS['ad' + adN] = { title: st === 'alert' ? 'Important Message' : st === 'cd' ? 'SETUP.EXE' : 'Special Offer!!! - Hyphal Navigator', icon: st === 'alert' ? 'app' : 'globe', w: st === 'punch' ? 360 : 340,
+      APPS['ad' + adN] = { title: st === 'alert' ? 'Important Message' : st === 'bosch' ? 'You Have Won A Garden!!! - Hyphal Navigator' : st === 'cd' ? 'SETUP.EXE' : st === 'scan' ? 'Spore Scan 98 - ALERT!!!' : 'Special Offer!!! - Hyphal Navigator', icon: st === 'alert' ? 'app' : 'globe', w: st === 'punch' ? 360 : 340,
         body: function () { return body; }, init: function (w) {
           w.classList.add('adwin');
+          var sc = w.querySelector('.ad-bosch .scene');
+          if (sc && window.MYCPAINT) sc.appendChild(MYCPAINT.bosch(120, 60, Math.floor(Math.random() * 1e6), { panel: Math.random() < .25 ? 'right' : 'centre' }));
           var vw = window.innerWidth, vh = window.innerHeight;
           w.style.left = Math.max(5, Math.random() * (vw - w.offsetWidth - 10)) + 'px';
           w.style.top = Math.max(30, Math.random() * (vh - 360)) + 'px';
           var x = w.querySelector('.tbtn [data-close]');
+          if (Math.random() < .5) w.classList.add('adshake');
+          /* as in 1999, closing some ads opens another one */
+          if (st !== 'alert' && x && Math.random() < .45) x.addEventListener('click', function () { T(function () { popAd(true); }, 400); });
+          if (st === 'scan') {
+            var nEl = w.querySelector('.n'), cnt = 0;
+            (function tick() { if (!w.isConnected) return; cnt += Math.floor(Math.random() * 97) + 3; nEl.textContent = cnt.toLocaleString(); if (cnt < 9999) T(tick, 120); })();
+          }
           if (st === 'gaudy') {
             var dodged = false;
             x.addEventListener('mouseenter', function () { if (dodged) return; dodged = true; w.style.left = Math.max(5, w.offsetLeft - 120 + Math.random() * 240) + 'px'; w.style.top = Math.max(30, w.offsetTop - 60 + Math.random() * 120) + 'px'; });
@@ -508,7 +481,7 @@ MYC.register('desktop', {
         } };
       open('ad' + adN);
     }
-    function scheduleAd(ms) { T(function () { popAd(); scheduleAd(35000 + Math.random() * 30000); }, ms); }
+    function scheduleAd(ms) { T(function () { popAd(); scheduleAd(16000 + Math.random() * 20000); }, ms); }
     scheduleAd(9000 + Math.random() * 6000);
 
     /* a few animated GIFs loose on the wallpaper; Christmas ones in holiday mode */

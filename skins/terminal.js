@@ -15,7 +15,8 @@ MYC.register('terminal', {
   render: function (app, H, M) {
     var e = M.esc;
     var hist = M.store.get('term.hist', []), hpos = hist.length;
-    var color = M.store.get('term.color', 'green');
+    /* phosphor: random green or amber on each load, unless the visitor chose one with `color` */
+    var color = M.store.get('term.color', null) || (Math.random() < .5 ? 'green' : 'amber');
     app.innerHTML = '<div class="term c-' + color + '"><div class="out" aria-live="polite"></div>' +
       '<form class="line"><label><span class="ps">guest@myceliation:~$</span> <input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"></label></form></div>';
     var term = app.querySelector('.term'), out = app.querySelector('.out'), input = app.querySelector('input');
@@ -132,7 +133,63 @@ MYC.register('terminal', {
       ping: ['', function () { pre('PING myceliation.github.io: 56 data bytes\n64 bytes: icmp_seq=0 ttl=64 time=0.000 ms (it is already here)'); }, true],
       cd: ['', function () { pre('cd: no directories; the network is flat'); }, true],
       pwd: ['', function () { pre('/home/guest/underground'); }, true],
-      hello: ['', function () { pre('hello.'); }, true]
+      hello: ['', function () { pre('hello.'); }, true],
+      starwars: ['watch Star Wars in text (opens asciimation.co.nz)', function () { CMDS.telnet[1](['towel.blinkenlights.nl']); }],
+      telnet: ['open a telnet session: telnet towel.blinkenlights.nl', function (a) {
+        if (!a[0]) return print('usage: telnet host', 'err');
+        if (!/towel|blinkenlights|starwars|asciimation/i.test(a[0])) return print('telnet: ' + e(a[0]) + ': Connection refused. The host has decomposed.', 'err');
+        var win = window.open('https://www.asciimation.co.nz/', '_blank', 'noopener');
+        pre('Trying 94.142.241.111...\nConnected to towel.blinkenlights.nl.\nEscape character is \'^]\'.\n\n' +
+          (win ? 'The towel no longer answers. Episode IV, in text, opened in a new window.' : 'The towel no longer answers. Episode IV, in text: https://www.asciimation.co.nz/') + '\nConnection closed by foreign host.');
+      }],
+      sl: ['steam locomotive (for when you meant ls)', function () {
+        var art = ['  (@@)  (  )  (@)  ( )   @@    ()    @     O', ' (   )', '  (@@@@)', '    (    )', '   ___ __', '  |_o_|  \\__        .--------.', ' _|___|_____\\_____o_|  SAP98 |__',
+          '|  ___    |    |   |        |  |', '|_|   |___|____|___|________|__|_', '  (O)  (O)   (O)      (O)  (O)'];
+        var d = document.createElement('pre'); d.className = 'sl'; out.appendChild(d);
+        var W = 78, x = W, wid = 0;
+        art.forEach(function (l) { wid = Math.max(wid, l.length); });
+        input.disabled = true;
+        (function go() {
+          var pad = Array(Math.max(0, x) + 1).join(' ');
+          d.textContent = art.map(function (l) { return (pad + (x < 0 ? l.slice(-x) : l)).slice(0, W); }).join('\n');
+          x -= 2;
+          if (x > -wid) setTimeout(go, 40); else { d.remove(); input.disabled = false; input.focus(); }
+        })();
+      }],
+      matrix: ['falling code until you press a key', function () {
+        var cv = document.createElement('canvas'), g = cv.getContext('2d');
+        cv.className = 'mtx'; cv.width = Math.ceil(term.clientWidth / 10); cv.height = Math.ceil(window.innerHeight / 18);
+        cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated;z-index:50;background:#000;';
+        document.body.appendChild(cv);
+        var fg = getComputedStyle(term).getPropertyValue('--fg').trim() || '#9ef7a4';
+        var cols = [], CW = 10, CH = 18;
+        cv.width = Math.ceil(window.innerWidth / CW) * CW; cv.height = Math.ceil(window.innerHeight / CH) * CH;
+        for (var i = 0; i < cv.width / CW; i++) cols.push(Math.floor(Math.random() * -40));
+        var glyphs = 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ0123456789~:.=*+-<>¦', t;
+        g.font = '16px monospace';
+        function tick() {
+          g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, 0, cv.width, cv.height);
+          g.fillStyle = fg;
+          cols.forEach(function (y, i) { if (y >= 0) g.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * CW, y * CH); cols[i] = y * CH > cv.height && Math.random() > .97 ? 0 : y + 1; });
+        }
+        t = setInterval(tick, 55);
+        function stop() { clearInterval(t); cv.remove(); document.removeEventListener('keydown', stop, true); cv.removeEventListener('pointerdown', stop); input.focus(); }
+        setTimeout(function () { document.addEventListener('keydown', stop, true); cv.addEventListener('pointerdown', stop); }, 300);
+      }],
+      tree: ['print every work as a tree, by subject', function () {
+        var lines = ['/'];
+        H.phyla.forEach(function (ph, pi) {
+          var ws = H.works.filter(function (w) { return w.phylum === ph.id; }), last = pi === H.phyla.length - 1;
+          lines.push((last ? '`-- ' : '|-- ') + ph.name.toLowerCase().replace(/\s+/g, '-'));
+          ws.forEach(function (w, wi) { lines.push((last ? '    ' : '|   ') + (wi === ws.length - 1 ? '`-- ' : '|-- ') + w.id); });
+        });
+        lines.push('', H.phyla.length + ' directories, ' + H.works.length + ' files');
+        pre(lines.join('\n'));
+      }],
+      yes: ['print y until it stops', function (a) { pre(Array(240).join((a.join(' ') || 'y') + '\n')); }],
+      cowsay: ['', function (a) { CMDS.mushroomsay[1](a); }, true],
+      xyzzy: ['', function () { pre('Nothing happens.'); }, true],
+      make: ['', function (a) { print('make: *** No rule to make target \'' + e(a.join(' ') || 'all') + '\'.  Stop.', 'err'); }, true]
     };
     CMDS.dir = CMDS.ls; CMDS.type = CMDS.cat; CMDS.man = CMDS.help; CMDS.cls = CMDS.clear; CMDS.search = CMDS.grep; CMDS.cowsay = CMDS.mushroomsay;
     ['dir', 'type', 'man', 'cls', 'search', 'cowsay'].forEach(function (k) { CMDS[k] = [CMDS[k][0], CMDS[k][1], true]; });

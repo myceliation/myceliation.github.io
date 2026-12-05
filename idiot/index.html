@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>you are an idiot</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #c0c0c0;
+  }
+
+  body {
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    color: #000;
+  }
+
+  .idiot-window {
+    position: absolute;
+    width: min(310px, calc(100vw - 16px));
+    padding: 2px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    border-right-color: #404040;
+    border-bottom-color: #404040;
+    box-shadow: 1px 1px 0 #000000;
+    z-index: 10;
+    user-select: none;
+    --bg: #000000;
+    --fg: #ffffff;
+    --face-bg: #ffffff;
+    --face-ink: #000000;
+  }
+
+  .idiot-window.inverted {
+    --bg: #ffffff;
+    --fg: #000000;
+    --face-bg: #000000;
+    --face-ink: #ffffff;
+  }
+
+  .idiot-window.maximized {
+    width: min(440px, calc(100vw - 16px));
+  }
+
+  .idiot-window.minimized .content {
+    display: none;
+  }
+
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: 24px;
+    padding: 0 2px 0 5px;
+    background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: default;
+  }
+
+  .title-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .win-buttons {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .win-btn {
+    width: 19px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c0c0c0;
+    color: #000000;
+    border: 2px solid;
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    border-right-color: #404040;
+    border-bottom-color: #404040;
+    font-family: Tahoma, "MS Sans Serif", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .win-btn:active {
+    border-top-color: #404040;
+    border-left-color: #404040;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    padding-top: 1px;
+  }
+
+  .win-btn.close {
+    font-size: 14px;
+  }
+
+  .content {
+    margin-top: 2px;
+    min-height: 152px;
+    padding: 14px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid #808080;
+  }
+
+  .idiot-window.maximized .content {
+    min-height: 210px;
+  }
+
+  .idiot-text {
+    font-family: "Comic Sans MS", "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .faces {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .faces svg {
+    width: 56px;
+    height: 56px;
+    display: block;
+  }
+
+  .face-bg {
+    fill: var(--face-bg);
+  }
+
+  .face-eye {
+    fill: var(--face-ink);
+  }
+
+  .face-smile {
+    fill: none;
+    stroke: var(--face-ink);
+  }
+
+  #warning {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    z-index: 1;
+    margin: 0;
+    padding: 0 58px;
+    color: #000000;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  #warning button.linkish {
+    pointer-events: auto;
+  }
+
+  .linkish {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000080;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .linkish:hover,
+  .linkish:focus {
+    color: #0000ee;
+  }
+
+  #songBtn {
+    position: fixed;
+    left: 8px;
+    bottom: 6px;
+    z-index: 2;
+    padding: 2px 6px;
+    background: #c0c0c0;
+    color: #000000;
+    border: 2px solid;
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    border-right-color: #404040;
+    border-bottom-color: #404040;
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  #songBtn:active {
+    border-top-color: #404040;
+    border-left-color: #404040;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    padding-top: 3px;
+    padding-bottom: 1px;
+  }
+
+  #calmBox {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 10000;
+    width: min(520px, calc(100vw - 32px));
+    padding: 18px 20px;
+    transform: translate(-50%, -50%);
+    background: #d8d8d8;
+    color: #000000;
+    border: 2px solid;
+    border-top-color: #f4f4f4;
+    border-left-color: #f4f4f4;
+    border-right-color: #808080;
+    border-bottom-color: #808080;
+    box-shadow: 2px 2px 0 #808080;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  #calmBox p {
+    margin: 0 0 12px;
+  }
+
+  #calmBox p:last-child {
+    margin-bottom: 0;
+  }
+
+  #calmBox a {
+    color: #000080;
+  }
+
+  #calmBox .license {
+    color: #333333;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <p id="warning">
+    you have been warned about scams. press Esc, or
+    <button type="button" class="linkish" id="stopLink">click here</button>,
+    to stop
+  </p>
+
+  <button type="button" id="songBtn">play the song</button>
+
+  <div id="calmBox" hidden>
+    <p>lesson: never click the thing that is asking to be clicked. nothing here costs money, and nobody from myceliation will ever ask you for any.</p>
+    <p><a href="../?view=classifieds">back to myceliaslist</a></p>
+    <p class="license">Released under the Viral Public License.</p>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const CAP = 48;
+  const COLOR_TOGGLE_MS = 500;
+  const LOOP_SECONDS = 4;
+
+  const windows = new Set();
+  let zCounter = 10;
+  let stopped = false;
+  let inversionTimer = null;
+  let rafId = null;
+  let lastFrame = 0;
+
+  const motionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
+
+  let reducedMotion = !!motionQuery.matches;
+
+  const warning = document.getElementById('warning');
+  const calmBox = document.getElementById('calmBox');
+  const songBtn = document.getElementById('songBtn');
+  const stopLink = document.getElementById('stopLink');
+
+  const FACE_SVG = `
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <circle class="face-bg" cx="32" cy="32" r="29"></circle>
+      <circle class="face-eye" cx="22" cy="25" r="4.5"></circle>
+      <circle class="face-eye" cx="42" cy="25" r="4.5"></circle>
+      <path class="face-smile" d="M19 39 Q32 52 45 39" stroke-width="4" stroke-linecap="round"></path>
+    </svg>
+  `;
+
+  let audioCtx = null;
+  let masterGain = null;
+  let songTimer = null;
+  let songPlaying = false;
+
+  const LAUGH_PATTERN = [
+    [0.00, 880, 0.075], [0.10, 784, 0.075], [0.20, 698, 0.075], [0.30, 784, 0.075],
+    [0.40, 880, 0.075], [0.50, 784, 0.075], [0.60, 698, 0.075], [0.70, 587, 0.100],
+    [0.95, 659, 0.075], [1.05, 587, 0.075], [1.15, 523, 0.075], [1.25, 587, 0.075],
+    [1.35, 659, 0.075], [1.45, 587, 0.075], [1.55, 523, 0.075], [1.65, 440, 0.100],
+    [1.95, 880, 0.075], [2.05, 784, 0.075], [2.15, 698, 0.075], [2.25, 784, 0.075],
+    [2.35, 880, 0.075], [2.45, 987, 0.075], [2.55, 880, 0.075], [2.65, 784, 0.120],
+    [2.95, 659, 0.075], [3.05, 698, 0.075], [3.15, 784, 0.075], [3.25, 698, 0.075],
+    [3.35, 659, 0.075], [3.45, 587, 0.075], [3.55, 523, 0.075], [3.65, 440, 0.140]
+  ];
+
+  function updateSize(w) {
+    w._w = w.offsetWidth;
+    w._h = w.offsetHeight;
+  }
+
+  function place(w) {
+    w.style.left = `${w._x}px`;
+    w.style.top = `${w._y}px`;
+  }
+
+  function clampWindow(w) {
+    const maxX = Math.max(0, innerWidth - w._w);
+    const maxY = Math.max(0, innerHeight - w._h);
+
+    if (!Number.isFinite(w._x)) w._x = 0;
+    if (!Number.isFinite(w._y)) w._y = 0;
+
+    w._x = Math.min(Math.max(0, w._x), maxX);
+    w._y = Math.min(Math.max(0, w._y), maxY);
+    place(w);
+  }
+
+  function bringToFront(w) {
+    if (!windows.has(w)) return;
+    w._z = ++zCounter;
+    w.style.zIndex = String(w._z);
+  }
+
+  function createWindow(x, y) {
+    if (stopped || windows.size >= CAP) return null;
+
+    const w = document.createElement('div');
+    w.className = 'idiot-window';
+    w.innerHTML = `
+      <div class="titlebar">
+        <span class="title-text">you are an idiot ☺ - Hyphal Navigator</span>
+        <span class="win-buttons">
+          <button type="button" class="win-btn" data-action="min" aria-label="Minimize" title="Minimize">_</button>
+          <button type="button" class="win-btn" data-action="max" aria-label="Maximize" title="Maximize">□</button>
+          <button type="button" class="win-btn close" data-action="close" aria-label="Close" title="Close">×</button>
+        </span>
+      </div>
+      <div class="content">
+        <div class="idiot-text">you are an idiot</div>
+        <div class="faces" aria-hidden="true">${FACE_SVG.repeat(3)}</div>
+      </div>
+    `;
+
+    document.body.appendChild(w);
+    windows.add(w);
+
+    w._z = ++zCounter;
+    w.style.zIndex = String(w._z);
+
+    updateSize(w);
+
+    const maxX = Math.max(0, innerWidth - w._w);
+    const maxY = Math.max(0, innerHeight - w._h);
+
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      w._x = Math.min(Math.max(0, x), maxX);
+      w._y = Math.min(Math.max(0, y), maxY);
+    } else {
+      w._x = Math.max(0, (innerWidth - w._w) / 2);
+      w._y = Math.max(0, (innerHeight - w._h) / 2);
+    }
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 70 + Math.random() * 110;
+    w._vx = Math.cos(angle) * speed;
+    w._vy = Math.sin(angle) * speed;
+
+    place(w);
+
+    w.addEventListener('mousedown', () => bringToFront(w));
+
+    w.querySelector('[data-action="min"]').addEventListener('click', (event) => {
+      event.stopPropagation();
+      w.classList.toggle('minimized');
+      updateSize(w);
+      clampWindow(w);
+    });
+
+    w.querySelector('[data-action="max"]').addEventListener('click', (event) => {
+      event.stopPropagation();
+      w.classList.toggle('maximized');
+      updateSize(w);
+      clampWindow(w);
+    });
+
+    w.querySelector('[data-action="close"]').addEventListener('click', (event) => {
+      event.stopPropagation();
+      closeWindow(w);
+    });
+
+    return w;
+  }
+
+  function closeWindow(w) {
+    if (stopped || !windows.has(w)) return;
+
+    const x = w._x;
+    const y = w._y;
+    const atCap = windows.size >= CAP;
+
+    windows.delete(w);
+    w.remove();
+
+    if (!atCap) {
+      for (let i = 0; i < 2; i++) {
+        if (windows.size >= CAP) break;
+        createWindow(x, y);
+      }
+    }
+  }
+
+  function startInversion() {
+    if (inversionTimer !== null) {
+      clearInterval(inversionTimer);
+      inversionTimer = null;
+    }
+
+    if (stopped || reducedMotion) {
+      for (const w of windows) w.classList.remove('inverted');
+      return;
+    }
+
+    inversionTimer = setInterval(() => {
+      if (stopped || reducedMotion) return;
+      for (const w of windows) w.classList.toggle('inverted');
+    }, COLOR_TOGGLE_MS);
+  }
+
+  function startLoop() {
+    if (rafId !== null || stopped) return;
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    rafId = null;
+    if (stopped) return;
+
+    let dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+
+    if (!Number.isFinite(dt) || dt < 0) dt = 0;
+    if (dt > 0.05) dt = 0.05;
+
+    if (!reducedMotion) {
+      for (const w of windows) {
+        w._x += w._vx * dt;
+        w._y += w._vy * dt;
+
+        const maxX = Math.max(0, innerWidth - w._w);
+        const maxY = Math.max(0, innerHeight - w._h);
+
+        if (w._x < 0) {
+          w._x = 0;
+          w._vx = Math.abs(w._vx);
+        } else if (w._x > maxX) {
+          w._x = maxX;
+          w._vx = -Math.abs(w._vx);
+        }
+
+        if (w._y < 0) {
+          w._y = 0;
+          w._vy = Math.abs(w._vy);
+        } else if (w._y > maxY) {
+          w._y = maxY;
+          w._vy = -Math.abs(w._vy);
+        }
+
+        place(w);
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function onResize() {
+    for (const w of windows) {
+      updateSize(w);
+      clampWindow(w);
+    }
+  }
+
+  function isBouncing() {
+    return !stopped && !reducedMotion && windows.size > 0;
+  }
+
+  function schedulePattern() {
+    if (!songPlaying || !audioCtx || !masterGain || !isBouncing()) {
+      stopSong();
+      return;
+    }
+
+    const start = audioCtx.currentTime + 0.03;
+
+    for (const [offset, frequency, duration] of LAUGH_PATTERN) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'square';
+
+      const noteStart = start + offset;
+      const noteEnd = noteStart + duration;
+
+      osc.frequency.setValueAtTime(frequency, noteStart);
+
+      gain.gain.setValueAtTime(0.0001, noteStart);
+      gain.gain.exponentialRampToValueAtTime(0.55, noteStart + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, noteEnd);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(noteStart);
+      osc.stop(noteEnd + 0.02);
+    }
+
+    songTimer = setTimeout(() => {
+      songTimer = null;
+      if (songPlaying && isBouncing()) {
+        schedulePattern();
+      } else {
+        stopSong();
+      }
+    }, LOOP_SECONDS * 1000);
+  }
+
+  function startSong() {
+    if (songPlaying || !isBouncing()) return;
+
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) {
+      songBtn.disabled = true;
+      songBtn.textContent = 'no audio';
+      return;
+    }
+
+    if (!audioCtx) audioCtx = new AudioCtor();
+
+    songPlaying = true;
+    songBtn.textContent = 'stop the song';
+
+    const begin = () => {
+      if (!songPlaying || !isBouncing()) {
+        stopSong();
+        return;
+      }
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+      schedulePattern();
+    };
+
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(begin).catch(() => stopSong());
+    } else {
+      begin();
+    }
+  }
+
+  function stopSong() {
+    songPlaying = false;
+
+    if (songTimer !== null) {
+      clearTimeout(songTimer);
+      songTimer = null;
+    }
+
+    if (masterGain && audioCtx) {
+      const now = audioCtx.currentTime;
+
+      try {
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(0.0001, now, 0.01);
+      } catch (e) {
+        /* ignore */
+      }
+
+      const oldGain = masterGain;
+      masterGain = null;
+
+      setTimeout(() => {
+        try {
+          oldGain.disconnect();
+        } catch (e) {
+          /* ignore */
+        }
+      }, 120);
+    }
+
+    if (songBtn) songBtn.textContent = 'play the song';
+  }
+
+  function stopAll() {
+    if (stopped) return;
+
+    stopped = true;
+
+    if (inversionTimer !== null) {
+      clearInterval(inversionTimer);
+      inversionTimer = null;
+    }
+
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    stopSong();
+
+    for (const w of windows) w.remove();
+    windows.clear();
+
+    warning.hidden = true;
+    songBtn.hidden = true;
+    calmBox.hidden = false;
+  }
+
+  function handleMotionChange(event) {
+    reducedMotion = !!event.matches;
+
+    if (reducedMotion) {
+      if (inversionTimer !== null) {
+        clearInterval(inversionTimer);
+        inversionTimer = null;
+      }
+      for (const w of windows) w.classList.remove('inverted');
+      stopSong();
+    } else if (!stopped) {
+      startInversion();
+    }
+  }
+
+  if (typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', handleMotionChange);
+  } else if (typeof motionQuery.addListener === 'function') {
+    motionQuery.addListener(handleMotionChange);
+  }
+
+  window.addEventListener('resize', onResize);
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' || event.key === 'Esc') {
+      event.preventDefault();
+      stopAll();
+    }
+  });
+
+  stopLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    stopAll();
+  });
+
+  songBtn.addEventListener('click', () => {
+    if (songPlaying) {
+      stopSong();
+    } else {
+      startSong();
+    }
+  });
+
+  createWindow();
+  startInversion();
+  startLoop();
+})();
+</script>
+</body>
+</html>

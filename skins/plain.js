@@ -43,9 +43,6 @@ MYC.register('plain', {
       (mail ? '<b>Mail:</b> <a href="mailto:' + e(mail) + '">' + e(mail) + '</a><br>' : '') +
       '<b>Elsewhere:</b> ' + H.elsewhere.map(function (x) { return M.a(x.url, x.title + ' ' + x.handle); }).join(', ') + '<br>' +
       '<b>Updates:</b> <a href="feed.xml">Atom feed</a>, or the <a href="#log">log</a> below</p>' +
-      '<p class="views">Other views of this page: ' + views.map(function (n) {
-        return '<a href="?view=' + n + '" data-view="' + n + '">' + e(M.skins[n].label) + '</a>';
-      }).join(', ') + '.</p>' +
       '<p class="toc">On this page: <a href="#projects">Projects</a> | <a href="#unpublished">Unpublished</a> | <a href="#links">Links</a> | ' +
       '<a href="#ring">Ring</a> | <a href="#copy">Take a copy</a> | <a href="#contact">Send something</a> | <a href="#log">Log</a></p>' +
       '<hr>' +

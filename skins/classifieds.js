@@ -74,7 +74,7 @@ MYC.register('classifieds', {
       return '<div class="lc"><h1><a href="#" data-home>myceliaslist</a></h1>' +
         '<p><a href="#" data-post>post to classifieds</a></p><p><a href="#" data-acct>my account</a></p>' +
         '<form class="srch"><input name="q" placeholder="search myceliaslist" aria-label="search myceliaslist"></form>' + cal() +
-        '<ul class="lnk"><li><a href="#" data-help="help">help, faq, abuse, legal</a></li><li><a href="#" data-help="scams">avoid scams &amp; fraud</a></li>' +
+        '<ul class="lnk"><li><a href="#" data-help="help">help, faq, abuse</a></li><li><a href="law/">legal advice</a></li><li><a href="idiot/">avoid scams &amp; fraud</a></li>' +
         '<li><a href="#" data-help="safety">personal safety tips</a></li><li><a href="LICENSE">terms of use</a></li><li><a href="#" data-help="privacy">privacy policy</a></li>' +
         '<li><a href="' + e(H.site.repo) + '">system status</a></li></ul>' +
         '<ul class="lnk"><li><a href="#" data-help="about">about myceliaslist</a></li><li><a href="#" data-sub="log">myceliaslist log</a></li>' +
@@ -82,7 +82,7 @@ MYC.register('classifieds', {
     }
 
     function right() {
-      return '<div class="rc"><select aria-label="language"><option>english</option><option>hyphal</option><option>latina</option></select>' +
+      return '<div class="rc"><select aria-label="language"><option>english</option><option>hyphal</option><option>latinx</option></select>' +
         '<h4>nearby cl</h4><ul class="lnk">' + H.works.filter(function (w) { return w.url; }).map(function (w) {
           return '<li>' + M.a(w.url, (w.url.replace(/^https?:\/\/myceliation\.github\.io\/?/, '').replace(/^https?:\/\/(www\.)?/, '').split(/[./]/)[0]) || 'home') + '</li>';
         }).join('') + '</ul><h4>us cities</h4><ul class="lnk"><li><a href="#" data-help="cities">all of them, eventually</a></li></ul>' +
@@ -92,10 +92,10 @@ MYC.register('classifieds', {
     var HELP = {
       help: 'myceliaslist is a list. it is not a marketplace. nothing here is for sale and every price is $0.',
       scams: 'avoid scams: never pay for anything listed here. it is all free. anyone asking for money is not us. deal locally, with people you can see.',
-      safety: 'personal safety: some places in the decay atlas are private or unsafe. check a place before you go. a map is a record, not an invitation.',
-      privacy: 'privacy policy: we collect nothing. this page has no cookies, no analytics and no account system.',
+      safety: 'personal safety: some places in the decay atlas are private or unsafe. check a place before you go. the locations are dying but can still bite.',
+      privacy: 'privacy policy: panta rhei.',
       about: 'myceliaslist is one of several views of myceliation. the listings are the same in all of them.',
-      cities: 'myceliaslist serves all areas. it spreads outward like a fairy ring.',
+      cities: 'myceliaslist is slouching towards your gomorrah soon.',
       acct: 'you do not have an account. nobody does.'
     };
 

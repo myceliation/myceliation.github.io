@@ -82,6 +82,47 @@
     if (m && Math.max(w, h) > m) { var k = m / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
     return '<img class="' + (cls || 'agif') + '" src="' + M.esc(g.src) + '" width="' + w + '" height="' + h + '" alt="" loading="lazy" title="' + M.esc(g.cat + ' · ' + g.set.artist) + '">';
   };
+  /* Any animated GIF can be picked up and moved with mouse or touch, so none of them blocks
+     what is under it. A press without movement still counts as a click. */
+  (function () {
+    var drag = null, moved = false;
+    document.addEventListener('pointerdown', function (ev) {
+      var img = ev.target.closest && ev.target.closest('img.agif');
+      if (!img || ev.button > 0) return;
+      ev.preventDefault();
+      var r = img.getBoundingClientRect();
+      drag = { img: img, dx: ev.clientX - r.left, dy: ev.clientY - r.top, x0: ev.clientX, y0: ev.clientY, r: r };
+      moved = false;
+    }, true);
+    document.addEventListener('pointermove', function (ev) {
+      if (!drag) return;
+      var img = drag.img;
+      if (!moved) {
+        if (Math.abs(ev.clientX - drag.x0) + Math.abs(ev.clientY - drag.y0) < 5) return;
+        moved = true;
+        if (!img.classList.contains('gif-free')) {
+          /* lift it out of the page: keep a same-size gap so the layout does not jump */
+          var gap = document.createElement('span');
+          gap.style.cssText = 'display:inline-block;width:' + drag.r.width + 'px;height:' + drag.r.height + 'px';
+          img.parentNode.insertBefore(gap, img);
+          document.body.appendChild(img);
+          img.classList.add('gif-free');
+          img.style.cssText += ';position:fixed;margin:0;z-index:9000;cursor:grab;touch-action:none';
+        }
+      }
+      img.style.left = (ev.clientX - drag.dx) + 'px';
+      img.style.top = (ev.clientY - drag.dy) + 'px';
+    }, true);
+    function drop() { if (drag) { var was = moved; drag = null; if (was) setTimeout(function () { moved = false; }, 0); } }
+    document.addEventListener('pointerup', drop, true);
+    document.addEventListener('pointercancel', drop, true);
+    document.addEventListener('click', function (ev) {
+      if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; }
+    }, true);
+    var st = document.createElement('style');
+    st.textContent = 'img.agif{cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none}';
+    document.head.appendChild(st);
+  })();
   M.gifCredit = function () {
     return (H.gifs || []).map(function (s) { return 'Animated GIFs by ' + (s.url ? M.a(s.url, s.artist) : M.esc(s.artist)) + (s.terms ? ' (' + M.esc(s.terms) + ')' : '') + '.'; }).join(' ');
   };
@@ -279,6 +320,18 @@
   };
 
   /* ---------- toast ---------- */
+  /* Hyphal: every character on the page becomes a hypha. Change view or reload to read again. */
+  M.hyphal = function () {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) if (!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) list.push(n);
+    list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/\S/g, '~'); });
+    document.title = document.title.replace(/\S/g, '~');
+  };
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t && t.tagName === 'SELECT' && t.value === 'hyphal') M.hyphal();
+  });
+
   M.toast = function (msg, ms) {
     var t = document.getElementById('toast');
     if (!t) return;
@@ -294,6 +347,13 @@
     return M.order.filter(function (n) { return !M.skins[n].hidden || unlocked; });
   };
 
+  /* Subpages of this site, listed in the bar's "pages" menu in every view. */
+  M.PAGES = [
+    ['notebook', 'Notebook'], ['likes', 'Things I like'], ['ring', 'The mycelial ring'], ['law', 'Hypha, Hypha & Rot'],
+    ['anuc', 'Anuc appreciation page'], ['zygospore', 'Zygospore'], ['semiotic', 'Semiotic index of religious signs'],
+    ['genogram', 'Genogram builder'], ['natal', 'Birth chart with error bars'], ['shame', 'Beat Up the Assistant 2'],
+    ['idiot', 'you are an idiot']
+  ];
   M.renderBar = function () {
     var bar = document.getElementById('bar');
     bar.innerHTML =
@@ -302,15 +362,20 @@
         var s = M.skins[n];
         return '<a href="?view=' + n + '" data-view="' + n + '"' + (n === M.current ? ' aria-current="page"' : '') + ' title="' + M.esc(s.title) + '">' + M.esc(s.label || n) + '</a>';
       }).join(' ') + '</span>' +
-      '<span class="bar-hol"><a href="#" data-holiday title="Holiday mode: snow and Santas">' + (M.holiday ? '❄ on' : '❄') + '</a>' +
-      (M.holiday && H.holiday && H.holiday.playlist ? ' <a href="' + M.esc(H.holiday.playlist) + '">🎄 playlist</a>' : '') +
-      (M.holiday && H.holiday && H.holiday.theme ? ' <a href="' + M.esc(H.holiday.theme) + '" title="Holiday theme song">🎻 theme</a>' : '') + '</span>' +
+      (M.occasionBar ? M.occasionBar() : '') +
+      '<details class="bar-pages"><summary title="Every page on this site">pages ▾</summary><ul>' + M.PAGES.map(function (q) {
+        return '<li><a href="' + q[0] + '/">' + M.esc(q[1]) + '</a></li>';
+      }).join('') + '</ul></details>' +
       '<span class="bar-ring"><span class="bar-label">ring</span> ' +
       '<a href="' + M.ringHref('prev') + '" title="Previous site in the mycelial ring">‹</a> ' +
       '<a href="' + M.ringHref('random') + '" title="Random site in the ring">?</a> ' +
       '<a href="' + M.ringHref('next') + '" title="Next site in the ring">›</a></span>';
   };
 
+  document.addEventListener('click', function (ev) {
+    var d = document.querySelector('#bar .bar-pages[open]');
+    if (d && !d.contains(ev.target)) d.open = false;
+  });
   M.fitBar = function () {
     var b = document.getElementById('bar');
     document.documentElement.style.setProperty('--bar', b.offsetHeight + 'px');
@@ -320,6 +385,7 @@
   M.setView = function (name, push) {
     if (!M.skins[name]) name = 'plain';
     var prev = M.skins[M.current];
+    document.querySelectorAll("img.gif-free").forEach(function (g) { g.remove(); });
     if (prev && prev.destroy) { try { prev.destroy(); } catch (e) {} }
     M.timers.forEach(clearInterval); M.timers = [];
     M.stopHyphae();
@@ -328,13 +394,14 @@
     var css = document.getElementById('skin-css');
     css.onload = function () { M.fitBar(); window.dispatchEvent(new Event('resize')); };
     css.href = 'skins/' + name + '.css';
-    document.body.className = 'skin-' + name + (M.compost ? ' compost' : '') + (M.holiday ? ' holiday' : '');
+    document.body.className = 'skin-' + name + (M.compost ? ' compost' : '') + (M.occClasses ? M.occClasses() : '');
     document.title = skin.docTitle || ('myceliation · ' + skin.title);
     var app = document.getElementById('app');
     app.className = '';
     app.innerHTML = '';
     app.scrollTop = 0; window.scrollTo(0, 0);
     skin.render(app, H, M);
+    if (M.occApply && M._booted) M.occApply();
     if (push !== false) {
       var u = new URL(location.href);
       if (name === 'plain') u.searchParams.delete('view'); else u.searchParams.set('view', name);
@@ -377,7 +444,8 @@
     virus: 'Caught a fungal infection',
     ad: 'Clicked an ad on purpose',
     say: 'Made the computer speak',
-    fruit: 'Found the fruiting body'
+    fruit: 'Found the fruiting body',
+    temporal: 'Opened a holiday out of season'
   };
   M.egg = function (name) {
     var e = store.get('eggs', {});
@@ -508,6 +576,7 @@
     if (params.get('egg') === 'source') M.egg('source');
     if (params.get('holiday') === '1' && !M.holiday) M.setHoliday(true);
     else if (M.holidayBoot) M.holidayBoot();
+    M._booted = true;
     if (params.get('compost') === '1') M.toggleCompost(true);
     if (!store.get('visited', false)) { store.set('visited', true); }
     console.log('%cmyceliation', 'font:bold 20px monospace', '\nThe data behind every view is /data/hub.json. Agents: read /AGENTS.md.\nTry the Konami code.');

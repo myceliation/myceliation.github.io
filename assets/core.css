@@ -61,3 +61,12 @@ body.holiday::before { top: var(--bar, 30px); height: 20px; background-size: 52p
 body.holiday::after { bottom: 0; height: 36px; background-size: 17px 36px; animation-direction: reverse; }
 @keyframes santas { to { background-position: 520px 0; } }
 .bar-hol a { text-decoration: none; }
+
+/* "pages" menu in the bar: a plain disclosure list so subpages are one click from any view */
+#bar .bar-pages { position: relative; }
+#bar .bar-pages summary { cursor: pointer; list-style: none; }
+#bar .bar-pages summary::-webkit-details-marker { display: none; }
+#bar .bar-pages ul { position: absolute; z-index: 9500; top: 1.6em; left: 0; margin: 0; padding: .4em .8em; list-style: none; min-width: 16em;
+  background: #fff; color: #000; border: 1px solid #000; box-shadow: 3px 3px 0 rgba(0,0,0,.4); }
+#bar .bar-pages ul a { color: #00e; text-decoration: underline; display: block; padding: .15em 0; }
+#bar:has(.bar-pages[open]) { z-index: 9600; }
