@@ -23,8 +23,11 @@
   .neighbor h3 { font: bold 22px "Times New Roman", serif; color: #800000; margin: 0 0 .3rem; text-align: center; }
   .neighbor a { color: #00c; }
   .styles { display: grid; gap: 1rem; }
-  .styles .demo { background: #fff; border: 1px dashed #9a8f74; padding: .6rem; color: #000; }
-  @media (prefers-color-scheme: dark) { body { background: #161511; color: #e2dccd; } a { color: #8fbf8f; } a:visited { color: #c9a27a; } pre { background: #1f1d17; } }
+  .styles { grid-template-columns: minmax(0, 1fr); }
+  .styles h3 { font-size: 1.05rem; margin: 0 0 .2rem; } .styles h3 small { font-weight: normal; color: #6a6352; }
+  .styles p { margin: .2rem 0 .5rem; } .copy { font: 14px sans-serif; padding: .2rem .7rem; } .copied { font-size: 14px; }
+  .styles .demo { background: #fff; border: 1px dashed #9a8f74; padding: .6rem; color: #000; overflow-x: auto; }
+  @media (prefers-color-scheme: dark) { body { background: #161511; color: #e2dccd; } a { color: #8fbf8f; } a:visited { color: #c9a27a; } .styles h3 small { color: #b0a890; } .styles p, .copied { color: inherit; } pre { background: #1f1d17; } }
 </style>
 </head>
 <body>
@@ -38,6 +41,18 @@
 <script>
 (function () {
   'use strict';
+  var STYLES = [
+    ['soil', 'the default', 'Dark soil with pale threads of fungus growing through it, and light text. Made for this ring.'],
+    ['classic', '1998', 'A grey-and-brown table with a little 88x31 picture and a row of links in square brackets.'],
+    ['88x31', '1999', 'Three small buttons, each the size of the old 88 by 31 pixel badges.'],
+    ['aero', '2007', 'A glossy blue pill, the shiny glass look of the late 2000s.'],
+    ['terminal', 'the command line', 'Green letters on black, with square brackets.'],
+    ['plain', 'no style at all', 'A bare list of links. It takes on the fonts and colors of your own page.'],
+    ['wiki', 'an encyclopedia footer', 'A boxed table like the ones at the bottom of an online encyclopedia article.'],
+    ['tube', '2006', 'A small side-panel box like the ones on early video sites.'],
+    ['mini', 'one line', 'A thin strip with arrows, for a sidebar or a footer.'],
+    ['text', 'plain text links', 'Just links in a line. It takes the colors of your own page.']
+  ];
   var R = HUB.ring, list = R.members, q = new URL(location.href).searchParams;
   var go = q.get('go'), from = q.get('from') || document.referrer || '';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -74,15 +89,31 @@
     '<h3>~ A Member\'s Homepage ~</h3><p style="text-align:center">This box is an example, not a real member. It shows the ring banner at the foot of someone else\'s page, ' +
     'the way webring banners have sat since the 1990s.</p><p style="text-align:center"><a href="#">my collection</a> | <a href="#">my links</a> | <a href="#">guestbook</a></p>' +
     MYCRING.build('classic', { base: './', img: '../img/ring-88x31.svg', here: 'http://example.neocities.org/' }) + '</div></div>' +
-    '<h2>Put the ring on your site</h2><p>Paste one line where the banner should appear. Choose a style:</p><div class="styles">' +
-    [['classic', 'The table banner shown above.'], ['mini', 'One line, for a sidebar or footer.'], ['text', 'Plain links that take your page\'s own colors.']].map(function (st) {
-      return '<div><p><b>' + st[0] + '</b>. ' + st[1] + '</p><div class="demo">' + MYCRING.build(st[0], { base: './', img: '../img/ring-88x31.svg', here: 'http://example.neocities.org/' }) + '</div>' +
-        '<pre>&lt;script src="https://myceliation.github.io/ring/ring.js" data-style="' + st[0] + '" async&gt;&lt;/script&gt;</pre></div>';
+    '<h2 id="styles">Pick a style</h2><p>Paste one line where the banner should appear. Every style below is shown live. They all have the same three links (previous, random, next) and differ only in looks; each copies a way the web looked in a different year. If you leave out <code>data-style</code> you get <b>soil</b>. If you type a name that does not exist, you also get soil.</p><div class="styles">' +
+    STYLES.map(function (st) {
+      var snip = '<script src="https://myceliation.github.io/ring/ring.js" data-style="' + st[0] + '" async></' + 'script>';
+      return '<div class="pick"><h3><code>' + st[0] + '</code> <small>' + st[1] + '</small></h3><p>' + st[2] + '</p><div class="demo">' + MYCRING.build(st[0], { base: './', img: '../img/ring-88x31.svg', here: 'http://example.neocities.org/' }) + '</div>' +
+        '<pre>' + esc(snip) + '</pre><p><button type="button" class="copy" data-snip="' + esc(snip) + '">Copy this line</button> <span class="copied" aria-live="polite"></span></p></div>';
     }).join('') + '</div>' +
     '<p>Or use plain links, which work without JavaScript:</p>' +
     '<pre>&lt;a href="https://myceliation.github.io/ring/?go=prev&amp;from=YOUR_URL"&gt;← prev&lt;/a&gt;\n&lt;a href="https://myceliation.github.io/ring/"&gt;the mycelial ring&lt;/a&gt;\n&lt;a href="https://myceliation.github.io/ring/?go=next&amp;from=YOUR_URL"&gt;next →&lt;/a&gt;</pre>' +
     '<p>The banner and the links carry no tracking and no advertising. The whole ring is one list in one file, <a href="../data/hub.json">hub.json</a>, under the Viral Public License. You may copy it and start your own ring.</p>' +
     '<p class="nav">This ring is maintained by <a href="../">myceliation</a>. Last updated ' + HUB.site.updated + '.</p>');
+  m.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button.copy') : null;
+    if (!b) return;
+    var t = b.getAttribute('data-snip'), note = b.parentNode.querySelector('.copied');
+    function done(ok) { note.textContent = ok ? 'Copied.' : 'Could not copy. Select the line above and copy it by hand.'; setTimeout(function () { note.textContent = ''; }, 3000); }
+    function fallback() {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (x) {}
+      document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+    else fallback();
+  });
 })();
 </script>
 </body>

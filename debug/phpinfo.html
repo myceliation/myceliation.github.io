@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SPOREinfo()</title>
+<link rel="stylesheet" href="debug.css">
+</head>
+<body class="">
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="panel">
+<h1>SPOREinfo() <span class="dim">v 4.0.4 (damp)</span></h1>
+<p class="dim">System: Linux log 6.6.6-rot #1 SMP; build date: sometime after the last build</p>
+<p>Filter: <input id="q" type="text" placeholder="try: hypha" aria-label="filter rows"></p>
+<p id="none" class="warn" hidden>0 rows match. The rest have been composted.</p>
+</div>
+<div class="panel">
+<h2>core</h2>
+<table id="t1">
+<tr><td>SPORE Version</td><td>4.0.4-damp</td></tr>
+<tr><td>Server API</td><td>Cgi/Fungal (mycelial)</td></tr>
+<tr><td>Configuration File Path</td><td>/etc/spore/spore.ini (also a mildew)</td></tr>
+<tr><td>Thread Safety</td><td>disabled; threads are slow to fruit</td></tr>
+<tr><td>Debug Build</td><td>yes, obviously</td></tr>
+<tr><td>Zend Rot Engine</td><td>v1.2.0, Copyright (c) the soil</td></tr>
+<tr><td>memory_limit</td><td>128M (humus)</td></tr>
+<tr><td>max_execution_time</td><td>one season</td></tr>
+<tr><td>display_errors</td><td>On. Please stop looking.</td></tr>
+<tr><td>session.save_path</td><td>/var/log/leaf-litter</td></tr>
+<tr><td>date.timezone</td><td>Etc/Dusk</td></tr>
+</table>
+</div>
+<div class="panel">
+<h2>loaded modules</h2>
+<table id="t2">
+<tr><th>module</th><th>status</th></tr>
+<tr><td>mod_rot</td><td>enabled, 100% coverage</td></tr>
+<tr><td>mod_hypha</td><td>enabled, spreading</td></tr>
+<tr><td>mod_spore</td><td>enabled, airborne</td></tr>
+<tr><td>mod_damp</td><td>enabled, mandatory</td></tr>
+<tr><td>mod_mildew</td><td>enabled on bathrooms only</td></tr>
+<tr><td>mod_lichen</td><td>enabled; two modules sharing one config</td></tr>
+<tr><td>mod_rewrite</td><td>enabled; rewrites everything as soil</td></tr>
+<tr><td>mod_ssl</td><td>disabled; the soil is already well covered</td></tr>
+<tr><td>mod_cache</td><td>enabled; caches are left to ferment</td></tr>
+<tr><td>mod_compost</td><td>enabled, last to load</td></tr>
+</table>
+</div>
+<div class="panel">
+<h2>environment (public part)</h2>
+<table id="t3">
+<tr><td>_SERVER["HTTP_HOST"]</td><td>localhost</td></tr>
+<tr><td>_SERVER["REMOTE_ADDR"]</td><td>127.0.0.1</td></tr>
+<tr><td>_SERVER["SERVER_ADDR"]</td><td>0.0.0.0</td></tr>
+<tr><td>_SERVER["HTTP_USER_AGENT"]</td><td>something with spores</td></tr>
+<tr><td>_SERVER["REQUEST_TIME"]</td><td>a while ago</td></tr>
+</table>
+</div>
+</div>
+<footer><a href="../">myceliation</a> | <a href="../LICENSE">License: VPL</a> | <a href="./">debug index</a></footer>
+<script src="giger.js"></script>
+<script>
+(function(){
+var q=document.getElementById("q"),rows=[].slice.call(document.querySelectorAll("table tr")).filter(function(r){return r.querySelector("td")&&!r.querySelector("th")});
+var none=document.getElementById("none");
+q.addEventListener("input",function(){var v=q.value.toLowerCase(),shown=0;
+rows.forEach(function(r){var m=!v||r.textContent.toLowerCase().indexOf(v)>-1;r.style.display=m?"":"none";if(m)shown++});
+none.hidden=shown>0;});
+})();
+</script>
+</body></html>

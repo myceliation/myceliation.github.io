@@ -96,7 +96,7 @@
 
   /* ---------- strength per view ----------
      0 nothing, 1 emblem only, 2 light particles, 3 particles, tiled borders and peak effects. */
-  var STRENGTH = { plain: 1, gwern: 1, encyclopedia: 1, search: 1, feed: 1, graph: 2, music: 2, films: 2, tube: 2, classifieds: 2, terminal: 2, fruiting: 2,
+  var STRENGTH = { plain: 1, gwern: 1, encyclopedia: 1, search: 1, feed: 1, graph: 2, music: 2, films: 2, tube: 2, classifieds: 2, terminal: 2, fruiting: 1, nokia: 1,
     aero: 3, desktop: 3, homestead: 3 };
   function strength() { var s = M.skins[M.current]; return s && typeof s.holidayStrength === 'number' ? s.holidayStrength : (STRENGTH[M.current] || 1); }
 

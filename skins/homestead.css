@@ -75,3 +75,29 @@ body.skin-homestead { --hypha: rgba(255, 140, 240, .45); --hypha-blend: screen; 
 .skin-homestead .jukebox { display: grid; gap: .35rem; font-size: 12px; margin-bottom: .3rem; }
 .skin-homestead .jukebox select { width: 100%; font: 12px "Comic Sans MS", cursive; }
 .skin-homestead .jukebox .jb-play { font: bold 13px "Comic Sans MS", cursive; background: #c0c0c0; border: 2px outset #fff; padding: .3rem .6rem; cursor: pointer; }
+
+/* sky booklet and kisses */
+.skin-homestead .sk-n { font-weight: bold; color: #ffff66; margin: .2rem 0; }
+.skin-homestead .sk-track { height: 10px; border: 2px inset #999; background: #000; margin: 0 0 .5rem; }
+.skin-homestead .sk-bar { height: 100%; width: 0; background: repeating-linear-gradient(90deg, #0f0 0 6px, #0a0 6px 8px); }
+.skin-homestead .sk-open:disabled { opacity: .6; cursor: wait; }
+.skyalb { position: fixed; inset: 4vh 3vw; z-index: 7700; overflow: auto; background: #0a0a2c !important; color: #f0f0f0;
+  font: 14px/1.4 "Comic Sans MS", "Comic Neue", cursive, sans-serif; border: 4px ridge #9999ff; padding: .8rem 1rem; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6); }
+.skyalb h2 { color: #ff66cc; font: bold 24px "Times New Roman", serif; text-align: center; margin: .2rem 0 .6rem; }
+.skyalb .center, .skyalb p { text-align: center; }
+.skyalb a { color: #66ccff; }
+.skyalb button { font: bold 13px "Comic Sans MS", cursive; background: #c0c0c0; color: #000; border: 2px outset #fff; padding: .25rem .6rem; cursor: pointer; margin: 0 .4rem; }
+.skygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: .8rem; }
+.skygrid .slot { background: #05051a; border: 2px inset #6666aa; padding: .4rem .5rem; }
+.skygrid .slot.got { border-color: #9fe870; }
+.skygrid .no { font: 11px "Courier New", monospace; color: #9aa; }
+.skygrid .pv { background: #000; border: 1px solid #333; margin: .3rem 0; line-height: 0; text-align: center; }
+.skygrid .skypv { width: 100%; height: auto; image-rendering: pixelated; max-width: 100%; }
+.skygrid .nm { font-weight: bold; color: #ffcc00; }
+.skygrid .slot:not(.got) .nm { color: #667; }
+.skygrid .seen { font-size: 11px; color: #9fe870; }
+.skygrid .slot:not(.got) .seen { color: #667; }
+.skygrid ul { margin: .3rem 0 0; padding-left: 1.1rem; font-size: 12px; color: #ddd; }
+.kiss { position: absolute; z-index: 40; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; image-rendering: pixelated; -webkit-user-drag: none; }
+.kiss.held { cursor: grabbing; }
+@media (max-width: 44rem) { .skyalb { inset: 2vh 1vw; padding: .5rem; } }

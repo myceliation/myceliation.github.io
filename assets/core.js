@@ -293,7 +293,48 @@
     { id: 'scan', action: 'virus', only: 'desktop', head: 'WARNING: Your PC may be infected with MEANING', body: 'Run a FREE SporeScan 2000 now. Takes 0 seconds. Removes nothing.', cta: 'Scan now' },
     { id: 'look', work: 'decay-atlas', head: 'SEE INSIDE abandoned buildings', body: '24 hours a day, from your desk. Thousands of places, each rated as a refuge.', cta: 'Look now' },
     { id: 'reversed', href: 'LICENSE', head: 'Tired of COPYRIGHT?', body: 'Try All Rights Reversed. Copy anything here. Change anything here. Owe nothing.', cta: 'Read the license' },
-    { id: 'graveyard', work: 'graveyard', head: 'Videos NOBODY has watched', body: 'Be the first. Then be the second. Coming soon to a graveyard near you.', cta: 'Exhume' }
+    { id: 'graveyard', work: 'graveyard', head: 'Videos NOBODY has watched', body: 'Be the first. Then be the second. Coming soon to a graveyard near you.', cta: 'Exhume' },
+    /* added 7 Dec 2026: drafts by DeepSeek, checked; the ones with an address advertise real free software */
+    { id: "linux", href: "https://www.kernel.org/", head: "YOUR COMPUTER COULD RUN LINUX!!!", body: "Download a kernel. It is free. It boots. There is no CD required.", cta: "Download kernel" },
+    { id: "firefox", href: "https://www.mozilla.org/firefox/", head: "A BROWSER WITH TABS!!!", body: "A browser with tabs. Tabs! Free download. No toolbar required.", cta: "Get browser" },
+    { id: "vlc", href: "https://www.videolan.org/vlc/", head: "PLAYS MANY FILES!!!", body: "Video. Audio. Discs. Odd extensions. No codec pack required.", cta: "Play file" },
+    { id: "libreoffice", href: "https://www.libreoffice.org/", head: "AN OFFICE SUITE FOR $0.00!!!", body: "Write documents, crunch numbers, make slides. Saves files. No subscription.", cta: "Download suite" },
+    { id: "blender", href: "https://www.blender.org/", head: "3D SOFTWARE AT NO COST!!!", body: "Model, rig, animate, render. The manual is free too. Your graphics card may complain.", cta: "Open Blender" },
+    { id: "gimp", href: "https://www.gimp.org/", head: "EDIT YOUR PHOTOS!!!", body: "Layers, masks, filters. Runs on your computer. No cloud account required.", cta: "Get GIMP" },
+    { id: "inkscape", href: "https://inkscape.org/", head: "VECTOR GRAPHICS, NO SUBSCRIPTION!!!", body: "Draw paths and shapes that stay sharp. SVG in, SVG out. Free.", cta: "Download Inkscape" },
+    { id: "audacity", href: "https://www.audacityteam.org/", head: "RECORD SOUND ON YOUR COMPUTER!!!", body: "Multi-track audio editing. Noise removal. Works offline. Free.", cta: "Start recording" },
+    { id: "sevenzip", href: "https://www.7-zip.org/", head: "ZIP FILES. UNZIP FILES!!!", body: "Compress, extract, repeat. Handles many archive formats. No nag screen.", cta: "Download 7-Zip" },
+    { id: "wikipedia", href: "https://www.wikipedia.org/", head: "AN ENCYCLOPEDIA ON THE INTERNET!!!", body: "Written by volunteers. Edited by anyone. Free to read. Citations encouraged.", cta: "Read something" },
+    { id: "internetarchive", href: "https://archive.org/", head: "THE INTERNET HAS A BASEMENT!!!", body: "Old web pages, books, audio, software. Borrow a book. Save a page.", cta: "Browse archive" },
+    { id: "openstreetmap", href: "https://www.openstreetmap.org/", head: "A MAP YOU CAN EDIT!!!", body: "Roads, paths, buildings. Made by people. Download the data. Free to browse.", cta: "View map" },
+    { id: "gutenberg", href: "https://www.gutenberg.org/", head: "FREE BOOKS. MANY BOOKS!!!", body: "Classic texts in plain text and EPUB. No account. No due date.", cta: "Read a book" },
+    { id: "ytdlp", href: "https://github.com/yt-dlp/yt-dlp", head: "SAVE VIDEO FOR LATER!!!", body: "A command-line downloader. Many sites. Many options. Check the rules where you are.", cta: "Get yt-dlp" },
+    { id: "calibre", href: "https://calibre-ebook.com/", head: "YOUR E-BOOKS, SORTED!!!", body: "Library management and format conversion. Works with many readers. Free.", cta: "Download Calibre" },
+    { id: "krita", href: "https://krita.org/", head: "PAINT DIGITALLY!!!", body: "Brushes, layers, animation. Made for artists. Free to use.", cta: "Get Krita" },
+    { id: "godot", href: "https://godotengine.org/", head: "MAKE A GAME!!!", body: "A game engine. 2D and 3D. No royalties. Export to desktop or web.", cta: "Download Godot" },
+    { id: "signal", href: "https://signal.org/", head: "PRIVATE MESSAGING!!!", body: "End-to-end encrypted messages and calls. Free. No ads. Requires a phone number.", cta: "Get Signal" },
+    { id: "torbrowser", href: "https://www.torproject.org/download/", head: "BROWSE WITHOUT LEAVING A TRAIL!!!", body: "Routes traffic through relays. Use it for privacy. Not a magic invisibility cloak.", cta: "Download Tor Browser" },
+    { id: "keepassxc", href: "https://keepassxc.org/", head: "PASSWORDS IN ONE FILE!!!", body: "Offline password manager. Encrypted database. You remember one password.", cta: "Download KeePassXC" },
+    { id: "compostclub", head: "JOIN THE COMPOST CLUB!!!", body: "Turn kitchen scraps into soil. No meetings. No dues. Mostly waiting.", cta: "Start pile" },
+    { id: "rotscanner", head: "SCAN YOUR FOOD FOR ROT!!!", body: "Point the device at a vegetable. It says soon. Batteries not included.", cta: "Scan produce" },
+    { id: "sporecard", head: "EARN SPORES FOR EVERY CLICK!!!", body: "Click the banner. Receive imaginary spores. Redeem never.", cta: "Click now" },
+    { id: "moldmail", head: "FREE MOLD SAMPLES!!!", body: "Delivered by air to a wall near you. No address needed.", cta: "Claim sample" },
+    { id: "decomposr", head: "DECOMPOSE FASTER!!!", body: "A desktop widget that reminds you everything ends. Runs on an old computer.", cta: "Install widget" },
+    { id: "fungifinder", head: "FUNGI IN YOUR AREA!!!", body: "A directory of nearby mushrooms. Identification not guaranteed. Do not eat.", cta: "Search nearby" },
+    { id: "screenslime", head: "YOUR SCREEN HAS SLIME!!!", body: "Clean it with this one weird cloth. Or do not. It grows back.", cta: "Wipe screen" },
+    { id: "mycelnet", head: "MYCELIAL NETWORKING!!!", body: "Connect your roots to other roots. Bandwidth limited by soil moisture.", cta: "Connect" },
+    { id: "rotclock", head: "IS IT ROT YET???", body: "A clock that only shows decay stages. Time is approximate.", cta: "Check time" },
+    { id: "sporebait", head: "SPORES LOVE THIS ONE TRICK!!!", body: "A moist surface. That is the trick. Place it outside.", cta: "Try trick" },
+    { id: "compostbin", head: "UNLIMITED COMPOST CAPACITY!!!", body: "A bin. It fills up. You turn it. Eventually soil.", cta: "Order bin" },
+    { id: "moldweek", head: "GROW MOLD IN 7 DAYS!!!", body: "Leave bread in a warm room. Results may vary. Do not breathe deeply.", cta: "Start growing" },
+    { id: "leafrake", head: "DECOMPRESS YOUR LEAVES!!!", body: "A rake for the digital age. Drag leaves into a pile. No progress bar.", cta: "Rake leaves" },
+    { id: "slugbandwidth", head: "SLUGS ARE USING YOUR BANDWIDTH!!!", body: "They move slowly. They eat your garden. There is no fix.", cta: "Learn more" },
+    { id: "rotplaylist", head: "ROT YOUR PLAYLIST!!!", body: "Adds crackle, hiss, and the sound of a damp basement. Free trial ends when it dries.", cta: "Rot playlist" },
+    { id: "fungussurvey", head: "TAKE THE 3-QUESTION FUNGUS SURVEY!!!", body: "Question 1: Is it damp? Question 2: Is it dark? Question 3: Is it already growing?", cta: "Take survey" },
+    { id: "sporecount", head: "SPORE COUNT: HIGH!!!", body: "Today's outdoor spore count is high. This banner updates never.", cta: "View count" },
+    { id: "compostcam", head: "WATCH COMPOST LIVE!!!", body: "A 24/7 stream of a pile. Nothing happens slowly. Buffering is natural.", cta: "Watch pile" },
+    { id: "deadwood", head: "DEAD WOOD WANTED!!!", body: "Bring us fallen branches. We will return them as soil. No cash value.", cta: "Drop off wood" },
+    { id: "mushroomring", head: "MUSHROOM RING WEBRING!!!", body: "Join a circle of sites about rot. No banner exchange. No fees. No escape.", cta: "Join ring" }
   ];
   M.adsOn = function () { return !store.get('ads.off', false); };
   M.adHref = function (ad) {
@@ -352,7 +393,7 @@
     ['notebook', 'Notebook'], ['likes', 'Things I like'], ['ring', 'The mycelial ring'], ['law', 'Hypha, Hypha & Rot'],
     ['anuc', 'Anuc appreciation page'], ['zygospore', 'Zygospore'], ['semiotic', 'Semiotic index of religious signs'],
     ['genogram', 'Genogram builder'], ['natal', 'Birth chart with error bars'], ['shame', 'Beat Up the Assistant 2'],
-    ['idiot', 'you are an idiot']
+    ['aquarium', 'Aquarium of small drifting things'], ['debug', 'debug (do not open)'], ['idiot', 'you are an idiot']
   ];
   M.renderBar = function () {
     var bar = document.getElementById('bar');

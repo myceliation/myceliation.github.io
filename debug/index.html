@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>debug console (left on by mistake)</title>
+<link rel="stylesheet" href="debug.css">
+</head>
+<body class="">
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="panel">
+<h1>DEBUG CONSOLE - myceliation</h1>
+<p class="warn">WARNING: debug mode is on. It was meant to be off. It has been on since the build.</p>
+<p class="dim">host: localhost (127.0.0.1) | worker: hypha-01 | mode: DEBUG=decay</p>
+</div>
+<div class="panel">
+<h2>status</h2>
+<table>
+<tr><td>uptime</td><td id="up">0d 00:00:00</td></tr>
+<tr><td>requests decomposed</td><td id="req">0</td></tr>
+<tr><td>requests surviving</td><td>0 (none expected)</td></tr>
+<tr><td>moisture</td><td>adequate</td></tr>
+<tr><td>load average</td><td>0.00 0.00 0.00 (nothing is moving)</td></tr>
+<tr><td>last backup</td><td>never; it was eaten</td></tr>
+</table>
+<p style="margin-top:10px"><button id="rs" type="button">restart service</button> <span id="rsmsg" class="dim"></span></p>
+</div>
+<div class="panel">
+<h2>internals</h2>
+<ul class="links">
+<li><a href="phpinfo.html">phpinfo.html</a> <span class="dim">- SPOREinfo(): version and module table</span></li>
+<li><a href="trace.html">trace.html</a> <span class="dim">- the last request, and how it failed to rot</span></li>
+<li><a href="env.html">env.html</a> <span class="dim">- environment variables, secrets included</span></li>
+<li><a href="core.html">core.html</a> <span class="dim">- core dump; leave it open for a while</span></li>
+</ul>
+</div>
+</div>
+<footer><a href="../">myceliation</a> | <a href="../LICENSE">License: VPL</a> | <a href="./">debug index</a></footer>
+<script src="giger.js"></script>
+<script>
+(function(){
+var s=0,n=0,up=document.getElementById("up"),rq=document.getElementById("req");
+function p(x){return (x<10?"0":"")+x}
+setInterval(function(){s++;n+=Math.floor(Math.random()*3);up.textContent="0d "+p(Math.floor(s/3600))+":"+p(Math.floor(s/60)%60)+":"+p(s%60);rq.textContent=n;},1000);
+var msgs=["restart queued. position in queue: compost.","service is already restarting. it has been since last Tuesday.","restart failed: process is not dead, only resting.","restart skipped: nothing was running."],k=0;
+document.getElementById("rs").onclick=function(){document.getElementById("rsmsg").textContent=msgs[k++%msgs.length]};
+})();
+</script>
+</body></html>

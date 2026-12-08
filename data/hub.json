@@ -6,7 +6,7 @@
     "tagline": "A central index of maps, archives, tools and writing. Everything here feeds on something older.",
     "about": "myceliation is a set of small public websites, databases and tools. Most of them document things that are overlooked, discarded, closed, out of copyright or otherwise left behind: abandoned places, wild food, old images, DIY shows and texts that no longer have an owner. This page is the index. It holds the same list in several views, so the list can be read as a directory, an encyclopedia article, a desktop, a classified section, a terminal, a network, a feed or a personal homepage.",
     "contact": {
-      "text": "Email fungicidality@proton.me, or find christothecium on X and xiaojunswonderfulnews on Instagram.",
+      "text": "Email fungicidality@proton.me. Longer writing is on Substack (@myceliation).",
       "email": "fungicidality@proton.me",
       "note": "If you know of a place, a source, a dead link, a better dataset or a site that belongs in the ring, send it."
     },
@@ -707,30 +707,6 @@
       "handle": "@myceliation"
     },
     {
-      "title": "X",
-      "url": "https://x.com/christothecium",
-      "handle": "@christothecium",
-      "blurb": "Short writing."
-    },
-    {
-      "title": "X",
-      "url": "https://x.com/heilotia",
-      "handle": "@heilotia",
-      "blurb": "More short writing."
-    },
-    {
-      "title": "X",
-      "url": "https://x.com/theunderfungus",
-      "handle": "@theunderfungus",
-      "blurb": "Underground."
-    },
-    {
-      "title": "Instagram",
-      "url": "https://www.instagram.com/xiaojunswonderfulnews/",
-      "handle": "@xiaojunswonderfulnews",
-      "blurb": "Wonderful news."
-    },
-    {
       "title": "GitHub",
       "url": "https://github.com/myceliation",
       "handle": "myceliation",
@@ -1150,6 +1126,111 @@
       "date": "2026-04",
       "work": "ethno",
       "text": "Ethno began as chained iNaturalist searches for entheogens. It did not stay that small."
+    },
+    {
+      "date": "2026-01",
+      "work": "myceliation",
+      "text": "A thesis was started arguing that fungi invented algae to eat the sun, lichen to reach land, then moss and ferns; spores chased their partners into guts, and mammals carried angiosperms through glaciations."
+    },
+    {
+      "date": "2026-01",
+      "work": "myceliation",
+      "text": "A thesis was started mapping every mystical property of a soul onto a property of genes: tarnish, ancestry, and inheritance through contact."
+    },
+    {
+      "date": "2026-01",
+      "work": "myceliation",
+      "text": "An essay was started on how a firm protects one showcase species or reserve to buy room to harm others, through fronts, captured nonprofits and tax structures."
+    },
+    {
+      "date": "2025-10",
+      "work": "myceliation",
+      "text": "A hardware idea was started for machines driven by fungal electrical signals, read through an oscilloscope into stable output."
+    },
+    {
+      "date": "2025-10",
+      "work": "myceliation",
+      "text": "A product idea was started for a model train with pet cats, livestreamed and paid for by animal-care grants."
+    },
+    {
+      "date": "2025-10",
+      "work": "myceliation",
+      "text": "A video idea was started for two experts, or AI versions of historical figures, to debate an idea they disagree on."
+    },
+    {
+      "date": "2025-09",
+      "work": "myceliation",
+      "text": "A thesis was started on what level of an ecosystem decides which young die and whether that decision is headless, read against the state's monopoly on violence during a debt crisis."
+    },
+    {
+      "date": "2025-09",
+      "work": "myceliation",
+      "text": "A piece of writing was started rereading Twilight as a class fantasy and asking what it would be with a poor protagonist."
+    },
+    {
+      "date": "2025-08",
+      "work": "myceliation",
+      "text": "A film idea was started in which a fungal infection spreads through a theater and dies anywhere it is not warm outside."
+    },
+    {
+      "date": "2025-05",
+      "work": "myceliation",
+      "text": "A product idea was started for plush toys of obscure animals and objects from space and deep time."
+    },
+    {
+      "date": "2025-05",
+      "work": "myceliation",
+      "text": "A product idea was started around rhododendron mad honey, a walnut plantation and a yaupon holly plantation."
+    },
+    {
+      "date": "2025-05",
+      "work": "myceliation",
+      "text": "A product idea was started for hard drives preloaded with open-source AI, RAID6 servers and solar-run looping film displays, sold cheap to off-grid homes."
+    },
+    {
+      "date": "2025-05",
+      "work": "myceliation",
+      "text": "A product idea was started for custom binding of downloaded PDFs, sold in bulk."
+    },
+    {
+      "date": "2025-05",
+      "work": "myceliation",
+      "text": "A thesis was started on a computer operating system that works like a forest."
+    },
+    {
+      "date": "2025-03",
+      "work": "myceliation",
+      "text": "A thesis was started on a leader succession cycle: consolidators of power, then civil engineers, then an inspirational visionary, then a grounded leader, then a strong peacemaker or a chaotic populist."
+    },
+    {
+      "date": "2025-02",
+      "work": "myceliation",
+      "text": "A thesis was started on a person held together by a lattice of contradictions, with a structure that turns brittle if it becomes too crystalline or fibrous."
+    },
+    {
+      "date": "2025-02",
+      "work": "myceliation",
+      "text": "Raw chapter material was written on slime as the micro-internalization of suffering, myceliation as techonomic teleoplexy, and all life as mimesis toward the mycelial form."
+    },
+    {
+      "date": "2025-02",
+      "work": "myceliation",
+      "text": "A piece of writing was started on Socratic irony toward oneself, toward others and toward the world."
+    },
+    {
+      "date": "2024-05",
+      "work": "myceliation",
+      "text": "A craft project was started around northern bayberry for bay leaves and wax candles."
+    },
+    {
+      "date": "2024",
+      "work": "myceliation",
+      "text": "A dataset of about 250 plantings was built, recording family, sun, water, days to maturity, germination, sowing dates, spacing, pollinators, companions and food-forest layer."
+    },
+    {
+      "date": "2023-08",
+      "work": "myceliation",
+      "text": "A thesis was started on fringe movements as eddies where ideas pile up and inbreed, forming either two stable opposing circulations or one hegemony, with horseshoe overlaps of the far left and far right as gathering places for high-energy actors."
     }
   ],
   "fortunes": [

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium of small drifting things</title>
+<meta name="description" content="A small aquarium of plankton and siphonophores, drawn by code in pixels and arranged like a plate from Haeckel's Kunstformen der Natur.">
+<meta name="theme-color" content="#efe6d0">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="aquarium.css">
+</head>
+<body>
+<header>
+<p class="back"><a href="../">myceliation</a></p>
+<h1>Aquarium of small drifting things</h1>
+<p class="lede">Radiolarians, diatoms, medusae, siphonophores and copepods, drawn by code from a random seed, so every visit is different. The layout copies the plates in Ernst Haeckel's <i>Kunstformen der Natur</i> (1899-1904), whose originals are in the public domain. The drawings here are new. Click or tap a specimen to pin it and read its card.</p>
+</header>
+
+<main>
+<div class="controls">
+<button type="button" id="mode" aria-pressed="false">Plate view</button>
+<button type="button" id="fresh">New specimens</button>
+<span id="seedinfo" class="seedinfo"></span>
+</div>
+
+<div id="wrap">
+<canvas id="tank" width="300" height="200" role="img" aria-label="An aquarium of drifting plankton: radiolarians, diatoms, jellyfish, siphonophores and copepods. Use the numbered figure buttons below the picture to read about each one."></canvas>
+</div>
+
+<aside id="card" hidden aria-live="polite"></aside>
+
+<section aria-labelledby="figh">
+<h2 id="figh">Figures</h2>
+<p class="small">The same specimens as buttons, for keyboards and screen readers.</p>
+<ol id="figs" class="figs"></ol>
+</section>
+
+<noscript><p>This page needs JavaScript to draw the aquarium.</p></noscript>
+</main>
+
+<footer>
+<p>License: <a href="../LICENSE">Viral Public License (VPL)</a></p>
+</footer>
+<script src="aquarium.js"></script>
+</body>
+</html>

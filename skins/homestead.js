@@ -41,6 +41,8 @@ MYC.register('homestead', {
       '<li><a href="#ring">Webrings</a></li><li><a href="#gb">Guestbook</a></li><li><a href="#mail">E-Mail Me</a></li></ul></div>' +
       '<div class="box center"><h3>Hit Counter</h3><div class="odo">' + digits + '</div><small>You are visitor #' + hits + ' to this page!! (this counter only counts YOU, so i am not spying on you)</small></div>' +
       '<div class="box center"><h3>MIDI Jukebox</h3>' + JUKEBOX.widget({ playLabel: '▶ play MIDI', inst: 'bagpipe' }) + '<small>all songs are public domain!! pick the bagpipe, trust me</small></div>' +
+      '<div class="box center skybox"><h3>My Sky Booklet</h3><p><small>Things fly across the stars behind this page!! Click them when they go over empty sky and they go in my booklet.</small></p><p class="sk-n">loading the sky...</p><div class="sk-track"><div class="sk-bar"></div></div><p><button type="button" class="midi sk-open" disabled>Open my booklet</button><br><a href="#" class="sk-reset"><small>Reset my booklet</small></a></p></div>' +
+      '<div class="box center"><h3>Send a kiss</h3><button type="button" class="midi kiss-btn">Send a kiss</button><br><small>they float up and you can drag them anywhere!!</small></div>' +
       '<div class="box center"><h3>Awards</h3><div class="award">★ Site of the Day ★<br><small>awarded by myself<br>' + e(M.date(H.site.updated)) + '</small></div>' +
       '<div class="award">☠ Cool Site of the Decay ☠</div></div>' +
       '<div class="box center"><h3>My Pets</h3>' + M.gifPick(['frog', 'insect', 'computer'], 3).map(function (g) { return M.gifImg(g, 'agif', 80); }).join('<br>') + '<br><small>they are free!! ' + M.gifCredit() + '</small></div>' +
@@ -86,44 +88,230 @@ MYC.register('homestead', {
     M.timers.push(setInterval(banners, 7000));
 
     JUKEBOX.wire(app.querySelector('.jukebox'), function () { M.egg('midi'); });
-    var stopSky = comets();
-    this._ctx = function () { JUKEBOX.stop(); stopSky(); };
+    var stopSky = sky();
+    var stopKiss = kisses();
+    this._ctx = function () { JUKEBOX.stop(); stopSky(); stopKiss(); };
 
-    /* Pixel comets that cross the starfield behind the page boxes, drawn at one third of
-       screen resolution and scaled up without smoothing. */
-    function comets() {
-      var cv = document.createElement('canvas'), S = 3, raf = 0, list = [], next = 0, gone = false;
-      cv.id = 'comets'; cv.setAttribute('aria-hidden', 'true');
-      cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated';
-      document.body.appendChild(cv);
-      var g = cv.getContext('2d');
+    /* ---------- the sky booklet ---------- */
+    function sky() {
+      var S = 4, gone = false, raf = 0, list = [], parts = [], next = 0, last = 0, album = null, cv, g, SK = null;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var IGNORE = '.box, a, button, input, select, textarea, label, summary, nav, p, h1, h2, h3, pre, li, .mq, .uc, #bar, .agif, .kiss, .skyalb, .bn468, .jukebox, [data-view]';
+      var nEl = app.querySelector('.sk-n'), barEl = app.querySelector('.sk-bar'), openBtn = app.querySelector('.sk-open');
+      function book() { var b = M.store.get('sky', {}); return b && typeof b === 'object' ? b : {}; }
+      function count() { var b = book(), n = 0; SK.K.forEach(function (k) { if (b[k.id] && b[k.id].n) n++; }); return n; }
+      function stamp() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+      function showDate(iso) { var p = String(iso).split('-'); return p.length === 3 ? p[1] + '/' + p[2] + '/' + p[0].slice(2) : iso; }
+      function refresh() {
+        if (!SK) return;
+        var n = count(), N = SK.K.length;
+        if (nEl) nEl.textContent = n + ' of ' + N;
+        if (barEl) barEl.style.width = Math.round(100 * n / N) + '%';
+        if (openBtn) openBtn.disabled = false;
+      }
+      function ensure(cb) {
+        if (window.MYCSKY) { SK = window.MYCSKY; return cb(); }
+        var sc = document.createElement('script'); sc.src = 'assets/sky.js'; sc.id = 'sky-js';
+        sc.onload = function () { if (gone) return; SK = window.MYCSKY; cb(); };
+        sc.onerror = function () { if (nEl) nEl.textContent = 'the sky is cloudy today (file missing)'; };
+        document.head.appendChild(sc);
+      }
+
+      function start() {
+        cv = document.createElement('canvas');
+        cv.id = 'comets'; cv.setAttribute('aria-hidden', 'true');
+        cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated';
+        document.body.appendChild(cv);
+        g = cv.getContext('2d');
+        size(); addEventListener('resize', size);
+        document.addEventListener('pointerdown', onDown);
+        document.addEventListener('keydown', onKey);
+        if (openBtn) openBtn.addEventListener('click', openAlbum);
+        var rs = app.querySelector('.sk-reset'); if (rs) rs.addEventListener('click', function (ev) { ev.preventDefault(); reset(); });
+        refresh();
+        next = 1200;
+        raf = requestAnimationFrame(frame);
+      }
       function size() { cv.width = Math.ceil(innerWidth / S); cv.height = Math.ceil(innerHeight / S); }
-      size(); addEventListener('resize', size);
-      var HEAD = ['#ffffff', '#fff6c0', '#c8f0ff', '#ffd0f0'];
-      function spawn() {
-        var w = cv.width, h = cv.height, fromLeft = Math.random() < .5, sp = .6 + Math.random() * 1.2;
-        list.push({ x: fromLeft ? -5 : w + 5, y: Math.random() * h * .5, vx: (fromLeft ? 1 : -1) * sp, vy: sp * (.25 + Math.random() * .45),
-          len: 10 + Math.floor(Math.random() * 18), c: M.pick(HEAD), big: Math.random() < .3 });
+
+      function spawn(k) {
+        k = k || SK.pick();
+        var w = cv.width, h = cv.height, o;
+        if (reduce) {
+          o = { k: k, x: 10 + Math.random() * (w - 20), y: 8 + Math.random() * h * .55, ux: Math.random() < .5 ? 1 : -1, uy: .2, vx: 0, vy: 0, age: 0, life: 6500, base: 0, ph: 0 };
+        } else {
+          var fromLeft = Math.random() < .5, sp = k.sp[0] + Math.random() * (k.sp[1] - k.sp[0]), dir = fromLeft ? 1 : -1;
+          var vy = sp * k.vy * (Math.random() < .2 ? -.5 : 1);
+          var y0 = k.g === 'meteor' ? Math.random() * h * .3 : 6 + Math.random() * h * .5;
+          var len = Math.sqrt(sp * sp + vy * vy);
+          o = { k: k, x: fromLeft ? -k.wd - 4 : w + k.wd + 4, y: y0, vx: dir * sp, vy: vy, ux: dir * sp / len, uy: vy / len, age: 0, life: 0, base: y0, ph: Math.random() * 6 };
+        }
+        list.push(o);
+        return o;
+      }
+      function burst(o) {
+        var cols = SK.colours(o.k), n = 26 + o.k.wd * 2;
+        for (var i = 0; i < n; i++) {
+          var a = Math.random() * 6.283, v = .4 + Math.random() * 1.6;
+          parts.push({ x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .2, life: 28 + Math.random() * 26, c: cols[i % cols.length] });
+        }
       }
       function frame(t) {
         if (gone) return;
-        if (t > next) { spawn(); next = t + 3500 + Math.random() * 6000; }
+        var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
+        if (t > next && list.length < 3) { spawn(); next = t + (reduce ? 7000 : 4500) + Math.random() * 6500; }
         g.clearRect(0, 0, cv.width, cv.height);
-        list = list.filter(function (c) {
-          c.x += c.vx; c.y += c.vy;
-          for (var i = c.len; i > 0; i--) {
-            /* ordered dither: the tail thins out towards its end */
-            if ((i * 7) % 10 >= 10 - 10 * (1 - i / c.len)) continue;
-            g.fillStyle = i < 3 ? c.c : (i < c.len / 2 ? '#8fb8ff' : '#4a5a9a');
-            g.fillRect(Math.round(c.x - c.vx * i), Math.round(c.y - c.vy * i), 1, 1);
+        list = list.filter(function (o) {
+          var alpha = 1;
+          if (reduce) {
+            o.age += dt * 16.7; alpha = Math.min(1, o.age / 900, (o.life - o.age) / 900);
+            if (o.age > o.life) return false;
+          } else {
+            o.x += o.vx * dt; o.base += o.vy * dt;
+            o.y = o.base + (o.k.wob ? Math.sin(t / 420 + o.ph) * o.k.wob : 0);
+            if (o.k.wob) { o.uy = o.vy / Math.max(.2, Math.abs(o.vx)) * Math.sign(o.vx) * .5; }
+            if (o.x < -60 || o.x > cv.width + 60 || o.y > cv.height + 40 || o.y < -40) return false;
           }
-          g.fillStyle = c.c; g.fillRect(Math.round(c.x), Math.round(c.y), c.big ? 2 : 1, c.big ? 2 : 1);
-          return c.x > -40 && c.x < cv.width + 40 && c.y < cv.height + 40;
+          SK.drawKind(g, o.k, o.x, o.y, reduce ? 1 : o.ux, reduce ? .2 : o.uy, t, { alpha: alpha });
+          return true;
+        });
+        parts = parts.filter(function (p) {
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .03 * dt; p.life -= dt;
+          g.globalAlpha = Math.max(0, Math.min(1, p.life / 20)); g.fillStyle = p.c;
+          g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); g.globalAlpha = 1;
+          return p.life > 0;
         });
         raf = requestAnimationFrame(frame);
       }
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(frame);
-      return function () { gone = true; cancelAnimationFrame(raf); removeEventListener('resize', size); cv.remove(); };
+
+      function onDown(ev) {
+        if (gone || !SK || (ev.button && ev.button > 0)) return;
+        var tg = ev.target;
+        if (tg && tg.closest && tg.closest(IGNORE)) return;
+        var cx = ev.clientX / S, cy = ev.clientY / S;
+        for (var i = list.length - 1; i >= 0; i--) {
+          var o = list[i], rx = Math.max(o.k.wd / 2 + 3, 6), ry = Math.max(o.k.h / 2 + 3, 6);
+          if (Math.abs(cx - o.x) <= rx + 2 && Math.abs(cy - o.y) <= ry + 2) { list.splice(i, 1); catchIt(o); return; }
+        }
+      }
+      function catchIt(o) {
+        burst(o);
+        var b = book(), e = b[o.k.id], fresh = !(e && e.n);
+        b[o.k.id] = { n: (e && e.n || 0) + 1, d: e && e.d || stamp() };
+        M.store.set('sky', b);
+        refresh();
+        M.toast(fresh ? 'You caught the ' + o.k.n + '!! NEW in your booklet (' + count() + ' of ' + SK.K.length + ').' : 'Caught another ' + o.k.n + '. You have seen ' + b[o.k.id].n + '.', 3500);
+        if (album) buildAlbum();
+      }
+
+      /* the album */
+      function openAlbum() {
+        if (!SK || album) return;
+        album = document.createElement('div');
+        album.className = 'box skyalb'; album.setAttribute('role', 'dialog'); album.setAttribute('aria-label', 'My Sky Booklet');
+        document.body.appendChild(album);
+        buildAlbum();
+        var cl = album.querySelector('.sk-close'); if (cl) cl.focus();
+      }
+      function closeAlbum() { if (album) { album.remove(); album = null; if (openBtn) openBtn.focus(); } }
+      function onKey(ev) { if (ev.key === 'Escape' && album) closeAlbum(); }
+      function buildAlbum() {
+        var b = book(), keepScroll = album.scrollTop;
+        album.innerHTML = '<h2>✧ My Sky Booklet ✧</h2><p class="center">You have found <b>' + count() + ' of ' + SK.K.length + '</b> things in the sky!! ' +
+          '<button type="button" class="sk-close">Close the booklet</button> <a href="#" class="sk-reset2">Reset my booklet</a></p><div class="skygrid"></div>';
+        var grid = album.querySelector('.skygrid');
+        SK.K.forEach(function (k) {
+          var e = b[k.id], got = !!(e && e.n), d = document.createElement('div');
+          d.className = 'slot' + (got ? ' got' : '');
+          d.innerHTML = '<div class="no">No. ' + String(k.no).padStart(2, '0') + (got ? ' · ' + SK.rarName(k) : '') + '</div><div class="pv"></div>' +
+            '<div class="nm">' + M.esc(got ? k.n : '???') + '</div>' +
+            (got ? '<div class="seen">first seen ' + M.esc(showDate(e.d)) + ' · seen ' + e.n + ' time' + (e.n > 1 ? 's' : '') + '</div><ul>' + k.f.map(function (x) { return '<li>' + M.esc(x) + '</li>'; }).join('') + '</ul>'
+              : '<div class="seen">not seen yet</div>');
+          d.querySelector('.pv').appendChild(SK.preview(k, got));
+          grid.appendChild(d);
+        });
+        album.querySelector('.sk-close').addEventListener('click', closeAlbum);
+        album.querySelector('.sk-reset2').addEventListener('click', function (ev) { ev.preventDefault(); reset(); });
+        album.scrollTop = keepScroll;
+      }
+      function reset() {
+        if (!confirm('Really throw away everything in My Sky Booklet? You will have to catch them all again!!')) return;
+        M.store.set('sky', {}); refresh(); if (album) buildAlbum();
+      }
+
+      ensure(start);
+      /* test hook: lets a tester make a particular object appear on purpose */
+      window.__skyForce = function (id, px, py) {
+        if (!SK || !cv) return null;
+        var o = spawn(SK.by[id]); list.length = 0; list.push(o);
+        if (px != null) { o.x = px / S; o.y = py / S; o.base = o.y; o.vx = 0; o.vy = 0; }
+        return { x: o.x * S, y: o.y * S };
+      };
+      return function () {
+        gone = true; cancelAnimationFrame(raf);
+        removeEventListener('resize', size);
+        document.removeEventListener('pointerdown', onDown);
+        document.removeEventListener('keydown', onKey);
+        closeAlbum(); if (cv) cv.remove();
+        delete window.__skyForce;
+        var sj = document.getElementById('sky-js'); if (sj && !window.MYCSKY) sj.remove();
+      };
+    }
+
+    /* ---------- kisses ---------- */
+    function kisses() {
+      var CAP = 30, gone = false, els = [], btn = app.querySelector('.kiss-btn'), n = 0;
+      var PAL = { r: '#e8203a', R: '#a00f26', p: '#ff7bb5', P: '#c43c82', w: '#ffffff', v: '#b27bff', V: '#6a3fb8' };
+      var ART = [
+        ['..rr...rr..', '.rrrr.rrrr.', 'rwrrrrrrrrr', 'rrrrrrrrrrr', '.rrrrrrrrr.', '..rrrrrrr..', '...rrrrr...', '....rrr....', '.....r.....'].map(function (r) { return r.replace(/^(.)/, '$1'); }),
+        ['..pp...pp..', '.pwpp.pppp.', 'ppwpppppppp', 'pppppppppPP', '.pppppppPP.', '..pppppPP..', '...pppPP...', '....pPP....', '.....P.....'],
+        ['..vv...vv..', '.vwvv.vvvv.', 'vvwvvvvvvvv', 'vvvvvvvvvVV', '.vvvvvvvVV.', '..vvvvvVV..', '...vvvVV...', '....vVV....', '.....V.....'],
+        /* lips */
+        ['.rrr...rrr.', 'rrrrrrrrrrr', 'RRRRRRRRRRR', 'rrrrrrrrrrr', '.rrrrrrrrr.', '...rrrrr...']
+      ];
+      function url(a) {
+        var c = document.createElement('canvas'), x = c.getContext('2d'), Z = 4;
+        c.width = a[0].length * Z; c.height = a.length * Z;
+        a.forEach(function (row, y) { row.split('').forEach(function (ch, i) { if (ch !== '.') { x.fillStyle = PAL[ch]; x.fillRect(i * Z, y * Z, Z, Z); } }); });
+        return c.toDataURL('image/png');
+      }
+      var URLS = ART.map(url);
+      function drag(el) {
+        var d = null;
+        el.addEventListener('pointerdown', function (ev) {
+          if (ev.button > 0) return;
+          ev.preventDefault();
+          var r = el.getBoundingClientRect();
+          el.style.transition = 'none';
+          el.style.left = (r.left + scrollX) + 'px'; el.style.top = (r.top + scrollY) + 'px';
+          d = { dx: ev.clientX - r.left, dy: ev.clientY - r.top };
+          try { el.setPointerCapture(ev.pointerId); } catch (x) {} el.classList.add('held');
+        });
+        el.addEventListener('pointermove', function (ev) {
+          if (!d) return;
+          el.style.left = (ev.clientX + scrollX - d.dx) + 'px'; el.style.top = (ev.clientY + scrollY - d.dy) + 'px';
+        });
+        function up() { d = null; el.classList.remove('held'); }
+        el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      }
+      function send() {
+        if (gone || !btn) return;
+        while (els.length >= CAP) els.shift().remove();
+        var r = btn.getBoundingClientRect(), el = document.createElement('img'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.className = 'kiss'; el.alt = 'a kiss'; el.draggable = false; el.src = URLS[n++ % URLS.length];
+        el.width = el.src ? 44 : 44;
+        var x0 = r.left + scrollX + r.width / 2 - 22 + (Math.random() - .5) * 40, y0 = r.top + scrollY - 10;
+        el.style.left = x0 + 'px'; el.style.top = y0 + 'px';
+        document.body.appendChild(el); els.push(el); drag(el);
+        if (reduce) { el.style.top = (y0 - 70) + 'px'; }
+        else requestAnimationFrame(function () { requestAnimationFrame(function () {
+          if (gone || el.classList.contains('held')) return;
+          el.style.transition = 'top 1.6s cubic-bezier(.2,.7,.3,1), left 1.6s ease-in-out';
+          el.style.top = (y0 - 90 - Math.random() * 90) + 'px'; el.style.left = (x0 + (Math.random() - .5) * 120) + 'px';
+        }); });
+      }
+      if (btn) btn.addEventListener('click', send);
+      return function () { gone = true; if (btn) btn.removeEventListener('click', send); els.forEach(function (e) { e.remove(); }); els = []; };
     }
   },
   destroy: function () { if (this._ctx) this._ctx(); }

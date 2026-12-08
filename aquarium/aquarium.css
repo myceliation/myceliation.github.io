@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+html { background: #efe6d0; }
+body {
+  margin: 0 auto; max-width: 980px; padding: 12px 14px 28px;
+  background: #efe6d0; color: #3a2c20;
+  font: 17px/1.5 Georgia, "Times New Roman", serif;
+}
+a { color: #3e5675; }
+a:focus-visible, button:focus-visible { outline: 3px solid #9c5f5f; outline-offset: 2px; }
+.back { margin: 0 0 6px; font-size: 15px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 8px; font-weight: normal; letter-spacing: 0.02em; border-bottom: 3px double #8a6b4a; padding-bottom: 6px; }
+h2 { font-size: 19px; margin: 18px 0 4px; font-weight: normal; }
+.lede { margin: 0 0 12px; max-width: 46em; }
+.small { font-size: 14px; margin: 0 0 8px; color: #5b4330; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+button {
+  font: inherit; font-size: 16px; color: #3a2c20; background: #e3d6b8;
+  border: 2px solid #5b4330; border-radius: 0; padding: 5px 12px; cursor: pointer; min-height: 38px;
+}
+button:hover { background: #d9ccab; }
+button[aria-pressed="true"] { background: #5b4330; color: #efe6d0; }
+.seedinfo { font-size: 14px; color: #5b4330; }
+#wrap { text-align: center; }
+#tank {
+  display: block; margin: 0 auto; max-width: 100%; height: auto;
+  image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated;
+  border: 3px double #5b4330; background: #0d2a35;
+  touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#card {
+  position: sticky; bottom: 8px; z-index: 5; margin: 10px auto 0; max-width: 560px;
+  background: #f6efdc; border: 2px solid #5b4330; box-shadow: 4px 4px 0 rgba(58,44,32,0.35);
+  padding: 8px 12px 10px;
+}
+#card[hidden] { display: none; }
+#card h2 { margin: 0; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5a3c; }
+#card .latin { margin: 2px 0 0; font-size: 21px; }
+#card .group { margin: 0; font-size: 14px; color: #5b4330; }
+#card p.text { margin: 6px 0 8px; }
+.figs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.figs button { min-width: 44px; padding: 4px 8px; }
+footer { margin-top: 26px; border-top: 1px solid #8a6b4a; padding-top: 8px; font-size: 14px; }
+footer p { margin: 0; }
+@media (max-width: 520px) {
+  body { font-size: 16px; padding: 10px 10px 24px; }
+  h1 { font-size: 23px; }
+}

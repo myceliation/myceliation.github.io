@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>core dump</title>
+<link rel="stylesheet" href="debug.css">
+</head>
+<body class="">
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="panel">
+<h1>core.1 <span class="dim">(dumped, then mulched)</span></h1>
+<p class="dim">Hex viewer. Leave it open. Something is reading it back, and something else is growing on it.</p>
+<p><button id="sw" type="button">sweep</button> <span id="st" class="dim"></span></p>
+</div>
+<div class="panel"><div id="hx" class="hex" role="img" aria-label="hex dump slowly spelling sentences, then overgrown"></div></div>
+</div>
+<footer><a href="../">myceliation</a> | <a href="../LICENSE">License: VPL</a> | <a href="./">debug index</a></footer>
+<script src="giger.js"></script>
+<script>
+(function(){
+var TEXT="THE SERVER DID NOT CRASH. IT BECAME SOIL.   NO DATA WAS LOST, ONLY RELOCATED INTO MUSHROOMS.   PLEASE DO NOT FILE A BUG. THE BUG IS ALSO FUNGUS.   ";
+var N=288,bytes=[],shown=[],grown=[],i,rev=0,gr=0;
+for(i=0;i<N;i++){bytes.push(i<TEXT.length?TEXT.charCodeAt(i):0);shown.push(false);grown.push(0)}
+var G="#%&@*~;:+x";
+var el=document.getElementById("hx"),st=document.getElementById("st");
+function bpr(){return window.innerWidth<560?8:16}
+function hex(n){return (n<16?"0":"")+n.toString(16)}
+function render(){
+var w=bpr(),out="";
+for(var r=0;r<N/w;r++){var h="",a="";
+for(var c=0;c<w;c++){var k=r*w+c,b=bytes[k],ch;
+if(grown[k]){ch=G.charAt(grown[k]%G.length);h+='<span class="g">'+hex(0xa0+grown[k]%16)+"</span> ";a+='<span class="g">'+ch+"</span>"}
+else{h+=(shown[k]?hex(b):"00")+" ";a+=(shown[k]&&b>=32&&b<127)?b==60?"&lt;":b==38?"&amp;":String.fromCharCode(b):"."}}
+out+=("0000"+(r*w).toString(16)).slice(-4)+"  "+h+" "+a+"\n"}
+el.innerHTML=out}
+function tick(){
+if(rev<TEXT.length){shown[rev]=true;rev++}
+else if(gr<N){var k=-1,tries=0;
+while(tries++<200){var q=Math.floor(Math.random()*N);if(grown[q])continue;
+if(gr==0){k=q;break}
+var nb=[q-1,q+1,q-8,q+8,q-16,q+16],near=false;
+for(var j=0;j<6;j++)if(nb[j]>=0&&nb[j]<N&&grown[nb[j]])near=true;
+if(near||tries>120){k=q;break}}
+if(k>=0){grown[k]=1+Math.floor(Math.random()*9);gr++}}
+st.textContent=rev<TEXT.length?"reading back: "+rev+"/"+TEXT.length:"overgrown: "+Math.round(gr/N*100)+"%";
+render()}
+document.getElementById("sw").onclick=function(){for(var j=0;j<N;j++)grown[j]=0;gr=0;st.textContent="swept. it will be back."};
+window.addEventListener("resize",render);
+render();setInterval(tick,260);
+})();
+</script>
+</body></html>

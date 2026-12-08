@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>trace: unhandled decomposition</title>
+<link rel="stylesheet" href="debug.css">
+</head>
+<body class="amber">
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="panel">
+<h1>Fatal: Uncaught DecompositionError</h1>
+<p class="warn">The request could not be decomposed. It was too fresh.</p>
+<p class="dim">request: GET /anything HTTP/1.1 from 127.0.0.1 | click a frame for its locals</p>
+</div>
+<div class="panel" id="tr">
+<pre id="top" class="warn"></pre>
+<details><summary>#0 soil.c:42 in break_down(request=0x0)</summary><pre>  locals: request = NULL (nothing left to break down)
+          patience = -1</pre></details>
+<details><summary>#1 hypha.c:118 in spread(node=0x1, direction=SIDEWAYS)</summary><pre>  locals: node = "the only node"
+          direction = SIDEWAYS (always)</pre></details>
+<details><summary>#2 rot.c:7 in wait_for_it(days=Infinity)</summary><pre>  locals: days = Infinity
+          hurry = false</pre></details>
+<details><summary>#3 mildew.c:3 in feel_vaguely_damp()</summary><pre>  locals: (none; mildew keeps no state, only grows)</pre></details>
+<details><summary>#4 log.c:900 in shrug(reason="it was like that when I got here")</summary><pre>  locals: reason = "it was like that when I got here"</pre></details>
+<details><summary>#5 main.c:1 in main(argc=0, argv=[mushroom])</summary><pre>  locals: argc = 0
+          argv[0] = "mushroom"</pre></details>
+<details><summary>#6 {main} thrown at the bottom of the log</summary><pre>  locals: the log itself. It goes down further.</pre></details>
+<p class="dim" style="margin-top:10px">Process finished with exit code 0 (it did not matter what the code was)</p>
+</div>
+</div>
+<footer><a href="../">myceliation</a> | <a href="../LICENSE">License: VPL</a> | <a href="./">debug index</a></footer>
+<script src="giger.js"></script>
+<script>
+(function(){
+var top=document.getElementById("top"),n=0;
+var extra=["Caused by: patience (underflow)","Caused by: a fresh stack trace on top of this one","Caused by: the previous Caused by"];
+setTimeout(function add(){
+top.textContent=(n?top.textContent+"\n":"")+extra[n%extra.length];n++;
+if(n<6)setTimeout(add,9000);
+},9000);
+})();
+</script>
+</body></html>
