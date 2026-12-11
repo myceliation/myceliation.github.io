@@ -97,12 +97,14 @@
   /* ---------- strength per view ----------
      0 nothing, 1 emblem only, 2 light particles, 3 particles, tiled borders and peak effects. */
   var STRENGTH = { plain: 1, gwern: 1, encyclopedia: 1, search: 1, feed: 1, graph: 2, music: 2, films: 2, tube: 2, classifieds: 2, terminal: 2, fruiting: 1, nokia: 1,
-    aero: 3, desktop: 3, homestead: 3 };
+    aero: 3, desktop: 3, homestead: 3, tv: 2 };
   function strength() { var s = M.skins[M.current]; return s && typeof s.holidayStrength === 'number' ? s.holidayStrength : (STRENGTH[M.current] || 1); }
 
   var pref = M.store.get('holiday', null);          /* null: automatic; false: off */
   var pinned = null;                                 /* set by temporal access */
   function current() { if (pref === false) return null; return pinned || activeAt(new Date())[0] || null; }
+  /* the occasion on now (or pinned), never a plain season; null when none or when decorations are off */
+  M.occasionNow = function () { var o = current(); return o && !o.season ? o : null; };
   function refreshFlag() { var o = current(); M.holiday = !!(o && (o.christmas || o.id === 'yule' || o.id === 'newyear')); M.occasion = o; }
   refreshFlag();
 

@@ -286,29 +286,131 @@ MYC.register('desktop', {
       "Why did the fungus get a dial-up account? It wanted to take its time spreading.",
       "What did the mushroom say when the power went out? At least the pop-ups have stopped."
     ];
+    /* Sporzi on occasions: a greeting and a few fungus or decay jokes each, used in place of the normal ones */
+    var ELF_OCC = {
+      newyear: { hi: "Happy New Year! I'm Sporzi. Resolution: grow a little every day.", jokes: [
+        "What is a mushroom's New Year resolution? To spend less time in the shade.",
+        "Why did the fungus stay up until midnight? It wanted to see the year decompose into the next.",
+        "What did the spore say at the stroke of twelve? Here is to a fresh start. Compost the old one.",
+        "What did the mold say to the old calendar? Thanks for the memories. I will take it from here.",
+        "Why does fungus love January? Everything is slowly breaking down, and it is all good."] },
+      lunarnewyear: { hi: "Happy Lunar New Year! I'm Sporzi. Wishing you luck, health and good soil.", jokes: [
+        "What did the mushroom put in its red envelope? A little spore of luck.",
+        "Why was the fungus so lucky this year? It always grows where it is least expected.",
+        "What do lanterns and mushrooms have in common? Both glow in the dark if you are patient.",
+        "What did the spore wish for? A long, slow, wonderful year of growing.",
+        "Why does the mold enjoy a new year? Plenty of fresh bread to try."] },
+      valentine: { hi: "Happy Valentine's Day! I'm Sporzi. I have a soft spot for you.", jokes: [
+        "What did one mushroom say to the other? You are a real fun-guy to be with.",
+        "Why did the fungus fall in love with the log? It was the perfect host.",
+        "What is a fungus's favorite love song? Spore, Sweet Spore.",
+        "What did the mold say on Valentine's Day? I am growing on you.",
+        "Why are mushrooms and decay such a good couple? They really break things down together."] },
+      mardigras: { hi: "Happy Mardi Gras! I'm Sporzi. Beads on, caps up, let the good times grow!", jokes: [
+        "What does a mushroom wear to Mardi Gras? A mask, a cap and a lot of beads of spores.",
+        "Why did the fungus lead the parade? It is great at spreading a good time.",
+        "What do you call a spore with beads? A festive little party-cle.",
+        "What did the mold say to the king cake? I will take a slice. I am a good decomposer.",
+        "Why was the mushroom so good at dancing? It had plenty of cap-ital moves."] },
+      stpatrick: { hi: "Happy St Patrick's Day! I'm Sporzi. Top of the morning, and the bottom of the log!", jokes: [
+        "Why do mushrooms love St Patrick's Day? It is the one day everybody is green with envy.",
+        "What did the fungus find at the end of the rainbow? A damp, mossy spot, which was better than gold.",
+        "What is a mushroom's favorite Irish word? Shamrock-oon, because it grows where the clover does.",
+        "Why was the toadstool lucky? It grew in a ring, and a fairy ring at that.",
+        "What did the mold say to the clover? You are looking green. I mean that kindly."] },
+      easter: { hi: "Happy Easter! I'm Sporzi. Spring has sprung, and so have I.", jokes: [
+        "What do you call a mushroom hiding in the grass? A very egg-celent find.",
+        "Why did the spore hop along? It wanted to spread the joy, bunny style.",
+        "What is a fungus's favorite spring job? Turning the old leaves into good dirt.",
+        "What did the mushroom say to the egg? You have a lovely shell. I have a lovely cap.",
+        "Why does everything grow after the rain? Because we all needed a good soak."] },
+      aprilfools: { hi: "April Fools! I'm Sporzi. Do not worry, nothing is really moldy. Probably.", jokes: [
+        "Why did the mushroom fool everyone? Nobody guessed it was only a cap.",
+        "What did the fungus say on April first? I am not a plant. Fooled you, I never was.",
+        "Why did the toadstool play a trick? It wanted to see who would take the bait. It was a spore sport.",
+        "What did the mold say after the prank? I am sorry, it grows on you.",
+        "What do you call a joke told by a spore? Hard to spot, but it spreads."] },
+      mayday: { hi: "Happy May Day! I'm Sporzi. Flowers in my hair, spores in the air.", jokes: [
+        "Why did the mushroom join the May Day dance? It already had a crown.",
+        "What did the fungus say to the flower? You bloom, I fruit. We are both just showing off.",
+        "Why is spring great for mold? Everything is wet and everyone is growing.",
+        "What does a mushroom say when the sun comes up on May morning? Time to pop up!",
+        "What did the spore bring to the spring party? A little underground gossip."] },
+      midsummer: { hi: "Happy Midsummer! I'm Sporzi. The longest day, and the shadiest shade.", jokes: [
+        "Why did the mushroom love the longest day? More time to grow, less time to wilt.",
+        "What does a fungus wear to the beach? A sun hat, since it has no sunscreen.",
+        "Why was the toadstool glowing at midsummer? It was in a very bright mood.",
+        "What did the mold say to the fireflies? Nice lights. I only glow when I am old wood.",
+        "What did the spore do on a sunny day? It floated off for a holiday."] },
+      july4: { hi: "Happy Fourth of July! I'm Sporzi. Here is to sparklers and good company.", jokes: [
+        "Why did the mushroom love fireworks? Anything that pops up is a friend of mine.",
+        "What did the fungus say about the barbecue? Please save me the scraps. I will make the compost.",
+        "What do you call a mushroom puffball on the Fourth? A natural firework.",
+        "What did the spore say to the sparkler? You burn bright. I take my time.",
+        "Why was the mold at the picnic? It was invited by the potato salad."] },
+      halloween: { hi: "Happy Halloween! I'm Sporzi. This is my favorite time. Everything is decaying beautifully.", jokes: [
+        "What is a mushroom's favorite Halloween treat? Anything with a little spore-ky flavor.",
+        "Why did the fungus go to the haunted house? It felt right at home with the damp and the dark.",
+        "What did the ghost say to the mushroom? You are the only one who is not afraid of decay.",
+        "What do you call a skeleton covered in mold? A very well-preserved fungi-skeleton.",
+        "What is a witch's favorite mushroom? The one that grows in a ring, naturally.",
+        "Why was the pumpkin so happy? A little mold, and now it has character."] },
+      muertos: { hi: "Happy Dia de Muertos! I'm Sporzi. We remember those who came before, and let the old leaves feed the new.", jokes: [
+        "What does a fungus know that we sometimes forget? Everything that ends becomes soil for something beautiful.",
+        "Why do marigolds and mushrooms get along? Both brighten the path for those coming home.",
+        "What did the mushroom say about remembering? Nothing is truly gone. It goes into the earth and comes back up.",
+        "What did the spore say at the ofrenda? Thank you for the memories, and thank you for the snacks.",
+        "Why is decay not sad? Because it is how the world says, come back again."] },
+      diwali: { hi: "Happy Diwali! I'm Sporzi. Light a lamp and let the dark corners glow.", jokes: [
+        "What did the mushroom say about the diya? A little light is welcome, even for someone who likes the dark.",
+        "Why do fungi love Diwali? They love anywhere light overcomes the dark, even in a forest.",
+        "What do lamps and mushrooms have in common? They both light up the night, one with oil and one with luck.",
+        "What did the spore say to the rangoli? Lovely pattern. I mostly make circles.",
+        "Why was the fungus polite at the feast? It brought spore-ts of joy for everyone."] },
+      thanksgiving: { hi: "Happy Thanksgiving! I'm Sporzi. I am thankful for logs, leaves and you.", jokes: [
+        "What is a mushroom thankful for? Fallen leaves, damp weather and good friends.",
+        "Why did the fungus bring a side dish? It heard the stuffing needed a little fun-guy.",
+        "What did the mold say about the leftover pie? That is the best news I have had all week.",
+        "What did the spore say at the table? Pass the gravy. I am decomposing over here.",
+        "Why did the toadstool say grace? It wanted to thank the forest for being so soft."] },
+      hanukkah: { hi: "Happy Hanukkah! I'm Sporzi. Wishing you eight bright nights.", jokes: [
+        "What did the mushroom say about the candles? Eight nights of light, and I only need one dark log.",
+        "Why did the fungus bring a dreidel? It wanted to see the spin on things.",
+        "What do latkes and mushrooms have in common? Both are very good fried.",
+        "What did the mold say to the latke? You are golden, and I am not. Enjoy it fast.",
+        "Why was the spore so cheerful tonight? Nothing beats a warm room and good company."] },
+      yule: { hi: "Happy Yule! I'm Sporzi. The longest night, and I love a good long night.", jokes: [
+        "What did the mushroom say on the longest night? Finally, a night that suits me.",
+        "Why does fungus love the winter solstice? The dark is cozy, and the soil is warm underneath.",
+        "What did the spore say to the Yule log? You are going to make a lovely home for me.",
+        "What did the holly say to the mushroom? We both look best in the shade.",
+        "Why was the toadstool glad about the solstice? After tonight, the days get longer, and so does the grow time."] },
+      christmas: { hi: "Merry Christmas! I'm Sporzi, your desktop buddy! I can tell jokes, sing carols and search the Internet for you!", jokes: null }
+    };
     function elf() {
       if (app.querySelector('.elf')) return;
       var hol = M.holiday;
+      var oc = M.occasionNow && M.occasionNow(), od = oc && ELF_OCC[oc.id];
       var el = document.createElement('div');
-      el.className = 'elf';
+      el.className = 'elf' + (oc && od ? ' occ-' + oc.id + (oc.id === 'christmas' ? '' : ' costume') : '');
       el.innerHTML = '<div class="bubble"><p class="say"></p><p class="opts">' +
         ['joke:Tell me a joke', 'sing:Sing a song', 'fortune:Read my fortune', 'search:Search the Internet', 'bye:Go away'].map(function (o) {
           var p = o.split(':'); return '<button data-elf="' + p[0] + '">' + p[1] + '</button>';
         }).join('') + '</p></div>' +
-        '<div class="body3d" title="Sporzi"><i class="hat"></i><i class="bell"></i><i class="head"></i><i class="eye l"></i><i class="eye r"></i><i class="grin"></i><i class="torso"></i></div>';
+        '<div class="body3d" title="Sporzi"><i class="hat"></i><i class="bell"></i><i class="head"></i><i class="eye l"></i><i class="eye r"></i><i class="grin"></i><i class="torso"></i><i class="cos a"></i><i class="cos b"></i><i class="cos c"></i></div>';
       desk.appendChild(el);
       var say = el.querySelector('.say');
       function talk(t, speak) {
         say.textContent = t; el.classList.add('open');
         if (speak && window.speechSynthesis) { speechSynthesis.cancel(); setTimeout(function () { var u = new SpeechSynthesisUtterance(t); u.pitch = 1.8; u.rate = 1.05; window.__elfU = u; speechSynthesis.resume(); speechSynthesis.speak(u); }, 60); }
       }
-      talk(hol ? 'Merry Christmas! I\'m Sporzi, your desktop buddy! I can tell jokes, sing carols and search the Internet for you!' :
+      talk(od ? od.hi : hol ? 'Merry Christmas! I\'m Sporzi, your desktop buddy! I can tell jokes, sing carols and search the Internet for you!' :
         'Hi! I\'m Sporzi, your desktop buddy! I can tell jokes, sing songs and search the Internet for you! (Sporzi does not collect your personal information. Unlike some buddies.)');
       el.querySelector('.body3d').onclick = function () { el.classList.toggle('open'); };
       el.querySelectorAll('[data-elf]').forEach(function (b) {
         b.onclick = function () {
           var a = b.getAttribute('data-elf');
-          if (a === 'joke') talk(M.pick(ELF_JOKES), true);
+          if (a === 'joke') talk(M.pick(od && od.jokes ? od.jokes : ELF_JOKES), true);
           else if (a === 'sing') { var t = hol ? M.pick(['jingle', 'wish', 'auld']) : M.pick(['greensleeves', 'ode', 'twinkle']); talk('La la la! Here is ' + JUKEBOX.TUNES[t].title + '!', false); JUKEBOX.play(t, M.pick(['kazoo', 'bagpipe', 'square'])); }
           else if (a === 'fortune') talk(M.fortune(), true);
           else if (a === 'search') { talk('Opening Spore! It is my favorite search engine. It is the only one I know.', false); T(function () { M.setView('search'); }, 1500); }

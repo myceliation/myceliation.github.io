@@ -12,6 +12,28 @@ MYC.register('homestead', {
   },
   docTitle: '~*~ Welcome to myceliation\'s Homepage!! ~*~',
   render: function (app, H, M) {
+    /* occasion extras: marquee line, jukebox tune and title, Anuc's Christmas covers */
+    var OL = { newyear: 'HAPPY NEW YEAR', lunarnewyear: 'HAPPY LUNAR NEW YEAR', valentine: "HAPPY VALENTINE'S DAY", mardigras: 'HAPPY MARDI GRAS', stpatrick: "HAPPY ST PATRICK'S DAY",
+      easter: 'HAPPY EASTER', aprilfools: "HAPPY APRIL FOOLS' DAY", mayday: 'HAPPY MAY DAY', midsummer: 'HAPPY MIDSUMMER', july4: 'HAPPY FOURTH OF JULY', halloween: 'HAPPY HALLOWEEN',
+      muertos: 'HAPPY DIA DE MUERTOS', diwali: 'HAPPY DIWALI', thanksgiving: 'HAPPY THANKSGIVING', hanukkah: 'HAPPY HANUKKAH', yule: 'HAPPY YULE', christmas: 'MERRY CHRISTMAS' };
+    var JT = { newyear: 'New Year', lunarnewyear: 'Lunar New Year', valentine: "Valentine's", mardigras: 'Mardi Gras', stpatrick: "St Patrick's", easter: 'Easter', aprilfools: "April Fools'",
+      mayday: 'May Day', midsummer: 'Midsummer', july4: 'Fourth of July', halloween: 'Halloween', muertos: 'Dia de Muertos', diwali: 'Diwali', thanksgiving: 'Thanksgiving', hanukkah: 'Hanukkah', yule: 'Yule', christmas: 'Christmas' };
+    var occ = M.occasionNow && M.occasionNow(), jbTune = '', jbTitle = 'MIDI Jukebox';
+    if (occ && window.JUKEBOX) {
+      var want = occ.id === 'yule' ? 'christmas' : occ.id;
+      Object.keys(JUKEBOX.TUNES).some(function (k) { if (JUKEBOX.TUNES[k].season === want) { jbTune = k; return true; } return false; });
+      if (jbTune) jbTitle = (JT[occ.id] || occ.name) + ' Jukebox!!';
+    }
+    var anuc = '';
+    if (occ && (occ.id === 'christmas' || occ.id === 'yule' || occ.id === 'newyear')) {
+      var AC = [['Chestnuts Roasting on an Open Fire', 'p77xela9ZNw'], ['Joy to the World', 'uPaSnP--tCs'], ['Jingle Bells', 'DH8NtfQEmko'], ['Santa Claus Is Coming to Town', 'HQ9CI101cgU'],
+        ['All I Want for Christmas Is You', '67IvS5i3v1o'], ['Have Yourself a Merry Little Christmas', 'N64bwLiWlJE']];
+      anuc = '<div class="box anuc-xmas" id="anuc-xmas"><h3>Anuc\'s Christmas covers!!</h3><ul class="nav">' + AC.map(function (c) {
+        return '<li><a href="https://www.youtube.com/watch?v=' + c[1] + '" target="_blank" rel="noopener">' + M.esc(c[0]) + '</a></li>'; }).join('') +
+        '</ul><small>cover videos by Anuc, they open on YouTube!!</small><br><a href="anuc/">See all of Anuc\'s page &raquo;</a></div>';
+    }
+    var wel = occ && OL[occ.id] ? '*** ' + OL[occ.id] + '!!! *** ' + (occ.emoji || '') + ' ***' : '*** WELCOME to my corner of the world wide web ***';
+
     var e = M.esc;
     var hits = M.store.get('home.hits', 0) + 1;
     M.store.set('home.hits', hits);
@@ -32,7 +54,7 @@ MYC.register('homestead', {
       '<pre class="wel">' + e(H.banners.homestead) + '</pre>' +
       '<p class="center gifs">' + M.gifPick(M.holiday ? ['xmas'] : ['skull', 'eye', 'skeleton', 'kaleidoscope'], 3).map(function (g) { return M.gifImg(g, 'agif', 90); }).join(' ') + '</p>' +
       '<h1 class="rainbow">to the HOMEPAGE of <u>myceliation</u>!!!</h1>' +
-      '<div class="mq" aria-hidden="true"><span>*** WELCOME to my corner of the world wide web *** ' + e(H.site.tagline) + ' *** sign my guestbook!! *** ' +
+      '<div class="mq" aria-hidden="true"><span>' + wel + ' ' + e(H.site.tagline) + ' *** sign my guestbook!! *** ' +
       e(M.fortune()) + ' *** you are visitor #' + hits + ' *** </span></div>' +
       '<div class="bn468 adunit" aria-label="Advertisement"></div>' +
       '<table class="lay"><tr><td class="lcol">' +
@@ -41,7 +63,7 @@ MYC.register('homestead', {
       '<li><a href="#ring">Webrings</a></li><li><a href="#gb">Guestbook</a></li><li><a href="#mail">E-Mail Me</a></li><li><a href="anuc/">My Anuc fan page!!</a></li></ul></div>' +
       '<div class="box"><h3>~ My Pages ~</h3><ul class="nav">' + M.PAGES.map(function (q) { return '<li><a href="' + q[0] + '/">' + e(q[1]) + '</a>' + (q[0] === 'anuc' || q[0] === 'toys' || q[0] === 'aquarium' ? ' <span class="new">NEW!</span>' : '') + '</li>'; }).join('') + '</ul></div>' +
       '<div class="box center"><h3>Hit Counter</h3><div class="odo">' + digits + '</div><small>You are visitor #' + hits + ' to this page!! (this counter only counts YOU, so i am not spying on you)</small></div>' +
-      '<div class="box center"><h3>MIDI Jukebox</h3>' + JUKEBOX.widget({ playLabel: '▶ play MIDI', inst: 'bagpipe' }) + '<small>all songs are public domain!! pick the bagpipe, trust me</small></div>' +
+      '<div class="box center"><h3>' + e(jbTitle) + '</h3>' + JUKEBOX.widget({ playLabel: '▶ play MIDI', inst: 'bagpipe', tune: jbTune }) + '<small>all songs are public domain!! pick the bagpipe, trust me</small></div>' + anuc +
       '<div class="box center skybox"><h3>My Sky Booklet</h3><p><small>Things fly across the stars behind this page!! Click them when they go over empty sky and they go in my booklet.</small></p><p class="sk-n">loading the sky...</p><div class="sk-track"><div class="sk-bar"></div></div><p><button type="button" class="midi sk-open" disabled>Open my booklet</button><br><a href="#" class="sk-reset"><small>Reset my booklet</small></a></p></div>' +
       '<div class="box center"><h3>Send a kiss</h3><button type="button" class="midi kiss-btn">Send a kiss</button><br><small>they float up and you can drag them anywhere!!</small></div>' +
       '<div class="box center"><h3>Awards</h3><div class="award">★ Site of the Day ★<br><small>awarded by myself<br>' + e(M.date(H.site.updated)) + '</small></div>' +

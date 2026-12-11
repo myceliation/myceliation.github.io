@@ -101,3 +101,10 @@ body.skin-homestead { --hypha: rgba(255, 140, 240, .45); --hypha-blend: screen; 
 .kiss { position: absolute; z-index: 40; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; image-rendering: pixelated; -webkit-user-drag: none; }
 .kiss.held { cursor: grabbing; }
 @media (max-width: 44rem) { .skyalb { inset: 2vh 1vw; padding: .5rem; } }
+
+/* occasion tint: a faint wash of the occasion's colour over the starfield */
+body.skin-homestead.occ::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--occ-accent, transparent); opacity: .13; }
+body.skin-homestead.occ .hp { position: relative; z-index: 1; }
+body.skin-homestead.occ .box { border-color: var(--occ-accent, #9999ff); }
+body.skin-homestead.occ .mq { border-color: var(--occ-accent, #c0c0c0); }
+.skin-homestead .anuc-xmas ul { padding-left: 1.2rem; }

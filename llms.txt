@@ -43,6 +43,8 @@ License: Viral Public License. Copyleft (ɔ) All Rights Reversed. Use, copy and 
 - API Registry (no public address) [workshop] One list of 107 free data APIs used across these projects, 60 of them keyless, with base addresses, documentation and limits. It holds no keys.
 - [Notebook](https://myceliation.github.io/notebook/) [live] Every idea and half-built project that has not earned its own entry yet, with its status, filed by phylum.
 - [Likes](https://myceliation.github.io/likes/) [live] A list of about 190 things I like, from mycelium to garbage taxa, kept since 2022.
+- [Brown Trombone](https://myceliation.github.io/fart/) [live] A rear end that answers in farts. Type or speak to it; it writes a reply and says it through a physical model of a fart, with the English shown underneath as a translation.
+- [Whistle to Tab](https://myceliation.github.io/whistletab/) [live] Whistle or hum a tune, or open sheet music, and get the notes, guitar tab and chords. It runs in the browser and uploads nothing.
 
 ## Notebook (ideas and half-built projects)
 
@@ -74,7 +76,7 @@ License: Viral Public License. Copyleft (ɔ) All Rights Reversed. Use, copy and 
 - The rung ladder [designed] Nested self-organizing systems from photon to cosmological horizon, each graded by a six-prong test of operational closure: the spine of the Bestiary.
 - Semiogenesis [partial] A draft essay arguing that nature is one continuous semipermeable membrane in which vortical structures arise without a guide.
 - Daily nesting log [idea] Daily nest counts paired with air and water temperature, humidity and tide stage, a resolution the published literature lacks.
-- Supertide calculator [built] Finds the highest and lowest predicted water for any span up to 500 years from harmonic constants and the 18.6-year nodal cycle; now inside Wetlands Tracker.
+- Supertide calculator [built] Finds the highest and lowest predicted water for any span up to 500 years from harmonic constants and the 18.6-year nodal cycle.
 - A classification of anthropominerals [idea] New classes and maps for minerals made by people, from fordite and plastiglomerate to compressed sea waste and laser-grown crystals.
 - Strewn-field predictor [idea] Predicts where a seen fireball dropped meteorites, trained on past falls that were tracked and then recovered, with light curves and NEO records.
 - Mineral supply-chain dashboard [idea] The 6,500 minerals of Mindat joined to live prices, mine locations, trade flows and shipping lanes.

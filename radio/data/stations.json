@@ -1,0 +1,92 @@
+[
+{
+"id": "my-phone",
+"name": "My phone",
+"n": 28672
+},
+{
+"id": "ads-jingles-and-radio-filler",
+"name": "Ads, jingles and radio filler",
+"n": 539
+},
+{
+"id": "classical-sampler",
+"name": "Classical sampler",
+"n": 867
+},
+{
+"id": "comedy-albums",
+"name": "Comedy albums",
+"n": 3471
+},
+{
+"id": "david-lynch-and-his-collaborators",
+"name": "David Lynch and his collaborators",
+"n": 474
+},
+{
+"id": "whole-discographies",
+"name": "Whole discographies",
+"n": 16224
+},
+{
+"id": "dr-demento-novelty-and-outsider",
+"name": "Dr. Demento, novelty and outsider",
+"n": 1512
+},
+{
+"id": "gilbert-and-sullivan-and-musicals",
+"name": "Gilbert and Sullivan and musicals",
+"n": 234
+},
+{
+"id": "guitar-hero-and-rock-band",
+"name": "Guitar Hero and Rock Band",
+"n": 1150
+},
+{
+"id": "odd-corners",
+"name": "Odd corners",
+"n": 1525
+},
+{
+"id": "poetry-and-thinkers",
+"name": "Poetry and thinkers",
+"n": 564
+},
+{
+"id": "polka-yodel-and-relatives",
+"name": "Polka, yodel and relatives",
+"n": 4006
+},
+{
+"id": "propaganda-pirate-and-rebel-radio",
+"name": "Propaganda, pirate and rebel radio",
+"n": 496
+},
+{
+"id": "quebecois-music",
+"name": "Quebecois music",
+"n": 2220
+},
+{
+"id": "recordings-of-the-natural-world",
+"name": "Recordings of the natural world",
+"n": 1242
+},
+{
+"id": "songs-like-charlie-s-inferno",
+"name": "Songs like Charlie's Inferno",
+"n": 2134
+},
+{
+"id": "world-folk-and-strange-rhythms",
+"name": "World folk and strange rhythms",
+"n": 9382
+},
+{
+"id": "world-punk",
+"name": "World punk",
+"n": 905
+}
+]

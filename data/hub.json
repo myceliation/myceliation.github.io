@@ -697,6 +697,43 @@
       ],
       "blurb": "A list of about 190 things I like, from mycelium to garbage taxa, kept since 2022.",
       "more": null
+    },
+    {
+      "id": "fart",
+      "title": "Brown Trombone",
+      "url": "https://myceliation.github.io/fart/",
+      "repo": "https://github.com/myceliation/fart",
+      "status": "live",
+      "kind": "toy",
+      "phylum": 5,
+      "year": 2026,
+      "tags": [
+        "parody",
+        "sound",
+        "speech",
+        "physical model"
+      ],
+      "blurb": "A rear end that answers in farts. Type or speak to it; it writes a reply and says it through a physical model of a fart, with the English shown underneath as a translation.",
+      "more": "Hold PUSH to play it by hand."
+    },
+    {
+      "id": "whistletab",
+      "title": "Whistle to Tab",
+      "url": "https://myceliation.github.io/whistletab/",
+      "repo": "https://github.com/myceliation/whistletab",
+      "status": "live",
+      "kind": "tool",
+      "phylum": 6,
+      "year": 2026,
+      "tags": [
+        "music",
+        "guitar",
+        "tab",
+        "pitch detection",
+        "sheet music"
+      ],
+      "blurb": "Whistle or hum a tune, or open sheet music, and get the notes, guitar tab and chords. It runs in the browser and uploads nothing.",
+      "more": "Reads MusicXML, ABC and MIDI; names a whistled tune if it is in the tune list."
     }
   ],
   "elsewhere": [
@@ -1062,6 +1099,11 @@
     ]
   },
   "log": [
+    {
+      "date": "2026-12-10",
+      "work": "myceliation",
+      "text": "New: Mega Radio (songs from my phone plus wishlist stations), a TV view, the site tree, toys, Anuc Radio on his page, and the films I have seen plus my watchlist in Letterbog. Brown Trombone and Whistle to Tab are now listed."
+    },
     {
       "date": "2026-11-30",
       "work": "myceliation",
@@ -1712,7 +1754,7 @@
       "kind": "tool",
       "status": "built",
       "year": 2026,
-      "blurb": "Finds the highest and lowest predicted water for any span up to 500 years from harmonic constants and the 18.6-year nodal cycle; now inside Wetlands Tracker."
+      "blurb": "Finds the highest and lowest predicted water for any span up to 500 years from harmonic constants and the 18.6-year nodal cycle."
     },
     {
       "id": "anthropominerals",

@@ -311,12 +311,6 @@
   "fails": 0,
   "ok": true
  },
- "https://www.instagram.com/xiaojunswonderfulnews/": {
-  "checked": "2026-12-07T19:10:28Z",
-  "code": 200,
-  "fails": 0,
-  "ok": true
- },
  "https://www.librarything.com/legacylibraries": {
   "checked": "2026-12-07T19:10:28Z",
   "code": 403,
@@ -336,24 +330,6 @@
   "ok": true
  },
  "https://www.youtube.com/@AtraxesSpitzen-Korper": {
-  "checked": "2026-12-07T19:10:28Z",
-  "code": 200,
-  "fails": 0,
-  "ok": true
- },
- "https://x.com/christothecium": {
-  "checked": "2026-12-07T19:10:28Z",
-  "code": 200,
-  "fails": 0,
-  "ok": true
- },
- "https://x.com/heilotia": {
-  "checked": "2026-12-07T19:10:28Z",
-  "code": 200,
-  "fails": 0,
-  "ok": true
- },
- "https://x.com/theunderfungus": {
   "checked": "2026-12-07T19:10:28Z",
   "code": 200,
   "fails": 0,

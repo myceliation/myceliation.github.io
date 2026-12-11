@@ -27,8 +27,9 @@ MYC.register('films', {
       '<h2 id="lists">Also loved</h2><div class="row">' + F.loved.map(function (f) { return '<div>' + poster(f) + starRow(f) + '</div>'; }).join('') + '</div>' +
       '<h2 id="diary">Diary</h2>' + (F.watched.length ? '<table class="diary">' + F.watched.map(function (w) {
         return '<tr><td>' + e(w.date || '') + '</td><td>' + e(w.title) + '</td><td>' + (w.year || '') + '</td></tr>';
-      }).join('') + '</table>' : '<p class="note">No diary entries yet. ' + e(F.note) + '</p>') +
-      '<h2 id="watch">Watchlist</h2><p class="note">Coming from <a href="https://mycelium.myceliation.workers.dev/">Mycelium</a>.</p>' +
+      }).join('') + '</table>' : '<p class="note seen-n">Loading the films I have seen…</p><p class="wl-tools"><input type="search" class="seen-q" placeholder="Search films seen" aria-label="Search films seen"></p><div class="seen-list"></div>') +
+      '<h2 id="watch">Watchlist</h2><p class="note">From <a href="https://mycelium.myceliation.workers.dev/">Mycelium</a>. <span class="wl-n"></span></p>' +
+      '<p class="wl-tools"><input type="search" class="wl-q" placeholder="Search the watchlist" aria-label="Search the watchlist"> <button type="button" class="wl-shuf">Shuffle</button></p><div class="wl-grid"></div>' +
       '<footer>Posters are text cards; film data and links lead to Letterboxd. Your star ratings stay in this browser.</footer></div>';
     app.querySelectorAll('.stars').forEach(function (s) {
       s.addEventListener('click', function (ev) {
@@ -38,5 +39,33 @@ MYC.register('films', {
         s.querySelectorAll('i').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-n') <= stars[slug]); });
       });
     });
-  }
+    /* seen list and watchlist come from the Mycelium add-on, loaded only when this view opens */
+    var lbUrl = function (f) { return 'https://letterboxd.com/search/films/' + encodeURIComponent(f[0] + (f[1] ? ' ' + f[1] : '')) + '/'; };
+    var card = function (f) { var h = 0; for (var i = 0; i < f[0].length; i++) h = (h * 31 + f[0].charCodeAt(i)) % 360;
+      return '<a class="poster" href="' + e(lbUrl(f)) + '" style="--h:' + h + '"><span class="pt">' + e(f[0]) + '</span><span class="py">' + (f[1] || '') + '</span></a>'; };
+    var gone = false; this._gone = function () { gone = true; };
+    function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+    var seenBox = app.querySelector('.seen-list');
+    if (seenBox) get('data/films-seen.json').then(function (L) {
+      if (gone) return;
+      app.querySelector('.seen-n').textContent = L.length + ' films seen. Each one opens a Letterboxd search.';
+      app.querySelector('.prof .cnt b').textContent = L.length;
+      var draw = function (q) { q = (q || '').toLowerCase();
+        var hit = L.filter(function (f) { return !q || f[0].toLowerCase().indexOf(q) >= 0 || String(f[1]) === q; });
+        seenBox.innerHTML = '<ul class="seen-ul">' + hit.slice(0, 400).map(function (f) { return '<li><a href="' + e(lbUrl(f)) + '">' + e(f[0]) + '</a> <span class="note">' + (f[1] || '') + '</span></li>'; }).join('') + '</ul>' +
+          (hit.length > 400 ? '<p class="note">and ' + (hit.length - 400) + ' more; search to find them.</p>' : ''); };
+      draw(''); app.querySelector('.seen-q').addEventListener('input', function (ev) { draw(ev.target.value); });
+    }).catch(function () { var n = app.querySelector('.seen-n'); if (n) n.textContent = 'The seen list could not load.'; });
+    get('data/films-watchlist.json').then(function (W) {
+      if (gone) return;
+      var grid = app.querySelector('.wl-grid'), q = app.querySelector('.wl-q');
+      app.querySelector('.wl-n').textContent = W.length.toLocaleString() + ' films waiting. Here are a few.';
+      var pick = function () { var out = []; for (var i = 0; i < 24; i++) out.push(W[Math.floor(Math.random() * W.length)]); return out; };
+      var draw = function () { var v = q.value.trim().toLowerCase();
+        var L = v ? W.filter(function (f) { return f[0].toLowerCase().indexOf(v) >= 0; }).slice(0, 48) : pick();
+        grid.innerHTML = '<div class="row">' + L.map(card).join('') + '</div>' + (v && !L.length ? '<p class="note">Not on the list.</p>' : ''); };
+      draw(); q.addEventListener('input', draw); app.querySelector('.wl-shuf').addEventListener('click', function () { q.value = ''; draw(); });
+    }).catch(function () { var n = app.querySelector('.wl-n'); if (n) n.textContent = 'The watchlist could not load.'; });
+  },
+  destroy: function () { if (this._gone) this._gone(); }
 });

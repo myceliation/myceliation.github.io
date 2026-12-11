@@ -37,4 +37,17 @@ aside ul { padding-left: 16px; margin: 4px 0; }
 .ys-note { color: #666; font-size: 11px; }
 .ys-res { border: 1px solid #ccc; padding: 4px 8px; margin-top: 8px; }
 .ys-foot { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 6px; color: #666; font-size: 11px; text-align: center; }
+.ys-p2:empty { display: none; }
+.ys-p2 { aspect-ratio: 16 / 10; }
+.ys-th[data-pl] { cursor: pointer; }
+.ys-th[data-pl]::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 22px; color: rgba(255,255,255,.85); }
+.ys-chans { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
+.ys-chan { display: block; background: hsl(var(--h), 40%, 92%); border: 1px solid #ccc; border-left: 4px solid hsl(var(--h), 45%, 35%); padding: 5px 6px; text-decoration: none; overflow-wrap: anywhere; }
+.ys-chan small { display: block; color: #666; }
+.ys-sublist { list-style: none; padding: 0 !important; max-height: 260px; overflow-y: auto; }
+.ys-songs { padding-left: 24px; }
+.ys-songs li { padding: 2px 0; overflow-wrap: anywhere; }
+.ys-songs small { color: #666; }
+.ys-tabs { flex-wrap: wrap; }
+.ys-tabs a { padding: 5px 10px; }
 @media (max-width: 720px) { .ys-cols { grid-template-columns: 1fr; } .ys-search input { width: 60%; } }

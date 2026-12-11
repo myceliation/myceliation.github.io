@@ -40,6 +40,8 @@
   body.holiday::before { top: 0; height: 22px; background-size: 60px 22px; }
   body.holiday::after { bottom: 0; height: 40px; background-size: 18px 40px; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.player iframe { width: 100%; aspect-ratio: 16/9; border: 3px ridge #c9a; background: #000; display: block; }
+.pl-btn { font: bold 15px "Comic Sans MS", cursive; padding: .3rem .8rem; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -60,6 +62,10 @@
     <div class="gallery" id="gallery"></div>
     <p class="note" style="margin-top:2.2rem">To add pictures, put image files you have permission to use in <code>anuc/photos/</code> and list them in <code>anuc/anuc.js</code>.</p></div>
 
+  <div class="box"><h2>~ Anuc Radio ~</h2>
+    <p class="note">Press play and his songs play one after another, straight from his YouTube channel.</p>
+    <p><button type="button" class="pl-btn" data-list="favorites">&#9654; My favorites</button> <button type="button" class="pl-btn" data-list="christmas">&#10052; The Christmas set</button> <a href="https://www.youtube.com/@Anuc7777tawan/videos">everything on his channel</a></p>
+    <div id="player" class="player"></div><ol class="links" id="plist"></ol></div>
   <div class="box"><h2>~ His music ~</h2><ul class="links" id="music"></ul></div>
   <div class="box"><h2>~ Find him here ~</h2><ul class="links" id="socials"></ul></div>
 
@@ -84,7 +90,7 @@
   g.innerHTML = photos.map(function (p, i) {
     var hx = (8 + (i * 37) % 40) + '%', hy = (-26 + (i * 13) % 14) + '%', hr = (-28 + (i * 17) % 40) + 'deg', hs = (i % 3 === 0 ? 1.25 : i % 3 === 1 ? .8 : 1);
     return '<div class="frame" style="--hx:' + hx + ';--hy:' + hy + ';--hr:' + hr + ';--hs:' + hs + '">' + HAT +
-      (p ? '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || 'Anuc') + '" loading="lazy">' : '<span>your favorite<br>picture here ♥</span>') +
+      (p ? (p.link ? '<a href="' + esc(p.link) + '">' : '') + '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || 'Anuc') + '" loading="lazy">' + (p.link ? '</a>' : '') : '<span>your favorite<br>picture here ♥</span>') +
       '<span class="cap">' + esc(p && p.caption || '') + '</span></div>';
   }).join('');
   document.getElementById('music').innerHTML = A.music.map(function (m) { return '<li><a href="' + esc(m.link) + '">' + esc(m.title) + '</a>' + (m.note ? ' <span class="note">' + esc(m.note) + '</span>' : '') + '</li>'; }).join('');
@@ -114,6 +120,24 @@
   function set(v) { on = v; document.body.classList.toggle('holiday', on); snow(on); try { localStorage.setItem('myc.holiday', JSON.stringify(on)); } catch (e) {} }
   set(on);
   document.getElementById('hol').onclick = function (e) { e.preventDefault(); set(!on); };
+})();
+</script>
+<script>
+(function () {
+  var A = window.ANUC || {}, box = document.getElementById('player'), ol = document.getElementById('plist');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show(name, start) {
+    var L = A[name] || []; if (!L.length) return;
+    ol.innerHTML = L.map(function (x, i) { return '<li><a href="#" data-i="' + i + '" data-list="' + name + '">' + esc(x[1]) + '</a></li>'; }).join('');
+    if (start == null) return;
+    if (name === 'christmas' && A.christmasPlaylist && start === 0) { box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(A.christmasPlaylist) + '&autoplay=1" title="Anuc Radio" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
+    var ids = L.slice(start).concat(L.slice(0, start)).map(function (x) { return x[0]; });
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + ids[0] + '?autoplay=1&playlist=' + ids.slice(1).join(',') + '" title="Anuc Radio" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }
+  document.querySelectorAll('.pl-btn').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-list'), 0); }); });
+  ol.addEventListener('click', function (ev) { var a = ev.target.closest('[data-i]'); if (!a) return; ev.preventDefault(); show(a.getAttribute('data-list'), +a.getAttribute('data-i')); });
+  var m = new Date().getMonth(), d = new Date().getDate();
+  show((m === 11 || (m === 0 && d <= 6)) ? 'christmas' : 'favorites');
 })();
 </script>
 </body>

@@ -39,3 +39,8 @@ body.skin-films { background: #14181c; color: #9ab; font: 14px/1.5 "Graphik", "H
 
 /* compost mode */
 body.skin-films { --hypha: rgba(192, 139, 44, .35); --hypha-blend: screen; }
+
+.skin-films .wl-tools input { background: #2c3440; color: #def; border: 1px solid #456; border-radius: 4px; padding: .35rem .6rem; min-width: 14rem; max-width: 100%; }
+.skin-films .wl-tools button { background: #00c030; color: #fff; border: 0; border-radius: 4px; padding: .35rem .8rem; cursor: pointer; }
+.skin-films .seen-ul { columns: 16rem; column-gap: 1.5rem; list-style: none; padding: 0; margin: .5rem 0; }
+.skin-films .seen-ul li { break-inside: avoid; padding: .12rem 0; }

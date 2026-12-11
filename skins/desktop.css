@@ -186,3 +186,56 @@ body.holiday.skin-desktop .elf .bubble { border-color: #c8102e; }
 .ad-scan .found { color: #0f0; }
 .ad-scan .btn { color: #fff; background: #c00; }
 @media (prefers-reduced-motion: reduce) { .win.adshake, .ad-scan .ah { animation: none; } }
+
+/* Sporzi costumes, one per occasion: the default hat and bell are hidden, the three .cos pieces make the outfit */
+.skin-desktop .body3d .cos { display: none; }
+.skin-desktop .elf.costume .body3d .hat, .skin-desktop .elf.costume .body3d .bell { display: none; }
+.skin-desktop .elf.costume.occ-newyear .body3d .cos.a { display: block; left:19px; top:-4px; width:0; height:0; border-left:26px solid transparent; border-right:26px solid transparent; border-bottom:44px solid #ffd700; transform:rotate(-8deg); }
+.skin-desktop .elf.costume.occ-newyear .body3d .cos.b { display: block; left:36px; top:-12px; width:10px; height:10px; background:#ff4fa0; border-radius:50%; }
+.skin-desktop .elf.costume.occ-newyear .body3d .cos.c { display: block; left:18px; top:34px; width:54px; height:5px; background:repeating-linear-gradient(90deg,#c0c0c0 0 6px,#ffd700 6px 12px); border-radius:0; }
+.skin-desktop .elf.costume.occ-lunarnewyear .body3d .cos.a { display: block; left:60px; top:70px; width:22px; height:30px; background:#d4001a; border-radius:3px; border:2px solid #ffd700; }
+.skin-desktop .elf.costume.occ-lunarnewyear .body3d .cos.b { display: block; left:66px; top:80px; width:10px; height:10px; background:#ffd700; border-radius:50%; }
+.skin-desktop .elf.costume.occ-lunarnewyear .body3d .cos.c { display: block; left:20px; top:10px; width:0; height:0; border-left:26px solid transparent; border-right:26px solid transparent; border-bottom:22px solid #d4001a; transform:rotate(0deg); }
+.skin-desktop .elf.costume.occ-valentine .body3d .cos.a { display: block; left:10px; top:2px; width:16px; height:14px; background:#e0115f; border-radius:50% 50% 50% 0; transform:rotate(-45deg); }
+.skin-desktop .elf.costume.occ-valentine .body3d .cos.b { display: block; left:60px; top:0px; width:12px; height:10px; background:#ff6f91; border-radius:50% 50% 50% 0; transform:rotate(-45deg); }
+.skin-desktop .elf.costume.occ-valentine .body3d .cos.c { display: block; left:34px; top:62px; width:22px; height:10px; background:#ff6f91; border-radius:50% 50% 50% 50%; }
+.skin-desktop .elf.costume.occ-mardigras .body3d .cos.a { display: block; left:24px; top:38px; width:42px; height:12px; background:#6a0dad; border-radius:10px 10px 20px 20px; border-bottom:3px solid #ffc72c; }
+.skin-desktop .elf.costume.occ-mardigras .body3d .cos.b { display: block; left:18px; top:62px; width:54px; height:6px; background:repeating-linear-gradient(90deg,#6a0dad 0 9px,#00a650 9px 18px,#ffc72c 18px 27px); border-radius:3px; }
+.skin-desktop .elf.costume.occ-mardigras .body3d .cos.c { display: block; left:30px; top:20px; width:30px; height:10px; background:#ffc72c; border-radius:50%; box-shadow: 0 0 0 3px #00a650; }
+.skin-desktop .elf.costume.occ-stpatrick .body3d .cos.a { display: block; left:20px; top:6px; width:50px; height:10px; background:#169b62; border-radius:6px 6px 0 0; }
+.skin-desktop .elf.costume.occ-stpatrick .body3d .cos.b { display: block; left:30px; top:-12px; width:30px; height:20px; background:#169b62; border-radius:40% 40% 0 0; }
+.skin-desktop .elf.costume.occ-stpatrick .body3d .cos.c { display: block; left:12px; top:14px; width:66px; height:5px; background:#0b6e3a; border-radius:3px; }
+.skin-desktop .elf.costume.occ-easter .body3d .cos.a { display: block; left:26px; top:-34px; width:12px; height:44px; background:#f8bbd0; border-radius:50%; transform:rotate(-8deg); border:2px solid #fff; }
+.skin-desktop .elf.costume.occ-easter .body3d .cos.b { display: block; left:52px; top:-34px; width:12px; height:44px; background:#f8bbd0; border-radius:50%; transform:rotate(8deg); border:2px solid #fff; }
+.skin-desktop .elf.costume.occ-easter .body3d .cos.c { display: block; left:34px; top:56px; width:22px; height:6px; background:#fff59d; border-radius:3px; }
+.skin-desktop .elf.costume.occ-aprilfools .body3d .cos.a { display: block; left:24px; top:40px; width:42px; height:12px; background:transparent; border-radius:30%; border:3px solid #111; box-shadow: inset 0 0 0 1px #fff; }
+.skin-desktop .elf.costume.occ-aprilfools .body3d .cos.b { display: block; left:26px; top:54px; width:38px; height:7px; background:#3a2a1a; border-radius:0 0 50% 50%; }
+.skin-desktop .elf.costume.occ-aprilfools .body3d .cos.c { display: block; left:20px; top:34px; width:50px; height:6px; background:#3a2a1a; border-radius:3px; }
+.skin-desktop .elf.costume.occ-mayday .body3d .cos.a { display: block; left:18px; top:18px; width:54px; height:10px; background:#ec407a; border-radius:6px; box-shadow: 8px -4px 0 -2px #fff, 22px -3px 0 -2px #f8bbd0, 36px -4px 0 -2px #ffd54f, 46px -2px 0 -2px #f48fb1; }
+.skin-desktop .elf.costume.occ-mayday .body3d .cos.b { display: block; left:14px; top:22px; width:8px; height:8px; background:#8bc34a; border-radius:50%; }
+.skin-desktop .elf.costume.occ-mayday .body3d .cos.c { display: block; left:68px; top:22px; width:8px; height:8px; background:#8bc34a; border-radius:50%; }
+.skin-desktop .elf.costume.occ-midsummer .body3d .cos.a { display: block; left:6px; top:14px; width:78px; height:8px; background:#f2d27a; border-radius:50%; }
+.skin-desktop .elf.costume.occ-midsummer .body3d .cos.b { display: block; left:24px; top:-4px; width:42px; height:20px; background:#f2d27a; border-radius:50% 50% 0 0; }
+.skin-desktop .elf.costume.occ-midsummer .body3d .cos.c { display: block; left:24px; top:10px; width:42px; height:5px; background:#f9a825; border-radius:0; }
+.skin-desktop .elf.costume.occ-july4 .body3d .cos.a { display: block; left:72px; top:28px; width:3px; height:48px; background:#999; border-radius:0; transform:rotate(14deg); }
+.skin-desktop .elf.costume.occ-july4 .body3d .cos.b { display: block; left:66px; top:22px; width:14px; height:14px; background:radial-gradient(circle,#fff 20%,#ffd700 40%,transparent 70%); border-radius:50%; }
+.skin-desktop .elf.costume.occ-july4 .body3d .cos.c { display: block; left:18px; top:10px; width:54px; height:12px; background:repeating-linear-gradient(90deg,#b22234 0 9px,#fff 9px 18px); border-radius:8px 8px 0 0; }
+.skin-desktop .elf.costume.occ-halloween .body3d .cos.a { display: block; left:18px; top:-14px; width:0; height:0; border-left:28px solid transparent; border-right:28px solid transparent; border-bottom:46px solid #2b1b3a; transform:rotate(-10deg); }
+.skin-desktop .elf.costume.occ-halloween .body3d .cos.b { display: block; left:10px; top:24px; width:70px; height:7px; background:#2b1b3a; border-radius:50%; }
+.skin-desktop .elf.costume.occ-halloween .body3d .cos.c { display: block; left:34px; top:20px; width:22px; height:5px; background:#ff7518; border-radius:0; }
+.skin-desktop .elf.costume.occ-muertos .body3d .cos.a { display: block; left:28px; top:36px; width:16px; height:16px; background:#fff; border-radius:50%; box-shadow: inset 0 0 0 4px #111, inset 0 0 0 7px #fff, inset 0 0 0 9px #e65100; }
+.skin-desktop .elf.costume.occ-muertos .body3d .cos.b { display: block; left:46px; top:36px; width:16px; height:16px; background:#fff; border-radius:50%; box-shadow: inset 0 0 0 4px #111, inset 0 0 0 7px #fff, inset 0 0 0 9px #e65100; }
+.skin-desktop .elf.costume.occ-muertos .body3d .cos.c { display: block; left:26px; top:56px; width:38px; height:8px; background:repeating-linear-gradient(90deg,#fff 0 3px,#111 3px 5px); border-radius:2px; }
+.skin-desktop .elf.costume.occ-diwali .body3d .cos.a { display: block; left:30px; top:-6px; width:30px; height:10px; background:#b5651d; border-radius:0 0 50% 50%; }
+.skin-desktop .elf.costume.occ-diwali .body3d .cos.b { display: block; left:41px; top:-26px; width:8px; height:22px; background:radial-gradient(ellipse at 50% 80%,#fff3b0 20%,#ff9933 55%,transparent 75%); border-radius:50% 50% 50% 50%; animation: elfbob 1s ease-in-out infinite; }
+.skin-desktop .elf.costume.occ-diwali .body3d .cos.c { display: block; left:20px; top:20px; width:50px; height:6px; background:#ff9933; border-radius:3px; }
+.skin-desktop .elf.costume.occ-thanksgiving .body3d .cos.a { display: block; left:24px; top:0px; width:42px; height:22px; background:#3b2a1a; border-radius:4px; }
+.skin-desktop .elf.costume.occ-thanksgiving .body3d .cos.b { display: block; left:18px; top:18px; width:54px; height:6px; background:#3b2a1a; border-radius:3px; }
+.skin-desktop .elf.costume.occ-thanksgiving .body3d .cos.c { display: block; left:36px; top:10px; width:18px; height:10px; background:#e0a030; border-radius:0; border:2px solid #111; }
+.skin-desktop .elf.costume.occ-hanukkah .body3d .cos.a { display: block; left:14px; top:66px; width:62px; height:12px; background:#1e5aa8; border-radius:6px; box-shadow: inset 0 -3px 0 #c0c0c0; }
+.skin-desktop .elf.costume.occ-hanukkah .body3d .cos.b { display: block; left:56px; top:72px; width:10px; height:30px; background:repeating-linear-gradient(0deg,#1e5aa8 0 5px,#c0c0c0 5px 7px); border-radius:2px; }
+.skin-desktop .elf.costume.occ-hanukkah .body3d .cos.c { display: block; left:30px; top:70px; width:5px; height:5px; background:#fff; border-radius:50%; box-shadow: 10px 0 #fff, 20px 0 #fff; }
+.skin-desktop .elf.costume.occ-yule .body3d .cos.a { display: block; left:16px; top:14px; width:58px; height:10px; background:#1b5e20; border-radius:6px; box-shadow: 6px -4px 0 -1px #2e7d32, 24px -5px 0 -1px #2e7d32, 40px -4px 0 -1px #2e7d32; }
+.skin-desktop .elf.costume.occ-yule .body3d .cos.b { display: block; left:30px; top:10px; width:7px; height:7px; background:#c8102e; border-radius:50%; box-shadow: 10px 0 #c8102e, 20px 0 #c8102e; }
+.skin-desktop .elf.costume.occ-yule .body3d .cos.c { display: block; left:14px; top:22px; width:8px; height:8px; background:#2e7d32; border-radius:50%; }
+

@@ -124,7 +124,7 @@
     var holiday = window.MYC && window.MYC.holiday;
     var tunes = Object.keys(TUNES).sort(function (a, b) { return (inSeason(TUNES[b]) ? 1 : 0) - (inSeason(TUNES[a]) ? 1 : 0); });
     return '<div class="jukebox' + (opts.cls ? ' ' + opts.cls : '') + '">' +
-      '<label>Tune <select class="jb-tune">' + tunes.map(function (k) { return '<option value="' + k + '">' + TUNES[k].title + ' (' + TUNES[k].year + ')</option>'; }).join('') + '</select></label> ' +
+      '<label>Tune <select class="jb-tune">' + tunes.map(function (k) { return '<option value="' + k + '"' + (k === opts.tune ? ' selected' : '') + '>' + TUNES[k].title + ' (' + TUNES[k].year + ')</option>'; }).join('') + '</select></label> ' +
       '<label>Instrument <select class="jb-inst">' + Object.keys(INSTRUMENTS).map(function (k) { return '<option value="' + k + '"' + (k === (opts.inst || 'square') ? ' selected' : '') + '>' + INSTRUMENTS[k] + '</option>'; }).join('') + '</select></label> ' +
       '<label><input type="checkbox" class="jb-loop" checked> Loop</label> ' +
       '<button type="button" class="jb-play">' + (opts.playLabel || '▶ Play') + '</button></div>';

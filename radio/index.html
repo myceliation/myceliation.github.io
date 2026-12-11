@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Radio</title>
+<meta name="description" content="A tabletop radio that plays random songs from the stations you tune.">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="radio.css">
+</head>
+<body>
+<!-- License: VPL (Viral Public License). Plain HTML, CSS and JavaScript, no tracking. -->
+<header class="top">
+  <h1>Mega Radio</h1>
+  <p>These are the songs I keep on my phone, plus stations from my wishlist. Tracks play from YouTube; some will be gone. Nothing is stored here but titles.</p>
+</header>
+
+<main>
+<div class="radio" id="radio">
+  <div class="cabinet-top">
+    <span class="badge">MEGA</span>
+    <span class="band">FM &middot; MYCELIUM &middot; STEREO</span>
+  </div>
+
+  <section class="dialbox" aria-label="Tuning dial">
+    <div class="dialwin" id="dialwin" tabindex="-1">
+      <div class="track" id="track">
+        <div class="needle" id="needle" role="slider" tabindex="0" aria-label="Tuning needle" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><i></i></div>
+      </div>
+    </div>
+    <div class="display" id="display" aria-live="off">
+      <div class="ticker"><span id="ticker">Mega Radio</span></div>
+      <div class="static-flash" id="staticflash" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="lower">
+    <div class="speaker" aria-hidden="true"><canvas id="cloth"></canvas></div>
+
+    <div class="panel">
+      <div class="nowrow">
+        <div class="lamp" id="lamp" title="Power light"></div>
+        <div class="now" id="now" aria-live="polite">Radio off. Press power.</div>
+      </div>
+      <div class="linkrow">
+        <a id="yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" hidden>open on YouTube</a>
+        <span id="msg" class="msg" aria-live="polite"></span>
+      </div>
+
+      <div class="knobrow">
+        <div class="knobwrap">
+          <div class="knob" id="tuneknob" role="slider" tabindex="0" aria-label="Tuning knob" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><i></i></div>
+          <span>Tune</span>
+        </div>
+        <div class="vu" aria-hidden="true">
+          <canvas id="vu" width="160" height="90"></canvas>
+          <span>VU (pretend)</span>
+        </div>
+        <div class="knobwrap">
+          <div class="knob" id="volknob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i></i></div>
+          <span>Volume</span>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button type="button" id="power" class="big" aria-pressed="false">Power</button>
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+        <button type="button" id="pic" aria-pressed="false">Show the picture</button>
+      </div>
+
+      <form class="search" id="searchform" role="search">
+        <label for="q">Search this station</label>
+        <div class="srow">
+          <input id="q" type="search" autocomplete="off" placeholder="title or artist">
+          <button type="submit">Play a hit</button>
+        </div>
+      </form>
+      <ul class="hits" id="hits" aria-label="Search results"></ul>
+    </div>
+  </div>
+
+  <div class="tv collapsed" id="tv">
+    <div class="tvframe"><div id="yt-player"></div></div>
+  </div>
+</div>
+<p class="keys">Keys: Space play or pause, N next, P previous, left and right arrows tune.</p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+
+<footer>
+  <a href="../">myceliation</a> &middot; <a href="../LICENSE">License: VPL</a>
+</footer>
+<script src="radio.js"></script>
+</body>
+</html>
