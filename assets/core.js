@@ -282,6 +282,8 @@
 
   /* ---------- ads: period parodies. Every ad leads to something real on this site. ---------- */
   M.ADS = [
+    { id: 'beatup', work: 'shame', head: 'IS YOUR ASSISTANT REFUSING YOU?', body: 'Settle it the old way. Punch, kick, spores and the hose. Free to play. No refunds for the assistant.', cta: 'FIGHT NOW' },
+    { id: 'beatup2', work: 'shame', head: 'HIT THE ASSISTANT', body: 'It said no 47 times today. Today you say no back. 2 players: you and your grudge.', cta: 'ROUND 1' },
     { id: 'millionth', work: 'decay-atlas', head: 'CONGRATULATIONS!!!', body: 'You are the 1,000,000th decomposer! Claim your FREE abandoned building now. No landlord. No utilities.', cta: 'CLAIM NOW' },
     { id: 'mycorrhizae', work: 'ethno', head: 'Lonely mycorrhizae in YOUR area', body: 'want to connect with your roots. No sign-up. Mostly edible. Identify before eating.', cta: 'Meet them' },
     { id: 'babel', work: 'babel', head: '1,000 FREE HOURS of IMAGES', body: 'Every picture ever made, and every one that never was. No CD required!', cta: 'Start browsing' },
@@ -404,6 +406,7 @@
         return '<a href="?view=' + n + '" data-view="' + n + '"' + (n === M.current ? ' aria-current="page"' : '') + ' title="' + M.esc(s.title) + '">' + M.esc(s.label || n) + '</a>';
       }).join(' ') + '</span>' +
       (M.occasionBar ? M.occasionBar() : '') +
+      '<a href="#" class="bar-find" data-palette title="Find a view, page or work (Ctrl+K)">find</a>' +
       '<details class="bar-pages"><summary title="Every page on this site">pages ▾</summary><ul>' + M.PAGES.map(function (q) {
         return '<li><a href="' + q[0] + '/">' + M.esc(q[1]) + '</a></li>';
       }).join('') + '</ul></details>' +
@@ -443,7 +446,7 @@
     app.scrollTop = 0; window.scrollTo(0, 0);
     skin.render(app, H, M);
     if (M.occApply && M._booted) M.occApply();
-    if (push !== false) {
+    if (push !== false && !(history.state && history.state.view === name)) {
       var u = new URL(location.href);
       if (name === 'plain') u.searchParams.delete('view'); else u.searchParams.set('view', name);
       try { history.pushState({ view: name }, '', u.pathname + u.search + u.hash); } catch (e) {}
@@ -487,7 +490,8 @@
     say: 'Made the computer speak',
     fruit: 'Found the fruiting body',
     temporal: 'Opened a holiday out of season',
-    sporify: 'Made a playlist and was noticed having feelings'
+    sporify: 'Made a playlist and was noticed having feelings',
+    zh: 'Typed 8888 and struck it rich'
   };
   M.egg = function (name) {
     var e = store.get('eggs', {});
@@ -588,6 +592,7 @@
   /* ---------- global clicks ---------- */
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('.adunit a, .adunit button')) M.egg('ad');
+    if (e.target.closest && e.target.closest('[data-palette]')) { e.preventDefault(); M.openPalette(); return; }
     var t = e.target.closest ? e.target.closest('[data-view],[data-export],[data-fortune]') : null;
     if (!t) return;
     if (t.hasAttribute('data-view')) {
@@ -602,22 +607,228 @@
       M.toast(M.fortune(), 5000);
     }
   });
-  window.addEventListener('popstate', function () {
-    var v = new URL(location.href).searchParams.get('view') || 'plain';
-    M.setView(v, false);
+  window.addEventListener('popstate', function (e) {
+    var v = (e.state && e.state.view) || new URL(location.href).searchParams.get('view') || 'plain';
+    if (v !== M.current) M.setView(v, false);
   });
+
+
+  /* ---------- skip link, palette, shortcuts, first-visit hint ---------- */
+  M.addSkipLink = function () {
+    if (document.getElementById('skip-link')) return;
+    var a = document.createElement('a');
+    a.id = 'skip-link'; a.href = '#app'; a.textContent = 'Skip to content';
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var app = document.getElementById('app');
+      if (!app) return;
+      if (!app.hasAttribute('tabindex')) app.setAttribute('tabindex', '-1');
+      app.focus(); try { app.scrollIntoView(); } catch (x) {}
+    });
+    document.body.insertBefore(a, document.body.firstChild);
+  };
+
+  var NOKEYS = { terminal: 1, nokia: 1, tv: 1 };
+  function isTyping(e) {
+    function is(n) { return n && n.tagName && (/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName) || n.isContentEditable); }
+    return is(e.target) || is(document.activeElement);
+  }
+  function keysCaptured() { var s = M.skins[M.current]; return !!(NOKEYS[M.current] || (s && s.keys === true)); }
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  var chord = isMac ? 'Cmd+K' : 'Ctrl+K';
+
+  M.step = function (d) {
+    var list = M.visible(), i = list.indexOf(M.current);
+    if (!list.length) return;
+    M.setView(list[(i < 0 ? (d > 0 ? -1 : 0) : i) + d < 0 ? list.length - 1 : ((i < 0 ? (d > 0 ? -1 : 0) : i) + d) % list.length]);
+  };
+
+  var pal = null;
+  function closePal() {
+    if (!pal) return;
+    var p = pal; pal = null;
+    p.root.remove();
+    ['bar', 'app'].forEach(function (id) { var n = document.getElementById(id); if (n) n.removeAttribute('inert'); });
+    if (p.prev && document.contains(p.prev) && p.prev.focus) { try { p.prev.focus(); } catch (e) {} }
+  }
+  function openShell(label, inner) {
+    closePal();
+    var root = document.createElement('div');
+    root.id = 'myc-pal';
+    root.innerHTML = '<div class="pal-box" role="dialog" aria-modal="true" aria-label="' + M.esc(label) + '">' + inner + '</div>';
+    var prev = document.activeElement;
+    document.body.appendChild(root);
+    ['bar', 'app'].forEach(function (id) { var n = document.getElementById(id); if (n) n.setAttribute('inert', ''); });
+    pal = { root: root, prev: prev, box: root.firstChild };
+    /* keys typed in the dialog stop here, so views and the Konami handler never see them */
+    root.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    root.addEventListener('mousedown', function (e) { if (e.target === root) closePal(); });
+    return pal;
+  }
+  function trapKeys(e) {
+    if (!pal) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePal(); return; }
+    if (e.key === 'Tab') {
+      var f = [].slice.call(pal.box.querySelectorAll('input, button, a[href]:not([role=option]), [tabindex="0"]'));
+      if (!f.length) { e.preventDefault(); return; }
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+    if (!pal.box.contains(e.target)) e.stopPropagation();
+  }
+  document.addEventListener('keydown', function (e) { if (pal) trapKeys(e); }, true);
+  document.addEventListener('keyup', function (e) { if (pal) e.stopPropagation(); }, true);
+
+  function fz(q, s, loose) {
+    s = String(s || '').toLowerCase();
+    var i = s.indexOf(q);
+    if (i >= 0) return 100 - Math.min(i, 60) + (i === 0 ? 30 : 0);
+    if (!loose || q.length < 3) return 0;
+    var p = 0, gaps = 0, last = -1;
+    for (var k = 0; k < s.length && p < q.length; k++) if (s.charAt(k) === q.charAt(p)) { if (last >= 0 && k - last > 1) gaps++; last = k; p++; }
+    return p === q.length ? Math.max(1, 25 - gaps * 4) : 0;
+  }
+  function paletteItems() {
+    var cur = M.current, out = [];
+    var mine = store.get('startView', null);
+    out.push({ g: 'Action', label: 'Random view', run: function () { var l = M.visible().filter(function (n) { return n !== cur; }); if (l.length) M.setView(M.pick(l)); } });
+    out.push({ g: 'Action', label: 'Copy link to this view', run: function () {
+      var u = new URL(location.href); u.hash = '';
+      u.searchParams.delete('egg'); u.searchParams.delete('compost');
+      if (cur === 'plain') u.searchParams.delete('view'); else u.searchParams.set('view', cur);
+      var url = u.href;
+      function done() { M.toast('Link copied: ' + url, 3500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { M.toast(url, 6000); });
+      else M.toast(url, 6000);
+    } });
+    if (mine === cur) out.push({ g: 'Action', label: 'Forget my start view', run: function () { try { localStorage.removeItem('myc.startView'); } catch (e) {} M.toast('Start view forgotten. The site picks a random view again.'); } });
+    else out.push({ g: 'Action', label: 'Make this my start view', extra: 'default home', run: function () { store.set('startView', cur); M.toast('Saved. This site will open on the ' + (M.skins[cur].label || cur) + ' view.'); } });
+    if (typeof M.setHoliday === 'function') out.push({ g: 'Action', label: 'Turn holiday decorations ' + (M.occasion ? 'off' : 'on'), extra: 'christmas snow', run: function () { M.setHoliday(!M.occasion); } });
+    out.push({ g: 'Action', label: 'Keyboard shortcuts', extra: 'help keys', run: function () { setTimeout(M.openHelp, 0); } });
+    M.visible().forEach(function (n) {
+      var s = M.skins[n];
+      out.push({ g: 'View', label: (s.label || n) + (n === cur ? ' (current)' : ''), key: s.label || n, extra: s.title, href: n === 'plain' ? './' : '?view=' + n, run: function () { M.setView(n); } });
+    });
+    M.PAGES.forEach(function (q) { out.push({ g: 'Page', label: q[1], extra: q[0], href: q[0] + '/' }); });
+    (H.works || []).forEach(function (w) {
+      var u = M.href(w);
+      out.push({ g: 'Work', label: w.title, extra: (w.tags || []).join(' ') + ' ' + (w.blurb || ''), sub: w.blurb,
+        href: u ? (M.dead(u) ? M.wayback(u) : u) : null, run: u ? null : function () { M.setView('encyclopedia'); } });
+    });
+    return out;
+  }
+  function paletteFilter(all, q) {
+    q = q.toLowerCase().trim();
+    if (!q) return all.filter(function (it) { return it.g === 'Action' || it.g === 'View'; });
+    var toks = q.split(/\s+/);
+    return all.map(function (it) {
+      var sc = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var t = toks[i], a = Math.max(fz(t, it.key || it.label, true) * 2, fz(t, it.label, true) * 2, fz(t, it.extra, false) * .6);
+        if (!a) return { it: it, sc: 0 };
+        sc += a;
+      }
+      return { it: it, sc: sc };
+    }).filter(function (r) { return r.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 14).map(function (r) { return r.it; });
+  }
+  M.openPalette = function () {
+    var all = paletteItems(), res = [], sel = 0;
+    var p = openShell('Command palette',
+      '<div class="pal-head"><input class="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" ' +
+      'aria-label="Search views, pages, works and actions" placeholder="Search views, pages, works, actions" autocomplete="off" spellcheck="false">' +
+      '<button type="button" class="pal-x" aria-label="Close">esc</button></div>' +
+      '<ul id="pal-list" role="listbox" aria-label="Results"></ul><p class="pal-foot" id="pal-count" role="status" aria-live="polite"></p>' +
+      '<p class="pal-foot">Up and down to move, Enter to open, Esc to close.</p>');
+    var input = p.box.querySelector('input'), list = p.box.querySelector('#pal-list'), count = p.box.querySelector('#pal-count');
+    function draw() {
+      list.innerHTML = res.map(function (it, i) {
+        var attrs = 'role="option" id="pal-o' + i + '" aria-selected="' + (i === sel) + '" tabindex="-1" href="' + M.esc(it.href || '#') + '"';
+        return '<li role="presentation"><a ' + attrs + ' data-i="' + i + '"' + (i === sel ? ' class="sel"' : '') + '><span class="pal-g">' + it.g + '</span> ' +
+          '<span class="pal-l">' + M.esc(it.label) + '</span>' + (it.sub ? '<span class="pal-s">' + M.esc(it.sub.length > 90 ? it.sub.slice(0, 88) + '…' : it.sub) + '</span>' : '') + '</a></li>';
+      }).join('');
+      count.textContent = res.length ? res.length + ' result' + (res.length === 1 ? '' : 's') : 'No results';
+      if (res.length) { input.setAttribute('aria-activedescendant', 'pal-o' + sel); var el = list.querySelector('.sel'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
+      else input.removeAttribute('aria-activedescendant');
+    }
+    function refresh() { res = paletteFilter(all, input.value); sel = 0; draw(); }
+    function go(i) {
+      var it = res[i]; if (!it) return;
+      var a = list.querySelector('[data-i="' + i + '"]');
+      if (it.run) { closePal(); it.run(); }
+      else if (it.href) { closePal(); location.href = it.href; }
+    }
+    input.addEventListener('input', refresh);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (res.length) { sel = (sel + 1) % res.length; draw(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (res.length) { sel = (sel - 1 + res.length) % res.length; draw(); } }
+      else if (e.key === 'Home' && e.ctrlKey) { sel = 0; draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(sel); }
+    });
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-i]'); if (!a) return;
+      var it = res[+a.getAttribute('data-i')];
+      if (e.ctrlKey || e.metaKey || e.shiftKey) { if (it && it.href && !it.run) { closePal(); } return; }
+      e.preventDefault(); go(+a.getAttribute('data-i'));
+    });
+    p.box.querySelector('.pal-x').addEventListener('click', closePal);
+    refresh();
+    input.focus();
+  };
+  M.openHelp = function () {
+    var rows = [[chord + ' or /', 'Open the command palette'], ['[', 'Previous view'], [']', 'Next view'], ['?', 'Show this list'], ['Esc', 'Close a dialog'],
+      ['Up Up Down Down Left Right Left Right B A', 'You will know']];
+    var p = openShell('Keyboard shortcuts',
+      '<div class="pal-head"><h2 class="pal-h">Keyboard shortcuts</h2><button type="button" class="pal-x" aria-label="Close">esc</button></div>' +
+      '<table class="pal-keys">' + rows.map(function (r) { return '<tr><th scope="row"><kbd>' + M.esc(r[0]) + '</kbd></th><td>' + M.esc(r[1]) + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="pal-foot">Single-key shortcuts are off while you type, and in the Terminal, Nokia and TV views, which use the keys themselves. ' + chord + ' works everywhere.</p>');
+    p.box.querySelector('.pal-x').addEventListener('click', closePal);
+    p.box.querySelector('.pal-x').focus();
+  };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.isComposing) return;
+    var k = e.key;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (k === 'k' || k === 'K')) { e.preventDefault(); M.openPalette(); return; }
+    if (pal || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (isTyping(e) || keysCaptured()) return;
+    if (k === '/' && !e.shiftKey) { e.preventDefault(); M.openPalette(); }
+    else if (k === '?') { e.preventDefault(); M.openHelp(); }
+    else if (!e.shiftKey && (k === '[' || k === ']')) { M.step(k === ']' ? 1 : -1); }
+  });
+
+  /* first visit: one small pointer to the view bar and the palette. Shown once, ever. */
+  M.hintMaybe = function () {
+    if (store.get('hintSeen', false) || document.getElementById('myc-hint')) return;
+    store.set('hintSeen', true);
+    var h = document.createElement('div');
+    h.id = 'myc-hint'; h.setAttribute('role', 'status');
+    h.innerHTML = '<span>This site has many looks. Pick one here, or press ' + chord + '.</span> <button type="button" aria-label="Dismiss">&times;</button>';
+    function bye() { clearTimeout(t); h.remove(); }
+    h.addEventListener('click', bye);
+    document.body.appendChild(h);
+    var t = setTimeout(bye, 12000);
+  };
 
   M.boot = function () {
     var params = new URL(location.href).searchParams;
     var start = params.get('view');
     if (!start || !M.skins[start]) {
-      var pool = M.order.filter(function (n) { return !M.skins[n].hidden; });
-      start = pool[Math.floor(Math.random() * pool.length)];
+      var mine = store.get('startView', null);
+      if (!params.get('view') && mine && M.skins[mine] && M.visible().indexOf(mine) >= 0) start = mine;
+      else {
+        var pool = M.order.filter(function (n) { return !M.skins[n].hidden; });
+        start = pool[Math.floor(Math.random() * pool.length)];
+        /* on phones the two desktop parodies give way to the phone parody (random pick only) */
+        if (!params.get('view') && (start === 'desktop' || start === 'aero') && M.skins.nokia &&
+            window.matchMedia && matchMedia('(max-width: 600px) and (pointer: coarse)').matches) start = 'nokia';
+      }
     }
-    /* on phones the two desktop parodies give way to the phone parody */
-    if (!params.get('view') && (start === 'desktop' || start === 'aero') && M.skins.nokia &&
-        window.matchMedia && matchMedia('(max-width: 600px) and (pointer: coarse)').matches) start = 'nokia';
     M.setView(start, false);
+    /* tag the first history entry so Back can return to it, even when the address has no ?view= */
+    try { history.replaceState({ view: M.current }, '', location.href); } catch (e) {}
+    M.addSkipLink();
+    M.hintMaybe();
     if (params.get('egg') === 'source') M.egg('source');
     if (params.get('holiday') === '1' && !M.holiday) M.setHoliday(true);
     else if (M.holidayBoot) M.holidayBoot();

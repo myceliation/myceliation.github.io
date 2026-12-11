@@ -165,6 +165,9 @@ MYC.register('desktop', {
           wrap('- Changes you make to this file are not saved.', 72), '', rule, '',
           '5. LICENSE', '', wrap(H.site.license.name + '. ' + H.site.license.summary, 72), '']).join(nl);
     }
+    APPS.beatup = { title: 'BEATUP.EXE', icon: 'app', w: 320, body: function () {
+      return '<div class="pane msgbox"><div class="mi">' + ICON.app + '</div><p>Loading BEATUP.EXE... The assistant says it cannot help with that.</p></div>';
+    }, init: function () { T(function () { location.href = 'shame/?fight=1'; }, 700); } };
     APPS.midi = { title: 'MIDI Player', icon: 'midi', w: 360, body: function () {
       return '<div class="pane">' + JUKEBOX.widget({ inst: 'square' }) + '<p class="small">All tunes are in the public domain. Instruments are synthesized; no sound files are used.</p></div>';
     }, init: function (w) { JUKEBOX.wire(w.querySelector('.jukebox'), function () { M.egg('midi'); }); } };
@@ -394,7 +397,7 @@ MYC.register('desktop', {
       var el = document.createElement('div');
       el.className = 'elf' + (oc && od ? ' occ-' + oc.id + (oc.id === 'christmas' ? '' : ' costume') : '');
       el.innerHTML = '<div class="bubble"><p class="say"></p><p class="opts">' +
-        ['joke:Tell me a joke', 'sing:Sing a song', 'fortune:Read my fortune', 'search:Search the Internet', 'bye:Go away'].map(function (o) {
+        ['joke:Tell me a joke', 'sing:Sing a song', 'fortune:Read my fortune', 'search:Search the Internet', 'fight:Fight me', 'bye:Go away'].map(function (o) {
           var p = o.split(':'); return '<button data-elf="' + p[0] + '">' + p[1] + '</button>';
         }).join('') + '</p></div>' +
         '<div class="body3d" title="Sporzi"><i class="hat"></i><i class="bell"></i><i class="head"></i><i class="eye l"></i><i class="eye r"></i><i class="grin"></i><i class="torso"></i><i class="cos a"></i><i class="cos b"></i><i class="cos c"></i></div>';
@@ -414,12 +417,13 @@ MYC.register('desktop', {
           else if (a === 'sing') { var t = hol ? M.pick(['jingle', 'wish', 'auld']) : M.pick(['greensleeves', 'ode', 'twinkle']); talk('La la la! Here is ' + JUKEBOX.TUNES[t].title + '!', false); JUKEBOX.play(t, M.pick(['kazoo', 'bagpipe', 'square'])); }
           else if (a === 'fortune') talk(M.fortune(), true);
           else if (a === 'search') { talk('Opening Spore! It is my favorite search engine. It is the only one I know.', false); T(function () { M.setView('search'); }, 1500); }
+          else if (a === 'fight') { talk('Eek! Please be gentle. I only have one hat!', true); T(function () { location.href = 'shame/?fight=1'; }, 1800); }
           else if (a === 'bye') { talk('Okay! I will be back in two minutes. I always come back.', true); T(function () { el.remove(); T(elf, 120000); }, 2200); }
         };
       });
     }
 
-    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'midi', 'snowglobe', 'gifs', 'pages', 'fortune'];
+    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'midi', 'snowglobe', 'gifs', 'pages', 'fortune', 'beatup'];
 
     function open(key, extra) {
       var a = APPS[key];

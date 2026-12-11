@@ -1,0 +1,152 @@
+{
+ "newyear": {
+  "greeting": "Happy New Year!",
+  "facts": [
+   "Romans exchanged honey, figs, dates, and coins as good-luck gifts at the January Kalends.",
+   "In Scotland, first-footing after Hogmanay traditionally brings coal, shortbread, salt, or whisky.",
+   "Eating black-eyed peas on New Year's Day is an American Southern custom tied to luck."
+  ]
+ },
+ "lunarnewyear": {
+  "greeting": "Happy Lunar New Year!",
+  "facts": [
+   "Red envelopes hold money to pass wishes for luck and ward off evil during Lunar New Year.",
+   "Dumplings shaped like ancient gold ingots are eaten to invite wealth.",
+   "Kumquat trees and orange fruits symbolize prosperity in many Lunar New Year homes.",
+   "Cleaning before the new year sweeps away bad luck, but sweeping on the day may remove good fortune."
+  ]
+ },
+ "valentine": {
+  "greeting": "Happy Valentine's Day!",
+  "facts": [
+   "In medieval England, birds were said to choose their mates on Saint Valentine's Day.",
+   "Violets and roses became Valentine emblems; violets signified faithfulness.",
+   "Handmade paper valentines with lace and pressed flowers became popular in Victorian England.",
+   "Chocolate became a Valentine gift after nineteenth-century confectioners marketed heart-shaped boxes."
+  ]
+ },
+ "mardigras": {
+  "greeting": "Happy Mardi Gras!",
+  "facts": [
+   "Mardi Gras is the feast before Lent, when rich foods like eggs, butter, and meat were used up.",
+   "King cake hides a small baby or bean; the finder hosts the next gathering.",
+   "Purple, green, and gold became official Mardi Gras colors; they stand for justice, faith, power.",
+   "Pancakes are eaten on Shrove Tuesday in many countries to use up milk and eggs."
+  ]
+ },
+ "stpatrick": {
+  "greeting": "Happy St. Patrick's Day!",
+  "facts": [
+   "Legend says Saint Patrick used the three-leaved shamrock to explain the Trinity.",
+   "Corned beef and cabbage became an Irish-American Saint Patrick's Day meal, more common in America than Ireland.",
+   "Wearing green on Saint Patrick's Day is tied to Ireland as the Emerald Isle and to the shamrock.",
+   "Large public Saint Patrick's Day parades developed in Irish diaspora communities in America."
+  ]
+ },
+ "easter": {
+  "greeting": "Happy Easter!",
+  "facts": [
+   "Easter eggs symbolize rebirth; in medieval Europe eggs forbidden during Lent were saved and decorated.",
+   "Hot cross buns are spiced buns marked with a cross, traditionally eaten on Good Friday.",
+   "The Easter hare comes from German folklore about a hare bringing colored eggs to children.",
+   "Lamb is a traditional Easter meal, tied to spring and to the Paschal lamb."
+  ]
+ },
+ "aprilfools": {
+  "greeting": "Happy April Fools' Day!",
+  "facts": [
+   "In France and Italy, April 1 pranks often involve secretly pinning a paper fish to a victim's back.",
+   "In Scotland, April Fools' Day was once called Huntigowk; people were sent on foolish errands.",
+   "In England, pranks after midday are said to make the prankster the fool.",
+   "Newspapers and broadcasters have a long tradition of publishing false stories on April 1."
+  ]
+ },
+ "mayday": {
+  "greeting": "Happy May Day!",
+  "facts": [
+   "May Day has roots in old European spring festivals marking the start of summer and growth.",
+   "Maypoles are cut from trees, decorated with ribbons and flowers, and danced around.",
+   "Hawthorn blossoms, called mayflowers, are a traditional May Day decoration.",
+   "Leaving small baskets of flowers on doorsteps is an old May Day custom in the United States."
+  ]
+ },
+ "midsummer": {
+  "greeting": "Happy Midsummer!",
+  "facts": [
+   "Midsummer traditions honor the summer solstice, the longest day of the year.",
+   "In Sweden, maypoles and birch branches decorate homes for Midsummer.",
+   "St. John's wort, a yellow flower, is gathered at midsummer and used in folk protection charms.",
+   "Bonfires were lit at midsummer in northern Europe to ward off spirits and celebrate light."
+  ]
+ },
+ "july4": {
+  "greeting": "Happy Fourth of July!",
+  "facts": [
+   "Fourth of July meals often feature corn, watermelon, and strawberries at the height of their season.",
+   "Fireworks were used at early Independence Day celebrations and remain central.",
+   "Picnics and outdoor feasts became common as the holiday spread in the nineteenth century.",
+   "Early Fourth of July celebrations included bonfires, bells, and parades rather than cookouts."
+  ]
+ },
+ "halloween": {
+  "greeting": "Happy Halloween!",
+  "facts": [
+   "Carved turnips in Ireland and Scotland preceded the American jack-o'-lantern pumpkin.",
+   "Apple bobbing is an old Halloween game once used for love divination.",
+   "Samhain marked the end of harvest and start of winter, when livestock were brought in."
+  ]
+ },
+ "muertos": {
+  "greeting": "Feliz Día de Muertos!",
+  "facts": [
+   "Marigolds are called flowers of the dead and their scent is said to guide spirits home.",
+   "Pan de muerto is a sweet bread baked for Day of the Dead offerings.",
+   "Sugar skulls decorated with bright icing and names are placed on ofrendas.",
+   "Families clean and decorate graves with candles, food, and flowers to remember the dead."
+  ]
+ },
+ "diwali": {
+  "greeting": "Happy Diwali!",
+  "facts": [
+   "Small oil lamps called diyas are lit to welcome Lakshmi and symbolize light over darkness.",
+   "Rangoli patterns made with rice flour, sand, or flower petals decorate thresholds.",
+   "Sweets made from milk, nuts, and sugar are exchanged during Diwali.",
+   "Doorways are cleaned and decorated with marigold garlands and mango leaves."
+  ]
+ },
+ "thanksgiving": {
+  "greeting": "Happy Thanksgiving!",
+  "facts": [
+   "Corn, squash, and beans known as the Three Sisters were staple Native American crops.",
+   "Turkey became the centerpiece of Thanksgiving meals in nineteenth-century America.",
+   "Pumpkin pie and cranberry sauce are modern staples tied to native ingredients.",
+   "Early harvest feasts included venison and wild fowl, not the modern meal."
+  ]
+ },
+ "hanukkah": {
+  "greeting": "Happy Hanukkah!",
+  "facts": [
+   "Latkes are fried in oil to recall the miracle of the temple oil.",
+   "Sufganiyot, jelly doughnuts fried in oil, are a Hanukkah food in Israel and elsewhere.",
+   "The menorah holds eight candles plus a helper candle called the shamash.",
+   "Dreidel games were played with nuts or coins as tokens."
+  ]
+ },
+ "yule": {
+  "greeting": "Happy Yule!",
+  "facts": [
+   "The Yule log was a large oak or ash log burned in the hearth at the winter solstice.",
+   "Mistletoe was gathered from oaks and hung in winter as a protective evergreen charm.",
+   "Wassail was spiced ale or cider drunk to toast the health of apple trees."
+  ]
+ },
+ "christmas": {
+  "greeting": "Merry Christmas!",
+  "facts": [
+   "Christmas trees spread from German-speaking lands to Britain and America in the 1800s.",
+   "Mince pies once contained chopped meat, suet, dried fruit, and spices.",
+   "Holly and ivy were used to decorate homes for Christmas long before the tree.",
+   "Plum pudding, now a steamed suet and dried-fruit pudding, evolved from medieval frumenty."
+  ]
+ }
+}

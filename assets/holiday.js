@@ -211,6 +211,7 @@
     var H = window.HUB || {};
     return '<span class="bar-hol"><a href="#" data-holiday title="' + M.esc((main ? main.name : 'Holidays') + (o ? ': decorations on. Click to turn them off.' : ': decorations off. Click to turn them on.')) + '">' +
       (main ? main.emoji : '❄') + (o ? ' on' : '') + '</a>' + (extra ? ' ' + extra : '') +
+      (o && !o.season ? ' <a href="#" data-occcard title="Old recordings and facts for ' + M.esc(o.name) + '">📻 radio</a>' : '') +
       (M.holiday && H.holiday && H.holiday.playlist ? ' <a href="' + M.esc(H.holiday.playlist) + '">🎄 playlist</a>' : '') +
       (M.holiday && H.holiday && H.holiday.theme ? ' <a href="' + M.esc(H.holiday.theme) + '" title="Holiday theme: Grinch&rsquo;s Ultimatum by Pilotredsun, played by Latchezar Dimitrov">🎻 theme</a>' : '') + '</span>';
   };
@@ -228,6 +229,35 @@
     M.toast('Temporal access: it is now ' + o.name + '. Reload the page to return to the present.', 4500);
   };
   M.holidayBoot = function () { M.occApply(); };
+
+  /* holiday card: public-domain recordings (before 1926, streamed from the Internet Archive) and a few facts */
+  var cardData = null;
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function occCard() {
+    var old = document.getElementById('occ-card'); if (old) { old.remove(); return; }
+    var o = current(); if (!o || o.season) return;
+    var d = document.createElement('div'); d.id = 'occ-card'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', o.name + ' radio');
+    d.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><h3>' + o.emoji + ' ' + M.esc(o.name) + '</h3><p class="occ-wait">Tuning in…</p>';
+    document.body.appendChild(d);
+    d.querySelector('.x').addEventListener('click', function () { d.remove(); });
+    (cardData ? Promise.resolve(cardData) : Promise.all([getJSON('data/holiday-audio.json'), getJSON('data/occasion-facts.json')]).then(function (r) { cardData = r; return r; }))
+      .then(function (r) {
+        if (!d.isConnected) return;
+        var A = r[0][o.id] || [], F = r[1][o.id] || {};
+        var fact = (F.facts || [])[Math.floor(Math.random() * ((F.facts || []).length || 1))];
+        d.querySelector('.occ-wait').outerHTML = (F.greeting ? '<p><b>' + M.esc(F.greeting) + '</b></p>' : '') +
+          (fact ? '<p class="occ-fact">' + M.esc(fact) + '</p>' : '') +
+          (A.length ? '<ol class="occ-tracks">' + A.map(function (t) {
+            return '<li><span>' + M.esc(t.t) + (t.by ? ', ' + M.esc(t.by) : '') + ' (' + t.y + ')</span><audio controls preload="none" src="' + M.esc(t.src) + '"></audio>' +
+              '<a href="https://archive.org/details/' + encodeURIComponent(t.id) + '">source</a></li>'; }).join('') + '</ol><p class="occ-note">Recordings made before 1926 are in the public domain in the United States. They play from the Internet Archive.</p>'
+            : '<p class="occ-note">No old recordings for this one yet.</p>');
+        d.querySelectorAll('audio').forEach(function (a) { a.addEventListener('play', function () { d.querySelectorAll('audio').forEach(function (b) { if (b !== a) b.pause(); }); }); });
+      }).catch(function () { var w = d.querySelector('.occ-wait'); if (w) w.textContent = 'The radio could not tune in.'; });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-occcard]'); if (!t) return;
+    e.preventDefault(); occCard();
+  });
 
   /* temporal access chooser */
   function chooser() {

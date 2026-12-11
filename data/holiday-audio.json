@@ -1,0 +1,289 @@
+{
+ "christmas": [
+  {
+   "t": "Christmas Bells",
+   "by": "Robert Gayler",
+   "y": 1919,
+   "id": "christmasbells1919",
+   "src": "https://archive.org/download/christmasbells1919/christmasbells1919.mp3"
+  },
+  {
+   "t": "Voices of Christmas Past - 1898 to 1922",
+   "by": "Dawn of Sound - Vintage Audio on the Net",
+   "y": 1922,
+   "id": "Voices_of_Christmas_Past_1898_to_1922",
+   "src": "https://archive.org/download/Voices_of_Christmas_Past_1898_to_1922/24-VoicesOfChristmasPast-NetcastVersion.mp3"
+  },
+  {
+   "t": "Silent Night",
+   "by": "Elizabeth Spencer, Harry Anthony and James F. Harrison",
+   "y": 1912,
+   "id": "silent1912",
+   "src": "https://archive.org/download/silent1912/silent1912.mp3"
+  }
+ ],
+ "newyear": [
+  {
+   "t": "AULD LANG SYNE",
+   "by": "AULD LANG SYNE",
+   "y": 1909,
+   "id": "78_auld-lang-syne_auld-lang-syne_gbia0298939a",
+   "src": "https://archive.org/download/78_auld-lang-syne_auld-lang-syne_gbia0298939a/AULD%20LANG%20SYNE%20-%20AULD%20LANG%20SYNE.mp3"
+  },
+  {
+   "t": "Auld Lang Syne And Old Oaken Bucket",
+   "by": "Moore & Davis",
+   "y": 1923,
+   "id": "78_auld-lang-syne-and-old-oaken-bucket_moore--davis-woodworth_gbia0008732b",
+   "src": "https://archive.org/download/78_auld-lang-syne-and-old-oaken-bucket_moore--davis-woodworth_gbia0008732b/Auld%20Lang%20Syne%20And%20Old%20Oaken%20Bucket%20-%20Moore%20%26%20Davis.mp3"
+  },
+  {
+   "t": "AULD LANG SYNE WITH VARIATIONS",
+   "by": "",
+   "y": 1905,
+   "id": "78_auld-lang-syne-with-variations_gbia0302565a",
+   "src": "https://archive.org/download/78_auld-lang-syne-with-variations_gbia0302565a/AULD%20LANG%20SYNE%20WITH%20VARIATIONS.mp3"
+  }
+ ],
+ "halloween": [
+  {
+   "t": "Danse Macabre (Dance of Death)",
+   "by": "Philadelphia Symphony Orchestra",
+   "y": 1925,
+   "id": "78_danse-macabre-dance-of-death_philadelphia-symphony-orchestra-saint-sens-leopold_gbia0335078b",
+   "src": "https://archive.org/download/78_danse-macabre-dance-of-death_philadelphia-symphony-orchestra-saint-sens-leopold_gbia0335078b/Danse%20Macabre%20%28Dance%20of%20Death%29%20-%20Philadelphia%20Symphony%20Orchestra.mp3"
+  },
+  {
+   "t": "Ragtime Goblin Man",
+   "by": "Arizona Jack",
+   "y": 1913,
+   "id": "78_ragtime-goblin-man_arizona-jack-tilzer_gbia3014601b",
+   "src": "https://archive.org/download/78_ragtime-goblin-man_arizona-jack-tilzer_gbia3014601b/Ragtime%20Goblin%20Man%20-%20Arizona%20Jack%20-%20TILZER.mp3"
+  },
+  {
+   "t": "Danse Macabre Op.40 pt1",
+   "by": "Philadelphia Orch",
+   "y": 1925,
+   "id": "78_danse-macabre-op40-pt1_philadelphia-orch",
+   "src": "https://archive.org/download/78_danse-macabre-op40-pt1_philadelphia-orch/D_1121_A_27929.mp3"
+  }
+ ],
+ "valentine": [
+  {
+   "t": "It's hard to kiss your sweetheart when the last kiss means good-bye",
+   "by": "Arthur C. Clough",
+   "y": 1909,
+   "id": "edgm-10251",
+   "src": "https://archive.org/download/edgm-10251/edgm-10251.mp3"
+  },
+  {
+   "t": "Goodbye, Sweetheart, Goodbye",
+   "by": "Herbert Goddard (Emilo De Gogorza)",
+   "y": 1901,
+   "id": "HerbertGoddardEmiloDeGogorza",
+   "src": "https://archive.org/download/HerbertGoddardEmiloDeGogorza/HerbertGoddardEmiloDeGogorza-GoodbyeSweetheartGoodbye.mp3"
+  },
+  {
+   "t": "Let Me Call You Sweetheart",
+   "by": "Harry Raderman's Dance Orchestra",
+   "y": 1924,
+   "id": "78_let-me-call-you-sweetheart_harry-radermans-dance-orchestra-beth-slater-whitson-l_gbia0082994a",
+   "src": "https://archive.org/download/78_let-me-call-you-sweetheart_harry-radermans-dance-orchestra-beth-slater-whitson-l_gbia0082994a/Let%20Me%20Call%20You%20Sweetheart%20-%20Harry%20Raderman%27s%20Dance%20Orchestra.mp3"
+  }
+ ],
+ "stpatrick": [
+  {
+   "t": "My Wild Irish Rose",
+   "by": "Brunswick Quartet",
+   "y": 1910,
+   "id": "BrunswickQuartet",
+   "src": "https://archive.org/download/BrunswickQuartet/BrunswickQuartet-MyWildIrishRose.mp3"
+  },
+  {
+   "t": "Tom Ennis - Irish Reels Medley No 6",
+   "by": "Tom Ennis",
+   "y": 1917,
+   "id": "Tom_Ennis_Irish_Reels_Medley_No_6",
+   "src": "https://archive.org/download/Tom_Ennis_Irish_Reels_Medley_No_6/Tom_Ennis-Irish_Reels_Medley_No_6.mp3"
+  },
+  {
+   "t": "Irish Polkas",
+   "by": "Tom Ennis and John Gerrity",
+   "y": 1922,
+   "id": "TomEnnisAndJohnGerrityIrishPolkas",
+   "src": "https://archive.org/download/TomEnnisAndJohnGerrityIrishPolkas/TomEnnisAndJohnGerrity-IrishPolkas.mp3"
+  }
+ ],
+ "july4": [
+  {
+   "t": "The Stars and Stripes Forever",
+   "by": "John Philip Sousa's Band",
+   "y": 1906,
+   "id": "starsstrp1906",
+   "src": "https://archive.org/download/starsstrp1906/starsstrp1906.mp3"
+  },
+  {
+   "t": "The Star Spangled Banner",
+   "by": "Margaret Woodrow Wilson",
+   "y": 1915,
+   "id": "MargaretWoodrowWilson",
+   "src": "https://archive.org/download/MargaretWoodrowWilson/MargaretWoodrowWilson-TheStarSpangledBanner.mp3"
+  }
+ ],
+ "thanksgiving": [
+  {
+   "t": "Harvest Home",
+   "by": "Michael Coleman",
+   "y": 1921,
+   "id": "MichaelColemanHarvestHome",
+   "src": "https://archive.org/download/MichaelColemanHarvestHome/Michael_Coleman__Harvest_Home_Jim_Colemans.mp3"
+  },
+  {
+   "t": "When the Harvest Moon is Shining on the River",
+   "by": "Byron G. Harlan",
+   "y": 1905,
+   "id": "WhenTheHarvestMoonIsShiningOnTheRiver",
+   "src": "https://archive.org/download/WhenTheHarvestMoonIsShiningOnTheRiver/WhenTheHarvestMoonIsShiningOnTheRiver.mp3"
+  },
+  {
+   "t": "Thanksgiving Hymn",
+   "by": "Amy Ellerman",
+   "y": 1923,
+   "id": "78_thanksgiving-hymn_amy-ellerman-mrs-wm-jennings-bryan_gbia0486602a",
+   "src": "https://archive.org/download/78_thanksgiving-hymn_amy-ellerman-mrs-wm-jennings-bryan_gbia0486602a/Thanksgiving%20Hymn%20-%20Amy%20Ellerman%20-%20Mrs.%20Wm.%20Jennings%20Bryan.mp3"
+  }
+ ],
+ "easter": [
+  {
+   "t": "Easter Fantasia",
+   "by": "Peerless Orchestra",
+   "y": 1918,
+   "id": "78_easter-fantasia_peerless-orchestra-m-l-lake_gbia0083299b",
+   "src": "https://archive.org/download/78_easter-fantasia_peerless-orchestra-m-l-lake_gbia0083299b/Easter%20Fantasia%20-%20Peerless%20Orchestra%20-%20M.%20L.%20Lake.mp3"
+  },
+  {
+   "t": "Bells of Joy - Easter Carol",
+   "by": "The Carol Singers",
+   "y": 1917,
+   "id": "78_bells-of-joy-easter-carol_the-carol-singers-john-shepherd_gbia0083496a",
+   "src": "https://archive.org/download/78_bells-of-joy-easter-carol_the-carol-singers-john-shepherd_gbia0083496a/Bells%20of%20Joy%20-%20Easter%20Carol%20-%20The%20Carol%20Singers.mp3"
+  },
+  {
+   "t": "Alleluia - A joyous Easter Hymn",
+   "by": "Frieda HEMPEL - Sopran",
+   "y": 1924,
+   "id": "alleluiada676",
+   "src": "https://archive.org/download/alleluiada676/Alleluia%20DA%20676.mp3"
+  }
+ ],
+ "mayday": [
+  {
+   "t": "It came with the merry May, love",
+   "by": "tosti, f. paolo ; whyte-melville, g. j. ; keyes, margaret",
+   "y": 1911,
+   "id": "loc-jukebox-762768-it-came-with-the-merry-may-love",
+   "src": "https://archive.org/download/loc-jukebox-762768-it-came-with-the-merry-may-love/jukebox-762768_it-came-with-the-merry-may-love.mp3"
+  }
+ ],
+ "mardigras": [
+  {
+   "t": "New Orleans Stomp (Shimmy One Step)",
+   "by": "King Oliver's Jazz Band",
+   "y": 1923,
+   "id": "king-olivers-jazz-band-new-orleans-stomp-shimmy-one-step-columbia-13003-d-81304-",
+   "src": "https://archive.org/download/king-olivers-jazz-band-new-orleans-stomp-shimmy-one-step-columbia-13003-d-81304-/King%20Oliver%27s%20Jazz%20Band%20-%20New%20Orleans%20Stomp%2C%20Shimmy%20One%20Step%20-%20Columbia%2013003D%2C%2081304%2C%20Matrix%2081304%202-1%20-%20October%2016%2C%201923.mp3"
+  },
+  {
+   "t": "Carnival of Venice",
+   "by": "Raymond C. Ellis",
+   "y": 1920,
+   "id": "78_carnival-of-venice_raymond-c.-ellis-arban_gbia0005899a",
+   "src": "https://archive.org/download/78_carnival-of-venice_raymond-c.-ellis-arban_gbia0005899a/Carnival%20of%20Venice%20-%20Raymond%20C.%20Ellis%20-%20Arban.mp3"
+  },
+  {
+   "t": "'Way Down Yonder in New Orleans",
+   "by": "Vernon Dalhart",
+   "y": 1922,
+   "id": "78_way-down-yonder-in-new-orleans_vernon-dalhart-creamer-and-layton_gbia0085779b",
+   "src": "https://archive.org/download/78_way-down-yonder-in-new-orleans_vernon-dalhart-creamer-and-layton_gbia0085779b/%27Way%20Down%20Yonder%20in%20New%20Orleans%20-%20Vernon%20Dalhart.mp3"
+  }
+ ],
+ "aprilfools": [
+  {
+   "t": "Okeh Laughing Record",
+   "by": "Okeh",
+   "y": 1923,
+   "id": "Okeh",
+   "src": "https://archive.org/download/Okeh/Okeh-OkehLaughingRecord.mp3"
+  }
+ ],
+ "midsummer": [
+  {
+   "t": "The Story of Midsummer Night's Dream Part 2; The Story of Midsummer Night's Dream Part 1",
+   "by": "Edna Bailey",
+   "y": 1916,
+   "id": "78_the-story-of-midsummer-nights-dream-part-1_edna-bailey_gbia0083184",
+   "src": "https://archive.org/download/78_the-story-of-midsummer-nights-dream-part-1_edna-bailey_gbia0083184/01%20-%20The%20Story%20of%20Midsummer%20Nights%20Dream%20Part%201%20-%20Edna%20Bailey-restored.mp3"
+  },
+  {
+   "t": "Midsummer Night's Dream",
+   "by": "Philadelphia Symphony Orchestra",
+   "y": 1918,
+   "id": "PhiladelphiaSymphonyOrchestra",
+   "src": "https://archive.org/download/PhiladelphiaSymphonyOrchestra/PhiladelphiaSymphonyOrchestra-MidsummerNightsDream.mp3"
+  },
+  {
+   "t": "IN SUMMERTIME ON BREDON",
+   "by": "FRANK STUART",
+   "y": 1925,
+   "id": "78_in-summertime-on-bredon_frank-stuart-graham-peel_gbia3036344b",
+   "src": "https://archive.org/download/78_in-summertime-on-bredon_frank-stuart-graham-peel_gbia3036344b/IN%20SUMMERTIME%20ON%20BREDON%20-%20FRANK%20STUART%20-%20Graham%20Peel.mp3"
+  }
+ ],
+ "muertos": [
+  {
+   "t": "La Paloma",
+   "by": "Zelie DeLussen",
+   "y": 1903,
+   "id": "lapaloma1903",
+   "src": "https://archive.org/download/lapaloma1903/lapaloma1903.mp3"
+  },
+  {
+   "t": "Leona Williams - Mexican Blues",
+   "by": "Leona Williams",
+   "y": 1922,
+   "id": "LeonaWilliams-MexicanBlues",
+   "src": "https://archive.org/download/LeonaWilliams-MexicanBlues/Leona_Williams-Mexican_Blues-1922.mp3"
+  },
+  {
+   "t": "LA PALOMA (THE DOVE)",
+   "by": "VINCENT LOPEZ AND HIS HOTEL PENNSYLVANIA ORCHESTRA",
+   "y": 1922,
+   "id": "78_la-paloma-the-dove_vincent-lopez-and-his-hotel-pennsylvania-orchestra-yradier_gbia0467903a",
+   "src": "https://archive.org/download/78_la-paloma-the-dove_vincent-lopez-and-his-hotel-pennsylvania-orchestra-yradier_gbia0467903a/LA%20PALOMA%20%28THE%20DOVE%29%20-%20VINCENT%20LOPEZ%20AND%20HIS%20HOTEL%20PENNSYLVANIA%20ORCHESTRA.mp3"
+  }
+ ],
+ "yule": [
+  {
+   "t": "Christmas Bells",
+   "by": "Robert Gayler",
+   "y": 1919,
+   "id": "christmasbells1919",
+   "src": "https://archive.org/download/christmasbells1919/christmasbells1919.mp3"
+  },
+  {
+   "t": "Voices of Christmas Past - 1898 to 1922",
+   "by": "Dawn of Sound - Vintage Audio on the Net",
+   "y": 1922,
+   "id": "Voices_of_Christmas_Past_1898_to_1922",
+   "src": "https://archive.org/download/Voices_of_Christmas_Past_1898_to_1922/24-VoicesOfChristmasPast-NetcastVersion.mp3"
+  },
+  {
+   "t": "Silent Night",
+   "by": "Elizabeth Spencer, Harry Anthony and James F. Harrison",
+   "y": 1912,
+   "id": "silent1912",
+   "src": "https://archive.org/download/silent1912/silent1912.mp3"
+  }
+ ]
+}
