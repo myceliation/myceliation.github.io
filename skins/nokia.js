@@ -143,7 +143,8 @@ MYC.register('nokia', {
     function say(t) { if (t !== srLast) { srLast = t; sr.textContent = t; } }
     function later(fn, ms) { var id = setTimeout(function () { tos = tos.filter(function (x) { return x !== id; }); fn(); }, ms); tos.push(id); return id; }
     function buzz() { phone.classList.remove('nk-buzz'); void phone.offsetWidth; phone.classList.add('nk-buzz'); later(function () { phone.classList.remove('nk-buzz'); }, 400); }
-    function openUrl(url) { popup(['Calling...'], 900); try { window.open(url, '_blank', 'noopener'); } catch (e) {} }
+    function safeUrl(u) { u = String(u || '').trim(); if (!u) return null; if (/^https?:\/\//i.test(u)) return u; if (/^[a-z][a-z0-9+.-]*:/i.test(u) || /^\/\//.test(u)) return null; return u; }
+    function openUrl(url) { var u = safeUrl(url); if (!u) { popup(['No signal.', '(Bad address.)'], 1800); return; } popup(['Calling...'], 900); try { window.open(u, '_blank', 'noopener'); } catch (e) {} }
 
     function drawHeader(title) { text(ascii(title).slice(0, 14), 1, 0); hline(7); }
     function scrollbar(n, top, rows) {
@@ -301,7 +302,7 @@ MYC.register('nokia', {
       var lines = wrap(w.title, 13).concat(['', 'Status: ' + w.status, 'Kind: ' + w.kind, 'Year: ' + w.year, ''], wrap(w.blurb, 13));
       if (w.more) lines = lines.concat([''], wrap(w.more, 13));
       if (w.tags && w.tags.length) lines = lines.concat(['', 'Tags:'], wrap(w.tags.join(', '), 13));
-      var url = M.href(w);
+      var url = safeUrl(M.href(w));
       return reader({ title: ascii(w.title), lines: lines, label: url ? 'Call' : 'Back', onSel: function () { if (url) openUrl(url); else back(); } });
     }
 
@@ -546,8 +547,8 @@ MYC.register('nokia', {
       };
       s.draw = function () {
         clear(); text('Score ' + score, 1, 0); var h = 'Hi ' + hi; text(h, W - tw(h) - 1, 0); hline(8);
-        body.forEach(function (b, i) { rect(b[0] * 3, 9 + b[1] * 3, 2, 2, 1); if (i === 0) { px(b[0] * 3 + 2, 9 + b[1] * 3 + (dir[1] > 0 ? 0 : 1), 0); } });
-        if (food && (st !== 'play' || Math.floor(Date.now() / 220) % 2 === 0 || true)) { var fx = food[0] * 3, fy = 9 + food[1] * 3; px(fx + 1, fy, 1); px(fx, fy + 1, 1); px(fx + 2, fy + 1, 1); px(fx + 1, fy + 2, 1); px(fx + 1, fy + 1, Math.floor(Date.now() / 250) % 2); }
+        body.forEach(function (b, i) { rect(b[0] * 3, 9 + b[1] * 3, 2, 2, 1); if (i === 0) { if (dir[0]) px(b[0] * 3 + 2, 9 + b[1] * 3, 1); else px(b[0] * 3, 9 + b[1] * 3 + 2, 1); } });
+        if (food) { var fx = food[0] * 3, fy = 9 + food[1] * 3; px(fx + 1, fy, 1); px(fx, fy + 1, 1); px(fx + 2, fy + 1, 1); px(fx + 1, fy + 2, 1); px(fx + 1, fy + 1, Math.floor(Date.now() / 250) % 2); }
         if (st === 'ready') box(['SNAKE', 'Press Select', 'or any arrow']);
         else if (st === 'pause') box(['Paused']);
         else if (st === 'over') box(rec ? ['Game over', 'Score ' + score, 'New record!'] : ['Game over', 'Score ' + score]);
@@ -616,7 +617,7 @@ MYC.register('nokia', {
     var KMAP = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'sel', Backspace: 'c', Escape: 'c' };
     function onKey(e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      var t = e.target; if (t && t !== document.body && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(t.tagName) && !(app.contains(t))) return;
+      var t = e.target; if (t && t !== document.body && !app.contains(t) && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(t.tagName))) return;
       var k = KMAP[e.key] || (/^[0-9*#]$/.test(e.key) ? e.key : null);
       if (!k) return;
       if (e.repeat && (k === 'sel' || k === 'c')) { e.preventDefault(); return; }
@@ -642,7 +643,7 @@ MYC.register('nokia', {
     function draw() {
       if (!alive) return;
       var sc = cur();
-      if (saver) drawSaver(); else { sc.draw(); if (popupS) box(popupS.lines); }
+      if (saver) drawSaver(); else { sc.draw(); if (popupS) { box(popupS.lines); say(popupS.lines.join(' ')); } }
       flush();
     }
     function tick() {

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How big is a fungus? - toys - myceliation</title>
+<meta name="description" content="Scroll from a single spore to the largest known fungus, with real sizes.">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="toys.css">
+<style>
+  .top { position: sticky; top: 0; z-index: 10; background: #e6dfcd; border-bottom: 2px solid #8a7a5a; padding: 6px 10px 4px; }
+  .top .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; }
+  .ruler { position: relative; height: 26px; margin: 6px 6px 0; background: #d3c9ad; border: 1px solid #8a7a5a; }
+  .ruler button.tick { position: absolute; top: 0; bottom: 0; width: 5px; margin-left: -2px; padding: 0; border: 0; background: #8a7a5a; }
+  .ruler button.tick.fung { background: #7a3b12; }
+  .ruler button.tick.on { background: #000; outline: 2px solid #fff; z-index: 2; }
+  .axis { position: relative; height: 15px; margin: 0 6px; font-size: 11px; color: #4b4130; }
+  .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .axis span:first-child { transform: none; } .axis span:last-child { transform: translateX(-100%); }
+  .intro { max-width: 760px; margin: 0 auto; padding: 14px 14px 0; }
+  .card { max-width: 760px; margin: 0 auto; padding: 14px; display: flex; gap: 16px; align-items: flex-start; scroll-margin-top: 90px; }
+  .card canvas { flex: 0 0 256px; width: 256px; height: 160px; image-rendering: pixelated; border: 2px solid #2b2418; background: #e8e1d0; }
+  .card h2 { font-size: 1.15em; margin: 0 0 .2em; }
+  .card .size { margin: 0 0 .4em; font-weight: bold; }
+  .card .cmp { font-weight: normal; font-size: 12px; color: #6b5d44; border: 1px solid #a89b78; padding: 0 4px; margin-left: 6px; }
+  .card p { margin: 0 0 .5em; }
+  .logbar { height: 8px; background: #d3c9ad; border: 1px solid #8a7a5a; }
+  .logbar i { display: block; height: 100%; background: #7a3b12; }
+  .gap { max-width: 760px; margin: 0 auto; padding: 0 14px; color: #6b5d44; font-size: 14px; text-align: center; border-left: 0; }
+  .gap::before { content: "\2193  "; }
+  .sources { max-width: 760px; margin: 0 auto; padding: 0 14px; font-size: 13px; color: #4b4130; }
+  @media (max-width: 560px) { .card { flex-direction: column; } .card canvas { width: 100%; max-width: 320px; height: auto; aspect-ratio: 8 / 5; flex: none; } }
+</style>
+</head>
+<body>
+<!-- License: VPL (Viral Public License). Plain HTML, CSS and JavaScript, no tracking. -->
+<div class="top">
+  <div class="row">
+    <span class="nav"><a href="./">toys</a> <a href="../">myceliation</a> <a href="../LICENSE">License: VPL</a></span>
+    <button id="prev" type="button">Smaller</button>
+    <button id="next" type="button">Bigger</button>
+    <span id="here" aria-live="polite"></span>
+  </div>
+  <div class="ruler" id="ruler" role="group" aria-label="Size scale. Each mark is one entry."></div>
+  <div class="axis" aria-hidden="true"><span style="left:0">1 &micro;m</span><span style="left:30%">1 mm</span><span style="left:60%">1 m</span><span style="left:90%">1 km</span><span style="left:100%">10 km</span></div>
+</div>
+<div class="intro">
+  <h1>How big is a fungus?</h1>
+  <p>Scroll down. Each step is a real size, from a spore to the biggest known fungus. Brown marks on the ruler are fungi. Grey marks are things for comparison. The ruler is logarithmic: each tenth of its length is a tenfold jump in size.</p>
+</div>
+<div id="list"></div>
+<p class="sources">Sizes are typical or reported figures and are rounded. Many fungi vary a lot, so ranges are given where they are known.</p>
+<p class="foot"><a href="./">toys</a><a href="../">myceliation</a><a href="../LICENSE">License: VPL</a></p>
+<script src="scale.js"></script>
+</body>
+</html>

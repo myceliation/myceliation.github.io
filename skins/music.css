@@ -39,7 +39,67 @@ body.skin-music { margin: 0; background: #121212; color: #b3b3b3; font: 14px/1.4
 .skin-music .vol { justify-self: end; display: flex; gap: .5rem; align-items: center; }
 .skin-music .vb { width: 90px; height: 4px; background: #535353; border-radius: 2px; position: relative; }
 .skin-music .vb i { position: absolute; inset: 0 30% 0 0; background: #b3b3b3; border-radius: 2px; }
-@media (max-width: 44rem) { .skin-music .sp { grid-template-columns: 1fr; } .skin-music .side { display: none; } .skin-music .player { grid-column: 1; } .skin-music .cover { width: 110px; height: 110px; } .skin-music .vol { display: none; } }
+.skin-music .badge { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; background: #5a9e3a; color: #000; padding: 1px 4px; border-radius: 2px; vertical-align: 1px; margin-left: .3rem; }
+.skin-music .side a.mk { color: #6cbd47; }
+.skin-music .side a.over, .skin-music .over { outline: 2px dashed #6cbd47; outline-offset: -2px; background: #1f2a1a; }
+.skin-music .cover.pix { background: #111; }
+.skin-music .cover svg { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.skin-music .mops { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem 2rem 0; }
+.skin-music .mops label { display: flex; align-items: center; gap: .5rem; }
+.skin-music .mops .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #888; }
+.skin-music input.nm { background: #282828; color: #fff; border: 1px solid #444; padding: .4rem .5rem; font: inherit; width: 14rem; max-width: 100%; box-sizing: border-box; }
+.skin-music .btn { background: #282828; color: #fff; border: 1px solid #555; border-radius: 20px; padding: .4rem 1rem; font: inherit; font-size: 12px; cursor: pointer; min-height: 32px; }
+.skin-music .btn:hover { background: #3a3a3a; }
+.skin-music .btn.go { background: #5a9e3a; border-color: #5a9e3a; color: #000; font-weight: bold; }
+.skin-music .btn.go:hover { background: #6cbd47; }
+.skin-music .btn.danger { background: #8a2a2a; border-color: #8a2a2a; }
+.skin-music .btn.wide { display: block; width: 100%; margin: .4rem 0; text-align: left; border-radius: 4px; }
+.skin-music .btn small { float: right; color: #999; }
+.skin-music .sure { color: #fff; }
+.skin-music .covers { display: flex; gap: .4rem; flex-wrap: wrap; }
+.skin-music .cv { width: 40px; height: 40px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; }
+.skin-music .cv.on { border-color: #6cbd47; }
+.skin-music .cv svg { width: 100%; height: 100%; display: block; }
+.skin-music td.rc { white-space: nowrap; text-align: right; }
+.skin-music .ib { background: #282828; color: #ddd; border: 1px solid #444; border-radius: 3px; min-width: 30px; height: 30px; margin-right: .25rem; font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+.skin-music .ib:hover:not(:disabled) { background: #3a3a3a; color: #fff; }
+.skin-music .ib:disabled { opacity: .3; cursor: default; }
+.skin-music .ib.add { font-size: 16px; color: #6cbd47; }
+.skin-music tr[draggable="true"] { cursor: grab; }
+.skin-music .ov { position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.skin-music .ov .card { background: #1e1e1e; border: 1px solid #444; max-width: 24rem; width: 100%; padding: 1.2rem; box-sizing: border-box; max-height: 100%; overflow: auto; }
+.skin-music .ov .k { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: #888; margin: 0 0 .4rem; }
+.skin-music .ov .st { color: #fff; margin: 0 0 .6rem; }
+.skin-music .wrapped { background: linear-gradient(160deg, #5a9e3a, #1d3a5c 60%, #3a1a4a); text-align: center; border: 0; }
+.skin-music .wrapped .k { color: #fff; font-size: 12px; }
+.skin-music .wrapped p { color: #fff; margin: .6rem 0; }
+.skin-music .wrapped .r1 { font: bold 22px/1.15 "Helvetica Neue", Arial, sans-serif; }
+.skin-music .wrapped .r3 { font: bold 17px/1.3 "Helvetica Neue", Arial, sans-serif; margin: 1rem 0 1.2rem; }
+.skin-music .bars { display: flex; gap: 6px; height: 60px; align-items: flex-end; justify-content: center; margin: .8rem 0; }
+.skin-music .bars i { width: 16px; background: #fff; display: block; animation: sp-bar 1s ease-out both; }
+.skin-music .bars i:nth-child(1) { height: 30%; } .skin-music .bars i:nth-child(2) { height: 70%; animation-delay: .1s; } .skin-music .bars i:nth-child(3) { height: 100%; animation-delay: .2s; } .skin-music .bars i:nth-child(4) { height: 55%; animation-delay: .3s; } .skin-music .bars i:nth-child(5) { height: 85%; animation-delay: .4s; }
+.skin-music .wrapped .r1, .skin-music .wrapped .r2 { animation: sp-in .6s .6s both; }
+.skin-music .wrapped .r3 { animation: sp-in .8s 1.4s both; }
+.skin-music .wrapped .btn { animation: sp-in .6s 2s both; }
+@keyframes sp-bar { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); transform-origin: bottom; } }
+@keyframes sp-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .skin-music .bars i, .skin-music .wrapped p, .skin-music .wrapped .btn { animation: none; } }
+@media (hover: none) { .skin-music .deskonly { display: none; } }
+@media (max-width: 44rem) {
+  .skin-music .sp { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) 80px; }
+  .skin-music .side { display: flex; gap: .3rem 1rem; overflow-x: auto; overflow-y: hidden; padding: .5rem .8rem; white-space: nowrap; align-items: center; }
+  .skin-music .side .logo, .skin-music .side .lh { display: none; }
+  .skin-music .side a { padding: .4rem 0; }
+  .skin-music .player { grid-column: 1; }
+  .skin-music .ph { padding: 1rem; gap: 1rem; }
+  .skin-music .cover { width: 110px; height: 110px; }
+  .skin-music .vol { display: none; }
+  .skin-music .mops, .skin-music .acts { padding-left: 1rem; padding-right: 1rem; }
+  .skin-music table.tracks { width: calc(100% - 1rem); margin: 0 .5rem; }
+  .skin-music td, .skin-music th { padding: .5rem .3rem; }
+  .skin-music .foot, .skin-music .empty { padding: 1rem; }
+  .skin-music .tracks th:nth-child(3), .skin-music .tracks td:nth-child(3) { font-size: 12px; }
+}
 
 /* compost mode */
 body.skin-music { --hypha: rgba(108, 189, 71, .35); --hypha-blend: screen; }

@@ -42,6 +42,7 @@ MYC.register('plain', {
       '<p class="card">' +
       (mail ? '<b>Mail:</b> <a href="mailto:' + e(mail) + '">' + e(mail) + '</a><br>' : '') +
       '<b>Elsewhere:</b> ' + H.elsewhere.map(function (x) { return M.a(x.url, x.title + ' ' + x.handle); }).join(', ') + '<br>' +
+      '<b>Pages:</b> ' + M.PAGES.map(function (q) { return '<a href="' + q[0] + '/">' + e(q[1]) + '</a>'; }).join(', ') + '<br>' +
       '<b>Updates:</b> <a href="feed.xml">Atom feed</a>, or the <a href="#log">log</a> below</p>' +
       '<p class="toc">On this page: <a href="#projects">Projects</a> | <a href="#unpublished">Unpublished</a> | <a href="#links">Links</a> | ' +
       '<a href="#ring">Ring</a> | <a href="#copy">Take a copy</a> | <a href="#contact">Send something</a> | <a href="#log">Log</a></p>' +

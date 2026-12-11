@@ -168,6 +168,9 @@ MYC.register('desktop', {
     APPS.midi = { title: 'MIDI Player', icon: 'midi', w: 360, body: function () {
       return '<div class="pane">' + JUKEBOX.widget({ inst: 'square' }) + '<p class="small">All tunes are in the public domain. Instruments are synthesized; no sound files are used.</p></div>';
     }, init: function (w) { JUKEBOX.wire(w.querySelector('.jukebox'), function () { M.egg('midi'); }); } };
+    APPS.pages = { title: 'My Pages', icon: 'folder', w: 380, body: function () {
+      return '<div class="pane"><ul class="np">' + M.PAGES.map(function (q) { return '<li><a href="' + q[0] + '/">' + e(q[1]) + '.htm</a></li>'; }).join('') + '</ul></div>';
+    } };
     APPS.gifs = { title: 'Animated GIFs', icon: 'folder', w: 560, body: function () {
       var by = {};
       M.gifList().forEach(function (g) { (by[g.cat] = by[g.cat] || []).push(g); });
@@ -314,7 +317,7 @@ MYC.register('desktop', {
       });
     }
 
-    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'midi', 'snowglobe', 'gifs', 'fortune'];
+    var DESK = ['works', 'links', 'bin', 'readme', 'log', 'mail', 'brief', 'ring', 'retrovox', 'midi', 'snowglobe', 'gifs', 'pages', 'fortune'];
 
     function open(key, extra) {
       var a = APPS[key];

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractal explorer - toys - myceliation</title>
+<meta name="description" content="Zoom into the Mandelbrot set or sweep through Julia sets.">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="toys.css">
+</head>
+<body class="app">
+<!-- License: VPL (Viral Public License). Plain HTML, CSS and JavaScript, no tracking. -->
+<div class="bar">
+  <span class="nav"><a href="./">toys</a><a href="../">myceliation</a><a href="../LICENSE">License: VPL</a></span>
+  <label>Set <select id="set" aria-label="Which fractal">
+    <option value="m">Mandelbrot</option>
+    <option value="j">Julia (pointer sets c)</option>
+  </select></label>
+  <label>Colours <select id="pal" aria-label="Colour palette">
+    <option value="spore">spore print</option>
+    <option value="bio">bioluminescent</option>
+    <option value="lichen">lichen</option>
+  </select></label>
+  <button id="out" type="button">Zoom out</button>
+  <button id="reset" type="button">Reset</button>
+  <button id="hold" type="button" aria-pressed="false" hidden>Hold c</button>
+</div>
+<div class="note" id="note" aria-live="polite"></div>
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="Fractal. Click or tap to zoom in, right-click to zoom out."></canvas>
+</div>
+<script src="fractal.js"></script>
+</body>
+</html>

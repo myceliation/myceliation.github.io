@@ -393,7 +393,7 @@
     ['notebook', 'Notebook'], ['likes', 'Things I like'], ['ring', 'The mycelial ring'], ['law', 'Hypha, Hypha & Rot'],
     ['anuc', 'Anuc appreciation page'], ['zygospore', 'Zygospore'], ['semiotic', 'Semiotic index of religious signs'],
     ['genogram', 'Genogram builder'], ['natal', 'Birth chart with error bars'], ['shame', 'Beat Up the Assistant 2'],
-    ['aquarium', 'Aquarium of small drifting things'], ['debug', 'debug (do not open)'], ['idiot', 'you are an idiot']
+    ['aquarium', 'Aquarium of small drifting things'], ['toys', 'Toys'], ['tree', 'Tree of this site'], ['debug', 'debug (do not open)'], ['idiot', 'you are an idiot']
   ];
   M.renderBar = function () {
     var bar = document.getElementById('bar');
@@ -486,7 +486,8 @@
     ad: 'Clicked an ad on purpose',
     say: 'Made the computer speak',
     fruit: 'Found the fruiting body',
-    temporal: 'Opened a holiday out of season'
+    temporal: 'Opened a holiday out of season',
+    sporify: 'Made a playlist and was noticed having feelings'
   };
   M.egg = function (name) {
     var e = store.get('eggs', {});
@@ -613,6 +614,9 @@
       var pool = M.order.filter(function (n) { return !M.skins[n].hidden; });
       start = pool[Math.floor(Math.random() * pool.length)];
     }
+    /* on phones the two desktop parodies give way to the phone parody */
+    if (!params.get('view') && (start === 'desktop' || start === 'aero') && M.skins.nokia &&
+        window.matchMedia && matchMedia('(max-width: 600px) and (pointer: coarse)').matches) start = 'nokia';
     M.setView(start, false);
     if (params.get('egg') === 'source') M.egg('source');
     if (params.get('holiday') === '1' && !M.holiday) M.setHoliday(true);

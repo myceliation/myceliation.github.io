@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- License: Viral Public License (VPL), see ../LICENSE -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A phylogenetic tree of this site</title>
+<meta name="description" content="Every work and page on myceliation drawn as a tree of life, in the manner of Ernst Haeckel's hand-drawn trees.">
+<meta name="theme-color" content="#efe6d0">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="tree.css">
+</head>
+<body>
+<header>
+<p class="back"><a href="../">myceliation</a></p>
+<h1>A phylogenetic tree of this site</h1>
+<p class="lede">Drawn in the manner of Ernst Haeckel's trees of life (1866-1874), whose originals are in the public domain. The trunk is this site. The six main limbs are its phyla, the twigs are kinds of work, and each leaf is one work or page. Drag to move, scroll or pinch to zoom, and point at or tap a leaf to read about it.</p>
+</header>
+
+<main>
+<div id="stage" aria-label="Tree diagram">
+<svg id="svg" role="group" aria-label="A tree of the site. Every leaf is a link; the same links are listed below."></svg>
+<div id="fog" hidden></div>
+<div id="tools">
+<button type="button" id="zin" aria-label="Zoom in">+</button>
+<button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+<button type="button" id="zfit" aria-label="Fit the whole tree" title="Fit the whole tree">fit</button>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+</div>
+<noscript><p>This page needs JavaScript to draw the tree.</p></noscript>
+
+<section class="key" aria-labelledby="keyh">
+<h2 id="keyh">Reading the leaves</h2>
+<ul>
+<li><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><path d="M0 8 C-7 2 -6 -6 0 -9 C6 -6 7 2 0 8Z" fill="#8f9a5c" stroke="#3b2a1a" stroke-width="1"/><path d="M0 8 L0 -7" stroke="#3b2a1a" stroke-width=".7"/></svg> A full leaf: live, published and working.</li>
+<li><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><path d="M0 7 C-5 3 -4 -4 0 -7 C4 -4 5 3 0 7Z" fill="#c08f6c" stroke="#3b2a1a" stroke-width="1"/></svg> A bud: being built, or in the workshop.</li>
+<li><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><ellipse cx="0" cy="1" rx="4" ry="5.5" fill="#d2b062" stroke="#3b2a1a" stroke-width="1"/></svg> A seed: planned, not yet built.</li>
+<li><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><path d="M0 9 L0 0 L-5 -7 M0 0 L4 -4" fill="none" stroke="#6b5a47" stroke-width="1.4"/></svg> A dead twig: finished and kept for the record.</li>
+</ul>
+</section>
+
+<section aria-labelledby="listh">
+<h2 id="listh">The same links as a list</h2>
+<div id="list" class="plainlist"></div>
+</section>
+</main>
+
+<footer>
+<p><a href="../">myceliation</a> &middot; License: <a href="../LICENSE">VPL</a></p>
+</footer>
+
+<script src="../data/hub.js"></script>
+<script src="tree.js"></script>
+</body>
+</html>

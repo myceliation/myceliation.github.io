@@ -259,41 +259,44 @@
     var u = (y + p.hh) / (2 * p.hh);
     return p.amp * (0.2 + 0.8 * u) * Math.sin(y * p.fq + t * p.sp + p.ph);
   }
+  /* A long chain colony: a float at the top, a run of swimming bells,
+     then many evenly spaced groups of zooids, each with a fine dangling tentacle. */
   function drawSip(sp, t, col) {
-    var p = sp.p, hh = p.hh, y, k, c, prev = null;
-    for (y = -hh + 8; y <= hh; y += 1.5) {
+    var p = sp.p, hh = p.hh, y, k, prev = null;
+    for (y = -hh + 8; y <= hh - 9; y += 1.5) {
       var x = sipX(p, y, t);
       if (prev) ln(prev[0], prev[1], x, y, col.line);
       prev = [x, y];
     }
     var fy = -hh + 5, fx = sipX(p, fy, t);
-    fillEll(fx, fy, 3.8, 6, 0.85, col.acc);
-    ell(fx, fy, 3.8, 6, col.line);
-    ln(fx, fy - 6, fx + 1, fy - 9, col.line);
+    fillEll(fx, fy, 3.2, 5.6, 0.85, col.acc);
+    ell(fx, fy, 3.2, 5.6, col.line);
+    ln(fx, fy - 5.6, fx + 0.8, fy - 8.4, col.line);
     for (k = 0; k < p.nN; k++) {
-      var ny = -hh + 14 + k * 5.2, nx = sipX(p, ny, t);
+      var ny = -hh + 13 + k * 4.4, nx = sipX(p, ny, t);
       for (var s = -1; s <= 1; s += 2) {
-        var puls = Math.sin(t * 2.4 - k * 0.8 + (s > 0 ? 0.5 : 0));
-        var rx = 3.8 * (1 + 0.12 * puls), ry = 2.9 * (1 - 0.2 * puls), ex = nx + s * 3.8;
+        var puls = Math.sin(t * 2.4 - k * 0.7 + (s > 0 ? 0.5 : 0));
+        var rx = 3 * (1 + 0.12 * puls), ry = 2.2 * (1 - 0.2 * puls), ex = nx + s * 3;
         fillEll(ex, ny, rx, ry, 0.55, col.fill);
         ell(ex, ny, rx, ry, col.line);
-        ln(ex + s * rx, ny + ry * 0.5, ex + s * (rx + 1.6), ny + ry + 1.2, col.line);
       }
     }
-    var yE = -hh + 14 + p.nN * 5.2 + 3, yS = hh - 12;
-    for (c = 0; c < p.nC; c++) {
-      var cy = yE + (yS - yE) * c / Math.max(1, p.nC - 1), cx = sipX(p, cy, t), side = c % 2 ? 1 : -1;
-      var gx = cx + side * 3.2, gy = cy + 1.5;
+    var yE = -hh + 13 + p.nN * 4.4 + 3, yS = hh - 14, nG = Math.floor((yS - yE) / p.gap);
+    for (k = 0; k < nG; k++) {
+      var cy = yE + k * p.gap, cx = sipX(p, cy, t), side = k % 2 ? 1 : -1;
+      var gx = cx + side * 2.8, gy = cy + 1.2;
       ln(cx, cy, gx, gy, col.line);
-      ln(cx, cy, cx - side * 4, cy - 1.8, col.line); ln(cx - side * 4, cy - 1.8, cx - side * 3.4, cy + 1.6, col.line);
-      fillEll(gx, gy, 2, 3.2, 1, col.acc); ell(gx, gy, 2, 3.2, col.line);
-      var len = p.tl * (0.55 + 0.45 * Math.abs(Math.sin(c * 1.9 + p.ph))), pv = [gx, gy + 3.2];
+      ln(cx, cy, cx - side * 3.2, cy - 1.4, col.line); ln(cx - side * 3.2, cy - 1.4, cx - side * 2.8, cy + 1.4, col.line);
+      fillEll(gx, gy, 1.7, 2.6, 1, col.acc); ell(gx, gy, 1.7, 2.6, col.line);
+      var len = p.tl * (0.7 + 0.3 * Math.abs(Math.sin(k * 1.9 + p.ph))), pv = [gx, gy + 2.6];
       for (var i = 1; i <= len; i += 1.5) {
-        var tx = gx + Math.sin(t * 1.1 + i * 0.3 + c) * 1.4 * (i / len) + side * 0.05 * i, ty = gy + 3.2 + i;
+        var tx = gx + Math.sin(t * 1.1 + i * 0.3 + k) * 1.0 * (i / len) + side * 0.1 * i, ty = gy + 2.6 + i;
         ln(pv[0], pv[1], tx, ty, col.line); pv = [tx, ty];
-        if (Math.round(i / 1.5) % 3 === 2) pl(tx + side, ty, col.acc);
+        if (Math.round(i / 1.5) % 2 === 1) pl(tx + side, ty, col.acc);
       }
     }
+    var ty0 = hh - 9, tx0 = sipX(p, ty0, t);
+    fillEll(tx0, ty0, 1.8, 2.2, 1, col.acc); ell(tx0, ty0, 1.8, 2.2, col.line);
   }
 
   function drawCop(sp, t, col) {
@@ -371,9 +374,9 @@
       p.tl = rr(r, 14, 24); p.arm = rr(r, 11, 16); p.speed = rr(r, 1.3, 1.8);
       sp.ox = 0; sp.oy = (-p.bh + p.tl) / 2; sp.hw = p.bw * 1.1 + 2; sp.hh = (p.bh + p.tl) / 2 + 2; sp.base = 1.1; sp.draw = drawMed;
     } else if (kind === 'sip') {
-      p.hh = rr(r, 31, 37); p.amp = rr(r, 5, 8); p.fq = rr(r, 0.09, 0.13); p.sp = rr(r, 0.5, 0.9);
-      p.nN = ri(r, 3, 5); p.nC = ri(r, 4, 6); p.tl = rr(r, 8, 13);
-      sp.ox = sp.oy = 0; sp.hw = p.amp + 13; sp.hh = p.hh + 2; sp.base = 1.15; sp.draw = drawSip;
+      p.hh = rr(r, 64, 72); p.amp = rr(r, 3, 5); p.fq = rr(r, 0.09, 0.12); p.sp = rr(r, 0.5, 0.9);
+      p.nN = ri(r, 5, 7); p.gap = rr(r, 5.2, 5.8); p.tl = rr(r, 10, 14);
+      sp.ox = sp.oy = 0; sp.hw = p.amp + 9; sp.hh = p.hh + 2; sp.base = 1.15; sp.draw = drawSip;
     } else {
       p.sp = rr(r, 4, 6); p.eggs = r() < 0.5;
       sp.ox = -4; sp.oy = 0; sp.hw = 27; sp.hh = 15; sp.base = 0.95; sp.draw = drawCop;
@@ -420,25 +423,32 @@
   }
 
   /* ---------- plate layout (mirror-symmetric by kind) ---------- */
-  var PAT4 = [['rad', 'dia', 'dia', 'rad'], ['sip', 'med', 'med', 'sip'], ['rad', 'cop', 'cop', 'rad']];
-  var PAT3 = [['rad', 'dia', 'rad'], ['sip', 'med', 'sip'], ['cop', 'dia', 'cop'], ['rad', 'med', 'rad']];
+  /* Siphonophores take a whole column at each side; the rest sit between them. */
+  var MID4 = [['rad', 'dia', 'rad'], ['med', '', 'med'], ['cop', 'dia', 'cop'], ['rad', '', 'rad']];
+  var MID2 = [['rad', 'dia'], ['med', 'cop'], ['cop', 'med'], ['dia', 'rad'], ['rad', 'rad']];
 
   function layout() {
-    var pat = W >= 250 ? PAT4 : PAT3, cols = pat[0].length, rows = pat.length;
-    var x0 = 9, y0 = 19, x1 = W - 9, y1 = H - 9, cw = (x1 - x0) / cols, ch = (y1 - y0) / rows;
-    var used = {}, slot = 0;
+    var wide = W >= 250, mid = wide ? MID4 : MID2, cols = mid[0].length, rows = mid.length;
+    var x0 = 9, y0 = 19, x1 = W - 9, y1 = H - 9, sw = (x1 - x0) * (wide ? 0.16 : 0.2);
+    var mw = (x1 - x0) - 2 * sw, cw = mw / cols, ch = (y1 - y0) / rows;
+    var slots = [{ kind: 'sip', cx: x0 + sw / 2, cy: (y0 + y1) / 2, cw: sw, ch: y1 - y0, sy: y1 - 8, cl: 0 }];
     for (var rw = 0; rw < rows; rw++) {
       for (var cl = 0; cl < cols; cl++) {
-        var kind = pat[rw][cl], sp = null;
-        for (var i = 0; i < specs.length; i++) if (!used[i] && specs[i].kind === kind) { sp = specs[i]; used[i] = 1; break; }
-        if (!sp) continue;
-        sp.num = ++slot;
-        var cx = x0 + cw * (cl + 0.5), cy = y0 + ch * (rw + 0.5) - 3;
-        sp.tx = cx; sp.ty = cy; sp.slotY = Math.round(y0 + ch * (rw + 1) - 8); sp.slotX = cx;
-        sp.tsc = Math.max(0.3, Math.min(2.1, Math.min((cw - 5) / (2 * sp.hw), (ch - 14) / (2 * sp.hh))));
-        sp.trot = 0; sp.tfx = (kind === 'cop' && cl >= cols / 2) ? -1 : 1;
+        if (!mid[rw][cl]) continue;
+        slots.push({ kind: mid[rw][cl], cx: x0 + sw + cw * (cl + 0.5), cy: y0 + ch * (rw + 0.5) - 3, cw: cw, ch: ch, sy: Math.round(y0 + ch * (rw + 1) - 8), cl: cl });
       }
     }
+    slots.push({ kind: 'sip', cx: x1 - sw / 2, cy: (y0 + y1) / 2, cw: sw, ch: y1 - y0, sy: y1 - 8, cl: 99 });
+    var used = {}, slot = 0;
+    slots.forEach(function (sl) {
+      var sp = null;
+      for (var i = 0; i < specs.length; i++) if (!used[i] && specs[i].kind === sl.kind) { sp = specs[i]; used[i] = 1; break; }
+      if (!sp) return;
+      sp.num = ++slot;
+      sp.tx = sl.cx; sp.ty = sl.cy; sp.slotY = sl.sy; sp.slotX = sl.cx;
+      sp.tsc = Math.max(0.3, Math.min(2.1, Math.min((sl.cw - 5) / (2 * sp.hw), (sl.ch - 14) / (2 * sp.hh))));
+      sp.trot = 0; sp.tfx = (sl.kind === 'cop' && sl.cl >= cols / 2) ? -1 : 1;
+    });
     specs.sort(function (a, b) { return a.num - b.num; });
   }
   function snap() {

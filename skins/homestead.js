@@ -38,7 +38,8 @@ MYC.register('homestead', {
       '<table class="lay"><tr><td class="lcol">' +
       '<div class="box"><h3>~ Navigation ~</h3><ul class="nav">' +
       '<li><a href="#about">About Me</a></li><li><a href="#works">My Projects</a></li><li><a href="#links">Cool Links</a></li>' +
-      '<li><a href="#ring">Webrings</a></li><li><a href="#gb">Guestbook</a></li><li><a href="#mail">E-Mail Me</a></li></ul></div>' +
+      '<li><a href="#ring">Webrings</a></li><li><a href="#gb">Guestbook</a></li><li><a href="#mail">E-Mail Me</a></li><li><a href="anuc/">My Anuc fan page!!</a></li></ul></div>' +
+      '<div class="box"><h3>~ My Pages ~</h3><ul class="nav">' + M.PAGES.map(function (q) { return '<li><a href="' + q[0] + '/">' + e(q[1]) + '</a>' + (q[0] === 'anuc' || q[0] === 'toys' || q[0] === 'aquarium' ? ' <span class="new">NEW!</span>' : '') + '</li>'; }).join('') + '</ul></div>' +
       '<div class="box center"><h3>Hit Counter</h3><div class="odo">' + digits + '</div><small>You are visitor #' + hits + ' to this page!! (this counter only counts YOU, so i am not spying on you)</small></div>' +
       '<div class="box center"><h3>MIDI Jukebox</h3>' + JUKEBOX.widget({ playLabel: '▶ play MIDI', inst: 'bagpipe' }) + '<small>all songs are public domain!! pick the bagpipe, trust me</small></div>' +
       '<div class="box center skybox"><h3>My Sky Booklet</h3><p><small>Things fly across the stars behind this page!! Click them when they go over empty sky and they go in my booklet.</small></p><p class="sk-n">loading the sky...</p><div class="sk-track"><div class="sk-bar"></div></div><p><button type="button" class="midi sk-open" disabled>Open my booklet</button><br><a href="#" class="sk-reset"><small>Reset my booklet</small></a></p></div>' +
