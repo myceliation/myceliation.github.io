@@ -61,7 +61,12 @@
     return '<div class="m-flash"><i></i><u>*</u><b>WIN BIG!!!</b><span style="position:absolute;bottom:6px;left:8px;font:12px Arial">Loading... 99%</span></div>';
   };
   M.monkey = function () {
-    return '<div class="m m-monkey" data-act="miss"><div class="t">Punch the mushroom and win $50!</div><svg width="70" height="70" viewBox="0 0 70 70" data-act="mush"><path d="M6 36Q35 -8 64 36Z" fill="#d33"/><circle cx="22" cy="26" r="5" fill="#fff"/><circle cx="42" cy="20" r="4" fill="#fff"/><circle cx="50" cy="30" r="3" fill="#fff"/><rect x="26" y="36" width="18" height="26" rx="6" fill="#f3e6c8"/></svg><div class="msg" id="mmsg"></div></div>';
+    return '<div class="m m-monkey" data-act="miss"><div class="t">HIT THE ASSISTANT AND WIN!</div>' +
+      '<a href="../shame/?fight=1" data-act="mush" aria-label="Hit the assistant" style="display:inline-block">' +
+      '<svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="30" r="22" fill="#e8e8f0" stroke="#333" stroke-width="2"/>' +
+      '<circle cx="27" cy="27" r="3" fill="#333"/><circle cx="43" cy="27" r="3" fill="#333"/><path d="M26 39q9 6 18 0" fill="none" stroke="#333" stroke-width="2"/>' +
+      '<rect x="22" y="52" width="26" height="14" rx="4" fill="#9ab"/><text x="35" y="62" font-size="7" text-anchor="middle" fill="#fff" font-family="Arial">I CAN\'T</text></svg></a>' +
+      '<div id="mmsg" style="font:12px Arial">Click it.</div></div>';
   };
   M.popups = function () {
     return '<div class="m m-pop"><div class="win"><div class="t">Special offer! <button type="button" tabindex="-1">x</button></div><div class="b">You have won a prize!</div></div><button type="button" data-act="flood">Open the pop-ups</button></div>';
@@ -237,7 +242,7 @@
     else if (act === 'flood') flood();
     else if (act === 'banner') say('You did.');
     else if (act === 'million') say('Nothing happened. Nobody won.');
-    else if (act === 'mush') { e.stopPropagation(); var m = document.getElementById('mmsg'); if (m) m.textContent = 'You hit it! Your prize: nothing.'; }
+    else if (act === 'mush') { e.stopPropagation(); }
     else if (act === 'miss') { var m2 = document.getElementById('mmsg'); if (m2) m2.textContent = 'Missed. Try again.'; }
     else if (act === 'blk') setBlock(!blocker.checked);
     else if (act === 'cookie') { a.parentNode.parentNode.innerHTML = 'Saved. You said yes to 412 partners.'; }

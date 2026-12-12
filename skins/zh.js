@@ -14,6 +14,23 @@
     return l;
   };
 
+  /* 1-in-100 takeover: on a main-site load with no ?view=, Chinese mode may take over. ?zh=force always does (for testing). */
+  var takeover = false;
+  var baseBoot = M.boot;
+  M.boot = function () {
+    try {
+      var u = new URL(location.href), force = u.searchParams.get('zh') === 'force';
+      if (M.skins.zh && !u.searchParams.get('view') && (force || Math.random() < 0.01)) {
+        takeover = true;
+        store.set('zh-unlocked', true);
+        u.searchParams.delete('zh');
+        u.searchParams.set('view', 'zh');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    return baseBoot.apply(this, arguments);
+  };
+
   function unlock(quiet) {
     if (store.get('zh-unlocked', false)) return;
     store.set('zh-unlocked', true);
@@ -94,7 +111,13 @@
       this._cleanup = [];
       function on(el, ev, fn, opt) { el.addEventListener(ev, fn, opt); self._cleanup.push(function () { el.removeEventListener(ev, fn, opt); }); }
       unlock(true);
-      music(false);
+      if (takeover) {
+        /* browsers block sound before a gesture: start the music on the first one */
+        takeover = false;
+        var go = function () { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); music(true); };
+        document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
+        this._cleanup.push(function () { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); });
+      } else music(false);
       if (!store.get('zh-seen', false)) { store.set('zh-seen', true); }
 
       var credit = +store.get('zh-credit', 600); if (!isFinite(credit)) credit = 600;
@@ -118,6 +141,71 @@
         '</div>';
       app.appendChild(root);
 
+
+      /* ---- pop-up ads: original CSS/SVG parody of 2000s-2010s portal and download-site pop-ups ---- */
+      var ADS = [
+        { t: '是兄弟就来砍我', b: '兄弟齐心 其利断金! 10万人同时在线', c: '马上进入', k: 'game', tag: '热' },
+        { t: '传奇 一刀999级', b: '一刀999级! 开服送屠龙! 不花钱也能玩', c: '点击下载', k: 'game', tag: '爆' },
+        { t: '点击领取红包', b: '菌丝红包已到账! 手慢无', c: '领取红包', k: 'red', tag: '新' },
+        { t: '恭喜您中奖了!', b: '您是第 9999999 位访客! 奖品: 一朵蘑菇', c: '立即领奖', k: 'win', tag: '爆' },
+        { t: '高速下载', b: '全网最快 无需等待 绿色无毒 (真的)', c: '高速下载', k: 'dl', tag: '热' },
+        { t: '美女在线', b: '附近的蘑菇正在等您 (不是真的人)', c: '在线聊天', k: 'chat', tag: '新' },
+        { t: '扫一扫 送大礼', b: '扫描二维码 领取孢子大礼包', c: '扫码领取', k: 'qr', tag: '新' }
+      ];
+      var adBox = document.createElement('div'); adBox.className = 'zh-ads'; adBox.setAttribute('aria-hidden', 'true');
+      var adAll = document.createElement('button'); adAll.type = 'button'; adAll.className = 'zh-adall'; adAll.textContent = '关闭全部'; adAll.hidden = true;
+      root.appendChild(adBox); root.appendChild(adAll);
+      var adTimer = 0, adN = 0, adOn = false;
+      function qr(seed) {
+        var n = 11, r = '', x = seed * 7919 + 13;
+        for (var i = 0; i < n * n; i++) {
+          x = (x * 1103515245 + 12345) & 0x7fffffff;
+          var cx = i % n, cy = (i / n) | 0;
+          var fin = (cx < 3 && cy < 3) || (cx > 7 && cy < 3) || (cx < 3 && cy > 7);
+          if (fin ? (cx % 8 !== 1 || cy % 8 !== 1) && !((cx === 1 || cx === 9) && (cy === 1 || cy === 9) && false) : (x >> 8) & 1) r += '<rect x="' + cx + '" y="' + cy + '" width="1" height="1"/>';
+        }
+        return '<svg class="zh-adqr" viewBox="0 0 11 11" shape-rendering="crispEdges" fill="#000"><rect width="11" height="11" fill="#fff"/>' + r + '</svg>';
+      }
+      function adCount() { return adBox.children.length; }
+      function adSync() { adAll.hidden = adCount() === 0; }
+      function spawnAd() {
+        if (gone || adCount() >= 6) return;
+        var a = ADS[Math.floor(Math.random() * ADS.length)];
+        var d = document.createElement('div'); d.className = 'zh-ad zh-ad-' + a.k;
+        var w = Math.min(230, window.innerWidth - 16), h = 150;
+        d.style.width = w + 'px';
+        d.style.left = Math.max(4, Math.random() * (window.innerWidth - w - 8)) + 'px';
+        d.style.top = Math.max(40, Math.random() * (window.innerHeight - h - 60)) + 'px';
+        var art = a.k === 'qr' ? qr(++adN) : '<span class="zh-adart zh-adart-' + a.k + '" aria-hidden="true"></span>';
+        d.innerHTML = '<div class="zh-adbar"><span class="zh-adtag">' + e(a.tag) + '!</span><b></b><button type="button" class="zh-adx" aria-label="关闭">✕</button></div>' +
+          '<div class="zh-adbody">' + art + '<p></p></div><span class="zh-adcta"></span>';
+        d.querySelector('b').textContent = a.t; d.querySelector('p').textContent = a.b; d.querySelector('.zh-adcta').textContent = a.c;
+        var x = d.querySelector('.zh-adx'), dodged = Math.random() < 0.4 ? 0 : 1;
+        function dodge(ev) {
+          if (dodged) return false;
+          dodged = 1;
+          if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+          d.style.left = Math.max(4, Math.random() * (window.innerWidth - w - 8)) + 'px';
+          d.style.top = Math.max(40, Math.random() * (window.innerHeight - h - 60)) + 'px';
+          return true;
+        }
+        x.addEventListener('mouseenter', function () { dodge(); });
+        x.addEventListener('pointerdown', dodge);
+        x.addEventListener('click', function (ev) { if (dodge(ev)) return; ev.stopPropagation(); d.remove(); adSync(); });
+        adBox.appendChild(d); adSync();
+      }
+      function adLoop() {
+        adTimer = setTimeout(function () { if (document.visibilityState !== 'hidden') spawnAd(); adLoop(); }, 3000 + Math.random() * 2500);
+      }
+      function startAds() {
+        if (adOn || gone) return; adOn = true;
+        setTimeout(function () { if (!gone) spawnAd(); }, 1200);
+        adLoop();
+      }
+      function clearAds() { adBox.innerHTML = ''; adSync(); }
+      adAll.addEventListener('click', clearAds);
+      this._cleanup.push(function () { clearTimeout(adTimer); adOn = false; clearAds(); });
+
       /* ---- lock screen ---- */
       var tm = root.querySelector('.zh-time'), dt = root.querySelector('.zh-date');
       function tick() {
@@ -137,6 +225,7 @@
         root.querySelector('.zh-main').hidden = false;
         window.scrollTo(0, 0);
         if (!built) build();
+        startAds();
       }
       knob.addEventListener('pointerdown', function (ev) {
         dragging = true; sx = ev.clientX - pos; max = slider.clientWidth - knob.offsetWidth - 8;

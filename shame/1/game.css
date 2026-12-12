@@ -1,0 +1,43 @@
+body { margin: 0; background: #1a1a1a; color: #ddd; font: 14px Verdana, sans-serif; }
+a { color: #fda238; }
+.top { background: linear-gradient(#3a3a3a, #111); border-bottom: 2px solid #fda238; padding: .5rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.logo { font: 900 26px Impact, "Arial Black", sans-serif; color: #fda238; text-shadow: 2px 2px 0 #000; }
+.logo small { font: 11px Verdana, sans-serif; color: #aaa; margin-left: .5rem; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 1rem; }
+.panel { background: #2b2b2b; border: 1px solid #000; outline: 1px solid #444; margin-bottom: 1rem; }
+.panel h2 { margin: 0; padding: .35rem .7rem; background: linear-gradient(#5a5a5a, #333); color: #fff; font: bold 13px Verdana, sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+.panel .in { padding: .6rem; }
+#hud { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .4rem; }
+#hud b { color: #fda238; }
+#hpbar { display: inline-block; width: 140px; height: 12px; background: #000; border: 1px solid #666; vertical-align: middle; }
+#hpfill { display: block; height: 100%; width: 100%; background: #6c6; }
+#hud button, #reboot { font: bold 13px Verdana, sans-serif; background: #444; color: #fff; border: 2px outset #777; padding: .3rem .7rem; cursor: pointer; }
+#hud button { margin-left: auto; }
+#stage { position: relative; max-width: 860px; margin: 0 auto; }
+#cv { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; touch-action: none; user-select: none; -webkit-user-select: none; }
+#reboot { display: none; position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); background: #1a3fb5; border-color: #7aa0ff; font-size: 16px; }
+#toast { position: absolute; left: 0; right: 0; top: 4px; text-align: center; color: #ffe34d; font-size: 12px; text-shadow: 1px 1px 0 #000; pointer-events: none; }
+#tools { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: .5rem; }
+#tools button { font: bold 12px Verdana, sans-serif; background: #444; color: #fff; border: 2px outset #777; padding: .5rem .55rem; min-width: 52px; cursor: pointer; touch-action: manipulation; }
+#tools button.on { background: #fda238; color: #000; border-style: inset; }
+#tools button.lock { color: #888; background: #2a2a2a; }
+#tools button small { display: block; font-weight: normal; font-size: 10px; }
+.note { color: #999; font-size: 11px; }
+.scr { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(10, 10, 14, .92); align-items: center; justify-content: center; overflow: auto; padding: 1rem; box-sizing: border-box; }
+.scr.show { display: flex; }
+.card { margin: auto; width: min(340px, 100%); text-align: center; background: #2b2b2b; border: 2px solid #fda238; padding: 1rem; box-shadow: 4px 4px 0 #000; }
+.card.wide { width: min(520px, 100%); }
+.card h1 { font: 900 34px Impact, "Arial Black", sans-serif; color: #fda238; text-shadow: 3px 3px 0 #000; margin: 0 0 .3rem; line-height: 1; }
+.card h2 { font: 900 24px Impact, sans-serif; color: #fda238; margin: 0 0 .6rem; }
+.card .big { font: 900 28px Impact, sans-serif; margin: .3rem 0; color: #fff; }
+.card .small, .card .sub { color: #aaa; font-size: 12px; }
+.mb { display: block; box-sizing: border-box; width: 100%; margin: .35rem 0; font: bold 15px Verdana, sans-serif; background: #444; color: #fff; border: 2px outset #777; padding: .6rem; cursor: pointer; text-decoration: none; }
+.mb:hover, .mb:focus { background: #fda238; color: #000; }
+.opt { display: flex; justify-content: space-between; align-items: center; margin: .6rem 0; }
+.opt button { font: bold 13px Verdana, sans-serif; padding: .3rem .8rem; }
+.item { display: flex; align-items: center; gap: .5rem; text-align: left; border-bottom: 1px solid #444; padding: .4rem 0; }
+.item span { flex: 1; font-size: 12px; }
+.item b { color: #fff; font-size: 13px; }
+.item button { font: bold 12px Verdana, sans-serif; min-width: 90px; padding: .4rem; background: #444; color: #fff; border: 2px outset #777; cursor: pointer; }
+.item button[disabled] { opacity: .5; cursor: default; }
+@media (max-width: 480px) { .card h1 { font-size: 28px; } #hpbar { width: 90px; } #tools button { min-width: 44px; padding: .45rem .35rem; font-size: 11px; } }

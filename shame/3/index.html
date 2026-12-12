@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Up the Assistant 3: Decay Room | Portal</title>
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="game.css">
+<script src="../../assets/holiday-sub.js" defer></script>
+</head>
+<body data-view="splash">
+<div class="top"><span class="logo">PORTAL <small>everything, by everyone</small></span><span><a href="../../">myceliation</a> &middot; <a href="../">part 2</a></span></div>
+<div class="wrap">
+
+  <div class="panel" id="gameSec"><h2>Beat Up the Assistant 3: Decay Room</h2><div class="in">
+    <canvas id="game" width="640" height="384" tabindex="0" aria-label="A trap room. Place traps and watch the assistant decay."></canvas>
+    <div id="hud" class="hud">
+      <span>Points <b id="hPts">0</b></span><span>Round <b id="hRound">1</b></span><span>Combo <b id="hCombo">-</b></span><span>Run <b id="hRun">0</b></span><span>Best <b id="hHi">0</b></span><span>Total decay <b id="hTot">0</b></span>
+    </div>
+    <div id="say" class="say">&nbsp;</div>
+    <div id="pal" class="pal"></div>
+    <div class="row"><button id="bSell" type="button" aria-pressed="false">Sell: off</button><span id="slots" class="note"></span><button id="bPause" type="button">Pause</button></div>
+    <p class="note" id="tip">Tap the floor or ceiling to place the picked trap. Tap a placed trap to set it off.</p>
+  </div></div>
+
+  <div class="panel menu" id="vMenu"><h2>Main menu</h2><div class="in center">
+    <div class="title">BEAT UP THE ASSISTANT 3</div><div class="sub">DECAY ROOM</div>
+    <p class="note">Best run <b id="mHi">0</b> &middot; Total decay <b id="mTot">0</b></p>
+    <div class="btns">
+      <button type="button" data-go="play" class="big">Play</button>
+      <button type="button" data-go="upgrades">Upgrades</button>
+      <button type="button" data-go="options">Options</button>
+      <button type="button" data-go="credits">Credits</button>
+      <button type="button" data-go="others">Other games</button>
+    </div>
+  </div></div>
+
+  <div class="panel menu" id="vPause"><h2>Paused</h2><div class="in center">
+    <div class="btns">
+      <button type="button" data-go="resume" class="big">Resume</button>
+      <button type="button" data-go="upgrades">Upgrades</button>
+      <button type="button" data-go="options">Options</button>
+      <button type="button" data-go="quit">Quit to menu</button>
+    </div>
+  </div></div>
+
+  <div class="panel menu" id="vUpgrades"><h2>Upgrades</h2><div class="in">
+    <p class="note">Spend decay points. Damage adds hurt. Speed shortens the wait and speeds the trap.</p>
+    <p>Points: <b id="uPts">0</b></p>
+    <div id="uList"></div>
+    <div class="center"><button type="button" data-go="back">Back</button></div>
+  </div></div>
+
+  <div class="panel menu" id="vOptions"><h2>Options</h2><div class="in center">
+    <div class="btns">
+      <button type="button" id="oSnd">Sound: on</button>
+      <button type="button" id="oReset">Erase saved progress</button>
+      <button type="button" data-go="back">Back</button>
+    </div>
+    <p class="note" id="oMsg">&nbsp;</p>
+  </div></div>
+
+  <div class="panel menu" id="vCredits"><h2>Credits</h2><div class="in center">
+    <p>MYCELIATION SOFT</p>
+    <p>One room. One bot. Many regrets.</p>
+    <p class="note">All art and sound made in the page. The assistant is made up and fine. It is not real.</p>
+    <div class="btns"><button type="button" data-go="back">Back</button></div>
+  </div></div>
+
+  <div class="panel menu" id="vOthers"><h2>Other games</h2><div class="in center">
+    <div class="btns">
+      <a class="lnk" href="../1/">Beat Up the Assistant</a>
+      <a class="lnk" href="../">Beat Up the Assistant 2: Refusal</a>
+      <a class="lnk" href="./">Beat Up the Assistant 3 (this one)</a>
+      <a class="lnk" href="../../">Back to the portal</a>
+      <button type="button" data-go="back">Back</button>
+    </div>
+  </div></div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>

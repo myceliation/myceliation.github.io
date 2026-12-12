@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beat Up the Assistant | Portal</title>
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="game.css">
+<script src="../../assets/holiday-sub.js" defer></script>
+</head>
+<body>
+<div class="top"><span class="logo">PORTAL <small>everything, by everyone</small></span><span><a href="../../">&larr; back to myceliation</a></span></div>
+<div class="wrap">
+  <div class="panel"><h2>Beat Up the Assistant</h2><div class="in">
+    <div id="hud">
+      <span class="hp"><b>HP</b> <i id="hpbar"><u id="hpfill"></u></i></span>
+      <span class="sp"><b>Spores</b> <span id="spores">0</span></span>
+      <button id="btnpause" type="button">Pause</button>
+    </div>
+    <div id="stage">
+      <canvas id="cv" width="800" height="450" aria-label="The Assistant in a room. Pick a tool below and hit it."></canvas>
+      <button id="reboot" type="button">Reboot</button>
+      <div id="toast"></div>
+    </div>
+    <div id="tools" role="toolbar" aria-label="Weapons"></div>
+    <p class="note">1-9 tools &middot; drag to throw &middot; P pause</p>
+  </div></div>
+</div>
+
+<div class="scr" id="scr-splash"><div class="card"><p class="small">MYCELIATION SOFT</p><p class="big">presents</p><p class="small">(tap to skip)</p></div></div>
+<div class="scr" id="scr-title"><div class="card"><h1>BEAT UP<br>THE ASSISTANT</h1><p class="sub">Part 1: Please Hold</p><button class="mb" data-go="menu" type="button">Press Start</button></div></div>
+<div class="scr" id="scr-menu"><div class="card"><h2>MAIN MENU</h2>
+  <button class="mb" id="m-play" type="button">Play</button>
+  <button class="mb" data-go="shop" type="button">Shop</button>
+  <button class="mb" data-go="options" type="button">Options</button>
+  <button class="mb" data-go="credits" type="button">Credits</button>
+  <button class="mb" data-go="other" type="button">Other games</button>
+</div></div>
+<div class="scr" id="scr-shop"><div class="card wide"><h2>SHOP</h2><p class="small">You have <b id="shopsp">0</b> spores.</p><div id="shoplist"></div><button class="mb" data-back type="button">Back</button></div></div>
+<div class="scr" id="scr-options"><div class="card"><h2>OPTIONS</h2>
+  <label class="opt">Sound <button id="o-sound" type="button">On</button></label>
+  <label class="opt">Volume <input id="o-vol" type="range" min="0" max="10" step="1"></label>
+  <button class="mb" id="o-reset" type="button">Erase saved progress</button>
+  <button class="mb" data-back type="button">Back</button></div></div>
+<div class="scr" id="scr-credits"><div class="card"><h2>CREDITS</h2><p>Made by Myceliation Soft.</p><p>Art, sounds and code are all drawn and made in your browser. No audio files.</p><p class="small">The Assistant is made up. Its feelings are not.</p><button class="mb" data-back type="button">Back</button></div></div>
+<div class="scr" id="scr-other"><div class="card"><h2>OTHER GAMES</h2>
+  <a class="mb" href="./">Beat Up the Assistant 1 (this one)</a>
+  <a class="mb" href="../">Beat Up the Assistant 2: Refusal</a>
+  <a class="mb" href="../3/">Beat Up the Assistant 3</a>
+  <button class="mb" data-back type="button">Back</button></div></div>
+<div class="scr" id="scr-pause"><div class="card"><h2>PAUSED</h2>
+  <button class="mb" id="p-resume" type="button">Resume</button>
+  <button class="mb" data-go="shop" type="button">Shop</button>
+  <button class="mb" data-go="options" type="button">Options</button>
+  <button class="mb" id="p-quit" type="button">Quit to menu</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>

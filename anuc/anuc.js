@@ -31,7 +31,7 @@ window.ANUC = {
   /* the player: [youtubeId, title]. "Most loved" and the rest of the Christmas set come from uploads.json. */
   favorites: [["pBHnaWRIE6E", "Have Yourself a Merry Little Christmas"], ["tlxSPW3cnRE", "A Cruel Angel's Thesis (Japanese and English)"], ["sClc_OImYE0", "Hallelujah"], ["3Hizr32jtZM", "Country Roads, Take Me Home"], ["TbK2PnqPzz0", "The Prayer"], ["LX1t585yKCI", "Within You Will Remain"], ["ps17pnKaMus", "My Way"], ["zwy7aSRY6gY", "หลับตา (acoustic)"], ["vKnR1SsF1ts", "Because You Loved Me"]],
   /* christmasPlaylist: a YouTube playlist id (PL...). When set, the Christmas button plays that playlist. */
-  christmasPlaylist: '',
+  christmasPlaylist: 'PLq-VhRlVXyDQmDTT038ozMGaC8Nqmjh8g',
   christmas: [["pBHnaWRIE6E", "Have Yourself a Merry Little Christmas"], ["1u9lFCwBWdM", "White Christmas"], ["vLJERILmd8w", "The Christmas Song (Chestnuts Roasting on an Open Fire)"], ["hSb-QhBEss8", "Santa Claus Is Coming to Town"], ["MTOf1w9pNQE", "All I Want for Christmas Is You"], ["CDY1UciGJ7g", "My Grown Up Christmas List"], ["PHY5Gq0HcVM", "White Christmas (again!!)"], ["q1T-HymHeKw", "Good morning, the morning after Christmas night"], ["lqUaf2ZDxGE", "The Anuc Christmas Album (a fan compilation)"]],
   music: [
     { title: 'Creep (cover)', link: 'https://www.youtube.com/watch?v=XG_67nw5W-A', note: '' },
