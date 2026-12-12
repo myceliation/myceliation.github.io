@@ -31,9 +31,41 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) { buf = ''; return; }
     if (e.key && e.key.length === 1) {
       buf = (buf + e.key).slice(-4);
-      if (buf === '8888') { buf = ''; unlock(false); }
+      if (buf === '8888') { buf = ''; unlock(false); music(true); }
     }
   });
+
+  /* music: a YouTube no-cookie playlist of red songs and folk instrumentals (data/zh-music.json), full volume,
+     with a mute chip. Starts after a key press (8888) or when the view is opened; "mute" is kept for the session. */
+  var frame = null, chip = null, musicP = null;
+  function mute(remember) {
+    if (frame) { frame.remove(); frame = null; }
+    if (chip) { chip.remove(); chip = null; }
+    if (remember) { try { sessionStorage.setItem('myc.zh-music', 'mute'); } catch (e) {} }
+  }
+  function music(force) {
+    if (frame) return;
+    try { if (force) sessionStorage.removeItem('myc.zh-music'); else if (sessionStorage.getItem('myc.zh-music') === 'mute') return; } catch (e) {}
+    (musicP || (musicP = fetch('data/zh-music.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (x) { musicP = null; throw x; })))
+      .then(function (Z) {
+        if (frame || !Z.videos || !Z.videos.length) return;
+        if (window.MYC_HOL && window.MYC_HOL.stop) window.MYC_HOL.stop(false);
+        var ids = Z.videos.map(function (v) { return encodeURIComponent(v.id); });
+        frame = document.createElement('iframe');
+        frame.id = 'zh-music-frame'; frame.title = Z.label || '音乐'; frame.setAttribute('allow', 'autoplay; encrypted-media');
+        frame.style.cssText = 'position:fixed;left:-400px;bottom:0;width:200px;height:200px;border:0';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + ids[0] + '?autoplay=1&loop=1&playlist=' + ids.join(',');
+        document.body.appendChild(frame);
+        chip = document.createElement('div'); chip.id = 'zh-music-chip'; chip.setAttribute('role', 'status'); chip.setAttribute('lang', 'zh-CN');
+        chip.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:9999;background:#c8102e;color:#ffeb99;border:2px solid #f5c542;border-radius:1rem;padding:.2rem .8rem;font:13px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)';
+        chip.appendChild(document.createTextNode('♪ 正在播放: ' + (Z.label || '') + ' ('));
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = '静音';
+        b.style.cssText = 'border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer;font:inherit;padding:0';
+        b.addEventListener('click', function () { mute(true); });
+        chip.appendChild(b); chip.appendChild(document.createTextNode(')'));
+        document.body.appendChild(chip);
+      }).catch(function () {});
+  }
 
   /* shared, fetched once */
   var zhP = null, songP = null;
@@ -62,6 +94,7 @@
       this._cleanup = [];
       function on(el, ev, fn, opt) { el.addEventListener(ev, fn, opt); self._cleanup.push(function () { el.removeEventListener(ev, fn, opt); }); }
       unlock(true);
+      music(false);
       if (!store.get('zh-seen', false)) { store.set('zh-seen', true); }
 
       var credit = +store.get('zh-credit', 600); if (!isFinite(credit)) credit = 600;

@@ -4,7 +4,7 @@ body {
   margin: 0; color: #3b2a1a; background: #efe6d0;
   font: 17px/1.5 Georgia, "Times New Roman", serif;
 }
-header, main, footer { max-width: 980px; margin: 0 auto; padding: 0 14px; }
+header, main, footer { max-width: 1400px; margin: 0 auto; padding: 0 14px; }
 header { padding-top: 10px; }
 .back { margin: 0 0 4px; font-size: 14px; }
 h1 { font-weight: normal; font-size: 30px; margin: 0 0 6px; border-bottom: 3px double #a98a5f; padding-bottom: 4px; }
@@ -14,24 +14,32 @@ a { color: #5a3c1e; }
 a:hover { color: #8a3a1a; }
 
 #stage {
-  position: relative; height: 74vh; min-height: 420px; max-height: 900px;
+  position: relative; height: 80vh; min-height: 440px; max-height: 960px;
   border: 3px double #5a3f26; overflow: hidden; touch-action: none;
-  background:
-    radial-gradient(ellipse at 50% 45%, #f4ecd8 0%, #eadfc2 70%, #d9c9a2 100%);
-  box-shadow: inset 0 0 40px rgba(110, 80, 40, .25);
+  background: #04060b;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .5);
 }
 #svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #svg.drag { cursor: grabbing; }
 #svg a { cursor: pointer; }
 #svg a:focus { outline: none; }
 #svg a:focus .halo, #svg a:hover .halo { opacity: 1; }
-#svg .halo { opacity: 0; fill: rgba(150, 90, 30, .18); stroke: #8a5a2a; stroke-width: 1; stroke-dasharray: 3 2; }
-.lbl { font-family: Georgia, "Times New Roman", serif; font-variant: small-caps; letter-spacing: .05em; fill: #3b2a1a; paint-order: stroke; stroke: #efe6d0; stroke-width: 3.2px; stroke-linejoin: round; pointer-events: none; }
-.lbl.leaf { font-size: 11.5px; }
-.lbl.kind { font-size: 12.5px; fill: #5a3f26; }
-.lbl.phy { font-size: 16px; letter-spacing: .08em; }
-.lbl.root { font-size: 22px; letter-spacing: .2em; }
-.lbl.fogt { fill: #8d8a84; stroke: #e6e3dc; }
+#svg .halo { opacity: 0; fill: rgba(255, 230, 150, .16); stroke: #e8d9a0; stroke-width: 1; stroke-dasharray: 3 2; }
+#svg .crystal { cursor: pointer; outline: none; }
+#svg .crystal:hover .halo, #svg .crystal:focus .halo { opacity: 1; }
+#svg .conn { transition: fill-opacity .15s; }
+#svg .conn.hot { fill: #ffe38a; fill-opacity: 1; }
+#svg .tip.st-archived { opacity: .95; }
+.lbl { font-family: Georgia, "Times New Roman", serif; fill: #efe6cf; stroke: #0a0705; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+.lbl.hub { fill: #fff3d0; letter-spacing: .02em; }
+.lbl.phy { fill: #f6e6b0; }
+.lbl.wk { fill: #f0e8d2; }
+.lbl.wk.st-archived { fill: #aaa8a2; }
+.lbl.wk.st-planned, .lbl.wk.st-idea { fill: #cfc8b0; font-style: italic; }
+.lbl.mat { fill: #cdd9c4; }
+.lbl.cry { fill: #e3d4f6; }
+.lbl.hz { fill: #bfae90; font-style: italic; }
+.lbl.rule { fill: #b9a784; }
 
 #tools { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
 #tools button {
@@ -47,18 +55,20 @@ a:hover { color: #8a3a1a; }
   z-index: 5;
 }
 #tip b { display: block; font-size: 15px; font-weight: normal; font-variant: small-caps; letter-spacing: .04em; }
+#tip .feeds { display: block; margin-top: 4px; color: #6a4a22; font-size: 13px; }
 #tip .meta { color: #7a5f40; font-size: 12.5px; margin-bottom: 3px; display: block; }
 #tip a { display: inline-block; margin-top: 4px; }
 
 #fog {
-  position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
   width: min(520px, calc(100% - 70px)); box-sizing: border-box; padding: 10px 12px; font-size: 15px;
-  background: rgba(238, 235, 228, .93); border: 1px solid #8d8a84; color: #4d4a45; z-index: 4;
-  max-height: 60%; overflow: auto;
+  background: rgba(14, 12, 10, .92); border: 1px solid #6b5a3c; color: #d9cfb2; z-index: 4;
+  max-height: 55%; overflow: auto;
 }
+#fog a { color: #e8d9a0; }
 #fog p { margin: 0 0 6px; }
 #fog ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; }
-#fog .unseen { font-size: 13px; color: #6a6762; }
+#fog .unseen { font-size: 13px; color: #b3a98c; }
 
 .key ul { list-style: none; padding: 0; margin: 4px 0; }
 .key li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
@@ -70,5 +80,5 @@ footer { padding-top: 14px; padding-bottom: 20px; margin-top: 18px; border-top: 
 @media (max-width: 600px) {
   body { font-size: 16px; }
   h1 { font-size: 24px; }
-  #stage { height: 68vh; min-height: 380px; }
+  #stage { height: 72vh; min-height: 400px; }
 }

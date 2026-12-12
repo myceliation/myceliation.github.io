@@ -130,7 +130,7 @@ function updateNote(iters, pass) {
   var zs = z < 1000 ? z.toFixed(z < 10 ? 1 : 0) : z.toExponential(1).replace('e+', ' x 10^');
   var txt = 'Zoom depth: ' + zs + 'x   Detail: ' + iters + ' steps   ' + (pass >= 5 ? 'done' : 'refining...');
   if (julia) txt += '   c = ' + jc[0].toFixed(4) + (jc[1] < 0 ? ' - ' : ' + ') + Math.abs(jc[1]).toFixed(4) + 'i' + (hold ? ' (held)' : '');
-  note.textContent = txt + '   Click to zoom in, right-click or the button to zoom out.';
+  note.textContent = txt + '   Click zooms in, right-click zooms out.';
 }
 
 /* ---------- zoom / pan ---------- */
@@ -140,7 +140,7 @@ function toComplex(px, py) {
 function zoomAt(px, py, factor) {
   var p = toComplex(px, py);
   var ns = view.s / factor;
-  if (ns < startScale * MIN_SCALE_FACTOR * 1e3 && factor > 1) { note.textContent = 'That is as deep as this toy can go: past here the numbers run out of digits.'; return; }
+  if (ns < startScale * MIN_SCALE_FACTOR * 1e3 && factor > 1) { note.textContent = 'Out of digits. This is the bottom.'; return; }
   if (ns > startScale * 4 && factor < 1) ns = startScale * 4;
   /* keep the clicked point under the cursor if zooming out, centre on it if zooming in */
   if (factor > 1) { view.cx = p[0]; view.cy = p[1]; }

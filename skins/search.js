@@ -27,23 +27,27 @@ MYC.register('search', {
       }).join('&nbsp;&nbsp;&nbsp; ') + '&nbsp;&nbsp;&nbsp; <a href="#" data-q="tag:abandoned places">more&nbsp;»</a></p>';
     }
 
+    var lat = M.store.get('spore-latin', false);
+    var LA = {"Advanced Search": "Quaestio Provecta", "Preferences": "Optiones", "Language Tools": "Instrumenta Linguae", "Spore Search": "Quaere Sporas", "I'm Feeling Saprotrophic": "Saprotrophus Sentio", "Spore offered in: ": "Spora praebetur in: ", "Make Spore Your Homepage!": "Fac Sporam Paginam Tuam Domesticam!", "Advertising&nbsp;Programs": "Res&nbsp;Venales", "Business Solutions": "Solutiones Negotiorum", "About Spore": "De Spora", "Searching 1 web page": "Unam paginam quaerens"};
+    function T(t) { return lat ? (LA[t] || t) : t; }
+
     function home() {
       app.innerHTML =
         '<div class="home">' +
         '<h1 class="logo">' + LOGO + '</h1>' +
         '<form class="sb" role="search">' + tabs('htabs') +
         '<div class="boxrow"><input name="q" aria-label="Search" autocomplete="off" autofocus size="41" maxlength="2048">' +
-        '<span class="side"><a href="#" data-q="how search works">Advanced Search</a><br><a href="#" data-q="privacy">Preferences</a><br><a href="#" data-q="latin">Language Tools</a></span></div>' +
-        '<div class="btns"><button type="submit">Spore Search</button> <button type="button" class="lucky">I\'m Feeling Saprotrophic</button></div></form>' +
-        '<p class="langs">Spore offered in: <a href="#" data-q="latin">Latinx</a> <a href="#" data-q="hyphal">Hyphal</a></p>' +
-        '<p class="hp"><a href="#" data-homepage>Make Spore Your Homepage!</a></p>' +
+        '<span class="side"><a href="#" data-q="how search works">' + T('Advanced Search') + '</a><br><a href="#" data-q="privacy">' + T('Preferences') + '</a><br><a href="#" data-q="latin">' + T('Language Tools') + '</a></span></div>' +
+        '<div class="btns"><button type="submit">' + T('Spore Search') + '</button> <button type="button" class="lucky">' + T('I\'m Feeling Saprotrophic') + '</button></div></form>' +
+        '<p class="langs">' + T('Spore offered in: ') + '<a href="#" data-q="latin">' + (lat ? 'English' : 'Latinx') + '</a> <a href="#" data-q="hyphal">Hyphal</a></p>' +
+        '<p class="hp"><a href="#" data-homepage>' + T('Make Spore Your Homepage!') + '</a></p>' +
         '</div>' + footer();
       wire();
     }
 
     function footer() {
-      return '<footer class="sfoot"><p><a href="#" data-q="advertising">Advertising&nbsp;Programs</a> - <a href="#" data-q="terms">Business Solutions</a> - ' +
-        '<a href="#" data-q="about">About Spore</a></p><p class="copy">©2026 Spore - Searching 1 web page</p></footer>';
+      return '<footer class="sfoot"><p><a href="#" data-q="advertising">' + T('Advertising&nbsp;Programs') + '</a> - <a href="#" data-q="terms">' + T('Business Solutions') + '</a> - ' +
+        '<a href="#" data-q="about">' + T('About Spore') + '</a></p><p class="copy">©2026 Spore - ' + T('Searching 1 web page') + '</p></footer>';
     }
 
     function special(q) {
@@ -51,6 +55,7 @@ MYC.register('search', {
       if (l === 'recursion') { M.egg('recursion'); return '<p class="dym">Did you mean: <a href="#" data-q="recursion"><b><i>recursion</i></b></a></p>'; }
       if (l === 'do a barrel roll') { M.egg('barrel'); app.classList.add('roll'); setTimeout(function () { app.classList.remove('roll'); }, 2100); }
       if (l === 'hyphal') { M.hyphal(); return ''; }
+      if (l === 'latin') { lat = !lat; M.store.set('spore-latin', lat); M.toast(lat ? 'Spora nunc Latine loquitur.' : 'Spore is back in English.', 2500); home(); return null; }
       if (l === 'askew' || l === 'tilt') app.classList.add('askew');
       if (l === 'rot' || l === 'decay' || l === 'compost') M.toast('Try the Konami code.', 3000);
       var canned = {
@@ -78,6 +83,7 @@ MYC.register('search', {
       });
       var secs = ((performance.now() - t0) / 1000 + .01).toFixed(2);
       var top = special(q);
+      if (top === null) return;
       var pages = Math.max(1, Math.ceil(filtered.length / PER));
       if (page >= pages) page = 0;
       var shown = filtered.slice(page * PER, page * PER + PER);

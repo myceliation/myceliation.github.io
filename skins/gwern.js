@@ -55,9 +55,7 @@ MYC.register('gwern', {
       '<p class="meta"><span>created: 28 Nov 2026</span> · <span>modified: ' + e(M.date(H.site.updated)) + '</span> · ' +
       '<span>status: <i>in progress</i></span> · <span>confidence: <i>likely</i></span> · <span>importance: 6</span></p></header>' +
       '<div class="abstract"><p>This page lists ' + nWorks + ' works, ' + nLive + ' of them live, and ' + H.links.length + ' outside sources they depend on. ' +
-      'Each entry gives a year, a kind, a one-line description and, in the margin, a confidence that the work exists in the form described, ' +
-      'using the estimative words <i>certain</i>, <i>highly likely</i>, <i>possible</i>, <i>unlikely</i> and <i>remote</i>. ' +
-      'Archived work is certain because it no longer changes. Unpublished work is remote because nobody else can check it yet.</p></div>' +
+      'Confidence is that the work exists as described. Archived work is certain; unpublished work is remote.</p></div>' +
       '<div class="body"><p class="first"><span class="dc">T</span>he works below share a subject more than a method. Most of them document something that has stopped being maintained: a building, an image, a text, a video with no viewers, a plant no one picks. ' +
       'I group them by subject, not by date.' +
       '<span class="fnref"><a href="#fn1" id="fr1">1</a></span> All of it is under the <a href="LICENSE">Viral Public License</a>, so anything here can be copied, changed and republished, provided the copy carries the same license.</p>' +

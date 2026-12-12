@@ -25,12 +25,13 @@
   .warn { border-left: 4px solid #b00; padding-left: .6em; }
   hr { border: 0; border-top: 1px solid #000; margin: 2em 0 1em; }
 </style>
+<script src="../assets/holiday-sub.js" defer></script>
 </head>
 <body>
 <div class="page">
 <h1>Birth chart with error bars</h1>
-<p>Most birth charts give one answer to the degree, as if the birth time were exact. It rarely is. This page computes the Sun, Moon, ascendant and midheaven for a birth time <em>and the uncertainty around it</em>, and shows how likely each sign is across that range. It also shows how fast each point moves, so you can see which parts of a chart a few minutes' error can change.</p>
-<p class="note">Nothing you enter leaves this page. Coordinates are typed by hand; there is no place lookup. <a href="../">myceliation</a></p>
+<p>Sun, Moon, ascendant and midheaven for a birth time <em>and the error around it</em>, with the chance of each sign.</p>
+<p class="note">Nothing you enter leaves this page. Type coordinates by hand. <a href="../">myceliation</a></p>
 
 <form id="f">
   <label>Date of birth <input name="date" type="date" required value="2000-01-01"></label>
@@ -59,7 +60,7 @@
 </table>
 
 <hr>
-<p class="note">This page computes where things were. It makes no claim about what they mean. Tropical positions are measured from the March equinox; sidereal positions subtract an approximation of the Lahiri ayanamsa (23.853° in 2000, growing about 50.3″ a year). Planets other than the Sun and Moon are not included.</p>
+<p class="note">Tropical positions are measured from the March equinox; sidereal positions subtract an approximation of the Lahiri ayanamsa (23.853° in 2000, growing about 50.3″ a year). Planets other than the Sun and Moon are not included.</p>
 </div>
 <script>
 (function () {

@@ -491,7 +491,9 @@
     fruit: 'Found the fruiting body',
     temporal: 'Opened a holiday out of season',
     sporify: 'Made a playlist and was noticed having feelings',
-    zh: 'Typed 8888 and struck it rich'
+    zh: 'Typed 8888 and struck it rich',
+    hanukkah: 'Found the secret corner and lit the menorah',
+    favs: 'Found every one of my favourites'
   };
   M.egg = function (name) {
     var e = store.get('eggs', {});

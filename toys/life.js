@@ -18,13 +18,13 @@ var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 /* ---------- rules ---------- */
 var RULES = [
   { id: 'conway', name: 'Conway B3/S23', b: [3], s: [2, 3],
-    text: 'A dead cell with exactly 3 neighbours is born. A live cell with 2 or 3 neighbours stays alive. The classic rule, and the one the creatures are built for.' },
+    text: '3 neighbours: born. 2 or 3: stays.' },
   { id: 'highlife', name: 'HighLife B36/S23', b: [3, 6], s: [2, 3],
-    text: 'Like Conway, but a dead cell with 6 neighbours is also born. It has a small pattern that makes copies of itself.' },
+    text: 'Conway, and 6 neighbours also births. One small thing copies itself.' },
   { id: 'daynight', name: 'Day & Night B3678/S34678', b: [3, 6, 7, 8], s: [3, 4, 6, 7, 8],
-    text: 'Live and dead cells follow the same logic, so a picture and its photographic negative evolve alike. Blobs grow and fill in.' },
+    text: 'Live and dead obey the same law. Blobs fill in.' },
   { id: 'seeds', name: 'Seeds B2/S', b: [2], s: [],
-    text: 'Every live cell dies at once, and a dead cell with exactly 2 neighbours is born. Nothing lasts, and most things spread fast.' }
+    text: 'Everything dies. 2 neighbours: born.' }
 ];
 var born = new Uint8Array(9), surv = new Uint8Array(9);
 var rule = RULES[0];
@@ -43,20 +43,20 @@ function setRule(i) {
 /* ---------- creatures ---------- */
 /* v is the drift in cells per generation, for the name tags. */
 var CREATURES = [
-  { name: 'Wisp', kind: 'glider', w: 5, v: [0.25, 0.25], rows: ['.O.', '..O', 'OOO'], says: 'walks diagonally across the field' },
+  { name: 'Wisp', kind: 'glider', w: 5, v: [0.25, 0.25], rows: ['.O.', '..O', 'OOO'], says: 'walks diagonally' },
   { name: 'Skiff', kind: 'lightweight spaceship', w: 4, v: [-0.5, 0], rows: ['.O..O', 'O....', 'O...O', 'OOOO.'], says: 'sails straight ahead' },
   { name: 'Firefly', kind: 'blinker', w: 3, v: [0, 0], rows: ['OOO'], says: 'blinks on and off' },
   { name: 'Toadstool', kind: 'toad', w: 3, v: [0, 0], rows: ['.OOO', 'OOO.'], says: 'pulses between two shapes' },
-  { name: 'Lantern', kind: 'beacon', w: 3, v: [0, 0], rows: ['OO..', 'OO..', '..OO', '..OO'], says: 'two blocks that wink at each other' },
+  { name: 'Lantern', kind: 'beacon', w: 3, v: [0, 0], rows: ['OO..', 'OO..', '..OO', '..OO'], says: 'two blocks, winking' },
   { name: 'Bloom', kind: 'pulsar', w: 2, v: [0, 0], rows: [
     '..OOO...OOO..', '.............', 'O....O.O....O', 'O....O.O....O', 'O....O.O....O', '..OOO...OOO..',
     '.............', '..OOO...OOO..', 'O....O.O....O', 'O....O.O....O', 'O....O.O....O', '.............', '..OOO...OOO..'],
-    says: 'opens and closes every three steps' },
-  { name: 'Centipede', kind: 'pentadecathlon', w: 2, pad: 7, v: [0, 0], rows: ['OOOOOOOOOO'], says: 'a row of ten that settles into a slow, long oscillator' },
-  { name: 'Pebble', kind: 'block', w: 1, v: [0, 0], rows: ['OO', 'OO'], says: 'does nothing, and is very good at it' },
+    says: 'opens and closes, period 3' },
+  { name: 'Centipede', kind: 'pentadecathlon', w: 2, pad: 7, v: [0, 0], rows: ['OOOOOOOOOO'], says: 'ten in a row, slow oscillator' },
+  { name: 'Pebble', kind: 'block', w: 1, v: [0, 0], rows: ['OO', 'OO'], says: 'does nothing' },
   { name: 'Hive', kind: 'beehive', w: 1, v: [0, 0], rows: ['.OO.', 'O..O', '.OO.'], says: 'sits still' },
-  { name: 'Sprout', kind: 'R-pentomino', w: 2, grow: true, pad: 4, v: [0, 0], rows: ['.OO', 'OO.', '.O.'], says: 'five cells that grow wildly (in Conway it runs for 1,103 steps)' },
-  { name: 'Acorn', kind: 'acorn', w: 2, grow: true, pad: 4, v: [0, 0], rows: ['.O.....', '...O...', 'OO..OOO'], says: 'seven cells that keep growing for over 5,000 steps (in Conway)' }
+  { name: 'Sprout', kind: 'R-pentomino', w: 2, grow: true, pad: 4, v: [0, 0], rows: ['.OO', 'OO.', '.O.'], says: 'five cells, 1,103 steps in Conway' },
+  { name: 'Acorn', kind: 'acorn', w: 2, grow: true, pad: 4, v: [0, 0], rows: ['.O.....', '...O...', 'OO..OOO'], says: 'seven cells, over 5,000 steps in Conway' }
 ];
 var weightedPool = [];
 CREATURES.forEach(function (c, i) { for (var k = 0; k < c.w; k++) weightedPool.push(i); });

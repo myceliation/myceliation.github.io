@@ -94,7 +94,7 @@ MYC.register('classifieds', {
       scams: 'avoid scams: never pay for anything listed here. it is all free. anyone asking for money is not us. deal locally, with people you can see.',
       safety: 'personal safety: some places in the decay atlas are private or unsafe. check a place before you go. the locations are dying but can still bite.',
       privacy: 'privacy policy: panta rhei.',
-      about: 'myceliaslist is one of several views of myceliation. the listings are the same in all of them.',
+      about: 'myceliaslist is a list of myceliation. no flagging.',
       cities: 'myceliaslist is slouching towards your gomorrah soon.',
       acct: 'you do not have an account. nobody does.'
     };

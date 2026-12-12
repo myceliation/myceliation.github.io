@@ -1,0 +1,13 @@
+{
+ "hanukkah": { "label": "Hanukkah songs: Sevivon, Maoz Tzur", "videos": [
+  { "id": "iM7fUnqWjsA", "t": "Sevivon sov sov sov" },
+  { "id": "4MRS5c7TbJw", "t": "Maoz Tzur" },
+  { "id": "IO0r3cA3O5g", "t": "Maoz Tzur (instrumental)" },
+  { "id": "qk5eTvwAAp8", "t": "Sevivon sov sov sov (children)" } ] },
+ "diwali": { "label": "Diwali instrumental", "videos": [
+  { "id": "tZT11TM-j8A", "t": "Diwali flute instrumental" },
+  { "id": "quUlZWLl8BY", "t": "Diwali instrumental" } ] },
+ "lunarnewyear": { "label": "Lunar New Year traditional instrumental", "videos": [
+  { "id": "vuCe77vBYQM", "t": "Traditional Chinese New Year instrumental" },
+  { "id": "ofMTxxMr-Vo", "t": "Chinese New Year instrumental" } ] }
+}

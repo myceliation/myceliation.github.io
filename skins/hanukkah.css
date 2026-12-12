@@ -1,0 +1,90 @@
+/* חנוכה (hidden view): blue and silver, Star of David bunting, a menorah, a dreidel. All rules scoped to .hk-root. */
+body.skin-hanukkah { background: #0b2a6b linear-gradient(#0b2a6b 0, #1e5aa8 45%, #0b2a6b 100%) fixed; color: #eef3fb; }
+.skin-hanukkah #bar { background: #0b2a6b; color: #cfdcf2; border-color: #9fb4d6; }
+.skin-hanukkah #bar a { color: #d7e6ff; }
+.hk-root { --blue: #1e5aa8; --navy: #0b2a6b; --silver: #dfe6f0; --gold: #ffd35a; max-width: 860px; margin: 0 auto; padding: 0 1rem 3rem;
+  font: 17px/1.55 "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; position: relative; }
+.hk-root * { box-sizing: border-box; }
+.hk-root a { color: #cfe3ff; }
+.hk-root [hidden] { display: none !important; }
+
+/* bunting */
+.hk-bunting { display: flex; justify-content: space-between; margin: 0 -1rem; padding: 0 .3rem; height: 54px; border-top: 3px solid var(--silver); border-radius: 0 0 50% 50% / 0 0 14px 14px; }
+.hk-flag { width: 38px; height: 38px; display: block; transform-origin: top center; animation: hk-sway 3.4s ease-in-out infinite; animation-delay: calc(var(--d) * -.8s); }
+.hk-flag svg { width: 100%; height: 100%; }
+.hk-flag.blu polygon { fill: #1e5aa8; stroke: var(--silver); stroke-width: 2; stroke-linejoin: round; }
+.hk-flag.sil polygon { fill: #c9d3e3; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+@keyframes hk-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+.hk-head { text-align: center; padding: 1rem 0 .5rem; }
+.hk-head h1 { margin: 0; font-size: 2.6rem; color: #fff; text-shadow: 0 0 12px #6fa6ff, 0 2px 0 #0b2a6b; letter-spacing: .02em; }
+.hk-sub { margin: .2rem 0; color: var(--silver); }
+.hk-tonight { font-weight: bold; color: var(--gold); }
+.hk-sec { margin: 1.4rem 0; padding: 1rem 1.2rem; background: rgba(11, 42, 107, .7); border: 2px solid var(--silver); border-radius: 12px; box-shadow: 0 0 18px rgba(111, 166, 255, .25); }
+.hk-sec h2 { margin: 0 0 .6rem; font-size: 1.5rem; color: #fff; border-bottom: 1px solid #7f9cc9; padding-bottom: .2rem; }
+.hk-btn { font: inherit; padding: .3rem .9rem; border: 2px solid var(--silver); border-radius: 8px; background: linear-gradient(#e9eff8, #b7c4da); color: #0b2a6b; cursor: pointer; }
+.hk-btn:hover { background: linear-gradient(#fff, #cfdaec); }
+.hk-btn:focus-visible, .hk-n:focus-visible, .hk-candle:focus-visible, .hk-dreidel:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.hk-btns { text-align: center; }
+
+/* menorah */
+.hk-nights { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; margin-bottom: .6rem; }
+.hk-n { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 2px solid var(--silver); background: #123b86; color: #fff; font: inherit; cursor: pointer; }
+.hk-n[aria-pressed="true"] { background: var(--silver); color: #0b2a6b; font-weight: bold; }
+.hk-n.real { box-shadow: 0 0 0 3px var(--gold); }
+.hk-menorah { display: flex; justify-content: center; align-items: flex-end; gap: .35rem; padding: 1.2rem .5rem 0; position: relative; min-height: 230px; }
+.hk-arm { display: flex; flex-direction: column; align-items: center; width: 2.3rem; }
+.hk-stem { display: block; width: 6px; height: 54px; background: linear-gradient(90deg, #8a97ad, #fff 50%, #8a97ad); }
+.hk-arm.sham .hk-stem { height: 124px; }
+.hk-candle { position: relative; width: 1.4rem; height: 4.4rem; margin-bottom: -2px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.hk-candle.empty { cursor: default; height: .4rem; }
+.hk-wax { display: block; width: 1rem; height: 2.6rem; border-radius: 3px; background: repeating-linear-gradient(0deg, #fff 0 8px, #9ec9ff 8px 16px); border: 1px solid #5d7fb8; }
+.hk-flame { display: block; width: .75rem; height: 1.3rem; margin-bottom: 2px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: transparent; transition: background .2s, box-shadow .2s; }
+.hk-candle.on .hk-flame { background: radial-gradient(ellipse at 50% 70%, #fff7c2 0, #ffd35a 45%, #ff8c1a 100%); box-shadow: 0 0 14px 6px rgba(255, 211, 90, .75); animation: hk-flick .5s ease-in-out infinite alternate; }
+@keyframes hk-flick { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.92, 1.08) rotate(3deg); } }
+.hk-foot-bar { position: absolute; left: 6%; right: 6%; bottom: -14px; height: 18px; border-radius: 0 0 40px 40px; background: linear-gradient(#f4f7fb, #8a97ad); border: 1px solid #fff; }
+.hk-menorah::after { content: ""; position: absolute; left: 44%; right: 44%; bottom: -34px; height: 22px; background: linear-gradient(90deg, #8a97ad, #fff, #8a97ad); border-radius: 0 0 8px 8px; }
+.hk-blessing { text-align: center; margin: 2.2rem 0 .3rem; color: var(--silver); font-style: italic; }
+.hk-count { text-align: center; font-weight: bold; color: var(--gold); margin: .2rem 0; }
+
+/* dreidel game */
+.hk-rules { text-align: center; color: var(--silver); margin: 0 0 .6rem; }
+.hk-table { display: flex; align-items: center; justify-content: space-around; gap: .6rem; flex-wrap: wrap; }
+.hk-side { min-width: 6rem; text-align: center; padding: .5rem .8rem; border: 2px solid #7f9cc9; border-radius: 10px; background: rgba(255, 255, 255, .08); }
+.hk-side b, .hk-gelt { display: block; }
+.hk-mid { text-align: center; }
+.hk-dreidel { width: 150px; height: 190px; border: 0; background: none; cursor: pointer; padding: 0; }
+.hk-dreidel svg { width: 100%; height: 100%; }
+.hk-shape { fill: #1e5aa8; stroke: var(--silver); stroke-width: 4; stroke-linejoin: round; }
+.hk-handle { fill: var(--silver); stroke: #fff; }
+.hk-letter { fill: #fff; font: bold 52px "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; }
+.hk-body { transform-box: fill-box; transform-origin: 50% 90%; }
+.hk-dreidel.spin .hk-body { animation: hk-spin .32s linear infinite; }
+.hk-dreidel.land .hk-body { animation: hk-land .6s ease-out; }
+@keyframes hk-spin { 0% { transform: rotate(-9deg) scaleX(1); } 50% { transform: rotate(9deg) scaleX(.15); } 100% { transform: rotate(-9deg) scaleX(1); } }
+@keyframes hk-land { 0% { transform: rotate(12deg); } 35% { transform: rotate(-8deg); } 65% { transform: rotate(4deg); } 100% { transform: rotate(0); } }
+.hk-pot { font-weight: bold; }
+.hk-msg { text-align: center; min-height: 1.6em; color: var(--gold); font-weight: bold; margin: .6rem 0 .2rem; }
+.hk-msg.end { color: #fff; text-shadow: 0 0 10px var(--gold); }
+.hk-snacks { text-align: center; margin: .2rem 0; }
+.hk-log { margin: .4rem auto; padding: 0 1.4rem 0 0; max-width: 28rem; font-size: .9rem; color: #c3d2ea; list-style: none; text-align: center; padding: 0; }
+.hk-log li:first-child { color: #fff; }
+.hk-mnote { color: var(--gold); }
+
+/* works */
+.hk-works { column-width: 15rem; column-gap: 1.4rem; }
+.hk-works h2 { column-span: all; }
+.hk-group { break-inside: avoid; margin: 0 0 .8rem; }
+.hk-group h3 { margin: 0 0 .2rem; font-size: 1.05rem; color: var(--gold); }
+.hk-group ul { margin: 0; padding: 0 1.1rem 0 0; }
+.hk-group em { font-size: .8rem; color: #a9bbd8; font-style: normal; }
+.hk-foot { text-align: center; color: var(--silver); padding-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-flag, .hk-candle.on .hk-flame, .hk-dreidel.spin .hk-body, .hk-dreidel.land .hk-body { animation: none; }
+}
+@media (max-width: 520px) {
+  .hk-head h1 { font-size: 2rem; }
+  .hk-arm { width: 1.7rem; } .hk-menorah { gap: .15rem; }
+  .hk-flag { width: 22px; height: 22px; } .hk-bunting { height: 36px; }
+}

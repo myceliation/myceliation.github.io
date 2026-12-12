@@ -5,11 +5,11 @@ window.HUB = {
   "url": "https://myceliation.github.io/",
   "repo": "https://github.com/myceliation/myceliation.github.io",
   "tagline": "A central index of maps, archives, tools and writing. Everything here feeds on something older.",
-  "about": "myceliation is a set of small public websites, databases and tools. Most of them document things that are overlooked, discarded, closed, out of copyright or otherwise left behind: abandoned places, wild food, old images, DIY shows and texts that no longer have an owner. This page is the index. It holds the same list in several views, so the list can be read as a directory, an encyclopedia article, a desktop, a classified section, a terminal, a network, a feed or a personal homepage.",
+  "about": "myceliation is a set of small public websites, databases and tools. Most of them document things that are overlooked, discarded, closed, out of copyright or left behind: abandoned places, wild food, old images, DIY shows, ownerless texts.",
   "contact": {
    "text": "Email fungicidality@proton.me. Longer writing is on Substack (@myceliation).",
    "email": "fungicidality@proton.me",
-   "note": "If you know of a place, a source, a dead link, a better dataset or a site that belongs in the ring, send it."
+   "note": "Know a place, a dead link or a site for the ring? Send it."
   },
   "license": {
    "name": "Viral Public License",

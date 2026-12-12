@@ -215,7 +215,7 @@
       (M.holiday && H.holiday && H.holiday.playlist ? ' <a href="' + M.esc(H.holiday.playlist) + '">🎄 playlist</a>' : '') +
       (M.holiday && H.holiday && H.holiday.theme ? ' <a href="' + M.esc(H.holiday.theme) + '" title="Holiday theme: Grinch&rsquo;s Ultimatum by Pilotredsun, played by Latchezar Dimitrov">🎻 theme</a>' : '') + '</span>';
   };
-  function rerender() { var keep = M.current; M.renderBar(); M.setView(keep, false); }
+  function rerender() { var keep = M.current; M.renderBar(); M.setView(keep, false); document.dispatchEvent(new Event('myc-holiday-change')); }
   M.setHoliday = function (on) {
     pref = on ? null : false; M.store.set('holiday', pref);
     if (!on) pinned = null;
@@ -285,4 +285,10 @@
   });
   var q = new URLSearchParams(location.search).get('occasion');
   if (q && byId(q)) { pinned = byId(q); pref = null; refreshFlag(); setTimeout(function () { M.egg('temporal'); }, 1500); }
+  /* music: assets/holiday-sub.js (music part only) starts the occasion's songs on the first click, tap or key press */
+  window.MYC_HOL_NOW = function () { return M.occasionNow(); };
+  (function () {
+    var s = document.createElement('script'); s.src = 'assets/holiday-sub.js'; s.setAttribute('data-music-only', '1');
+    (document.head || document.documentElement).appendChild(s);
+  })();
 })();

@@ -67,7 +67,7 @@ MYC.register('encyclopedia', {
       refs = [];
       var lead = '<p><b>myceliation</b> is a personal website and index of public works: maps, archives, databases, tools and writing. ' + e(H.site.about.split('. ').slice(1).join('. ')) + ref(H.site.url + 'data/hub.json', 'hub.json', 'Primary source') + '</p>' +
         '<p>The name refers to <a href="https://en.wikipedia.org/wiki/Mycelium">mycelium</a>, the network of threads through which a fungus feeds on dead matter. ' +
-        'The works share an interest in what has been abandoned, closed, discarded or left without an owner, and in keeping a record of it.' + cn() + '</p>';
+        'The works record what has been abandoned, closed or left without an owner.' + cn() + '</p>';
       var hist = H.log.slice().reverse().map(function (l) {
         var w = M.work(l.work);
         return '<b>' + e(M.date(l.date)) + ':</b> ' + e(l.text) + (w && M.href(w) ? ref(M.href(w), w.title) : '');
@@ -99,7 +99,7 @@ MYC.register('encyclopedia', {
         '<li><a href="#design">Design</a></li><li><a href="#reception">Reception</a></li><li><a href="#seealso">See also</a></li><li><a href="#references">References</a></li><li><a href="#external">External links</a></li></ol></div>' +
         '<h2 id="history">History</h2><p class="hist">' + hist + '</p>' +
         '<h2 id="works">Works</h2><p>Works are grouped by subject. Each is marked live, building, planned, archived or workshop (unpublished).</p>' + byPh +
-        '<h2 id="design">Design</h2><p>The site has no server-side code. A single file of data is rendered by several interchangeable views, including this one.' +
+        '<h2 id="design">Design</h2><p>The site has no server-side code.' +
         ref(H.site.repo, 'Source repository') + ' A link checker runs every week; links that fail are replaced with copies from the Wayback Machine.' + cn() + '</p>' +
         '<h2 id="reception">Reception</h2><p>Reception has been limited.' + cn() + ' One reviewer, who was also the author, described it as "fine".' + cn() + '</p>' +
         '<h2 id="seealso">See also</h2><ul class="cols3">' + links.slice(0, 12).map(function (l) { return '<li>' + M.a(l.url, l.title) + '</li>'; }).join('') + '</ul>' +
@@ -151,8 +151,8 @@ MYC.register('encyclopedia', {
       },
       __about: function () {
         return shell('Mycopedia:About', 'article', '<p><b>Mycopedia</b> is a free decomposition that anyone can copy. It has ' + H.works.length + ' articles, all about the same website. ' +
-          'It is one of the views of <a href="#" data-main>myceliation</a>; the others are in the bar at the top of the page.</p>' +
-          '<p>Mycopedia follows a manual of style: plain words, short sentences, the claim before the qualification, and no adjective that the noun can do without.</p>');
+          'See <a href="#" data-main>myceliation</a>.</p>' +
+          '<p>Mycopedia uses plain words and short sentences.</p>');
       },
       __contact: function () {
         return shell('Mycopedia:Contact us', 'article', '<p>' + e(H.site.contact.text) + '</p><p>' + e(H.site.contact.note) + '</p>' + M.contactForm());

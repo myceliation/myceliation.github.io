@@ -5,7 +5,7 @@ MYC.register('graph', {
   docTitle: 'myceliation · network',
   render: function (app, H, M) {
     var e = M.esc, self = this;
-    app.innerHTML = '<div class="gx"><canvas aria-label="Network of works, links and tags. Use the list view for the same information as text."></canvas>' +
+    app.innerHTML = '<div class="gx"><canvas aria-label="Network of works, links and tags."></canvas>' +
       '<div class="gtools"><input class="gq" placeholder="highlight…" aria-label="Highlight nodes"> <button data-z="1.25" aria-label="Zoom in">+</button><button data-z="0.8" aria-label="Zoom out">−</button>' +
       '<button data-reset>reset</button> <label><input type="checkbox" class="gl" checked> links out</label> <label><input type="checkbox" class="gw" checked> workshop</label></div>' +
       '<aside class="gcard" hidden></aside>' +

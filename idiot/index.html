@@ -271,6 +271,7 @@
     font-size: 12px;
   }
 </style>
+<script src="../assets/holiday-sub.js" defer></script>
 </head>
 <body>
   <p id="warning">
@@ -280,6 +281,8 @@
   </p>
 
   <button type="button" id="songBtn">play the song</button>
+  <button type="button" id="realBtn" onclick="var d=document.getElementById('realBox');d.innerHTML='<iframe width=320 height=180 src=&quot;https://www.youtube-nocookie.com/embed/GF5bR6GE2rk?autoplay=1&quot; title=&quot;You Are An Idiot&quot; allow=&quot;autoplay; encrypted-media&quot; allowfullscreen></iframe>';">the real one</button>
+  <div id="realBox"></div>
 
   <div id="calmBox" hidden>
     <p>lesson: never click the thing that is asking to be clicked. nothing here costs money, and nobody from myceliation will ever ask you for any.</p>

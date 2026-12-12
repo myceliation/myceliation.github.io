@@ -19,13 +19,14 @@
   @keyframes mq { to { transform: translateX(-100%); } }
   .box { background: rgba(20, 0, 25, .85); border: 3px ridge #ff9ce6; padding: .8rem 1rem; margin: 1rem 0; text-align: left; }
   .box h2 { text-align: center; color: #ff9ce6; font: bold 22px "Times New Roman", serif; margin: .2rem 0 .7rem; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 3rem 14px; padding-bottom: 1.5rem; }
   .frame { position: relative; aspect-ratio: 3 / 4; border: 6px ridge #ffcce9; background: #3a1540 repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px);
     display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: #ffcce9; overflow: visible; }
+  .frame a { display: block; width: 100%; height: 100%; }
   .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .frame .cap { position: absolute; left: 0; right: 0; bottom: -1.6rem; font-size: 12px; }
+  .frame .cap { position: absolute; left: 0; right: 0; top: 100%; margin-top: .4rem; font-size: 12px; line-height: 1.2; max-height: 2.4em; overflow: hidden; }
   .frame::after { content: "♥"; position: absolute; right: -10px; top: -12px; font-size: 26px; color: #ff5fa2; text-shadow: 0 0 6px #fff; }
-  .hat { display: none; position: absolute; width: 56%; left: var(--hx, 20%); top: var(--hy, -18%); transform: rotate(var(--hr, -14deg)) scaleX(var(--hs, 1)); pointer-events: none; z-index: 2; }
+  .hat { display: none; position: absolute; left: var(--hx); top: var(--hy); width: var(--hw); transform: rotate(var(--hr, 0deg)); transform-origin: 50% 95%; pointer-events: none; z-index: 2; overflow: visible; filter: drop-shadow(2px 4px 3px rgba(0,0,0,.55)); }
   body.holiday .hat { display: block; }
   ul.links { list-style: none; padding: 0; }
   ul.links li { margin: .35rem 0; }
@@ -41,6 +42,16 @@
   body.holiday::after { bottom: 0; height: 40px; background-size: 18px 40px; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 .player iframe { width: 100%; aspect-ratio: 16/9; border: 3px ridge #c9a; background: #000; display: block; }
+.songs-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin-bottom: .6rem; }
+.songs-tools input { font: 14px "Comic Sans MS", cursive; padding: .25rem .4rem; width: 14em; max-width: 100%; }
+.songs-tools .pl-btn[aria-pressed="true"] { border-style: inset; background: #ffcce9; }
+#songs { max-height: 22rem; overflow-y: auto; border: 2px inset #7a3a78; padding: .3rem .8rem; margin: 0; background: rgba(0,0,0,.35); }
+#songs li { margin: .2rem 0; }
+.gb-entry { border-bottom: 1px dotted #ff9ce6; padding: .4rem 0; }
+.gb-entry b { color: #ffb3d9; } .gb-entry .note { display: block; }
+.gb-pending { border: 2px dashed #ff0; padding: .3rem .8rem; margin: .8rem 0; }
+.gb-form label { display: block; margin: .4rem 0 .1rem; }
+.gb-form input, .gb-form textarea { font: 14px "Comic Sans MS", cursive; width: 100%; box-sizing: border-box; padding: .3rem; }
 .pl-btn { font: bold 15px "Comic Sans MS", cursive; padding: .3rem .8rem; cursor: pointer; }
 </style>
 </head>
@@ -52,55 +63,94 @@
   <div class="mq"><span>*** welcome to my page for ANUC *** his covers are some of the most emotional things i have ever heard *** komm, süsser tod *** creep *** country roads *** sign my guestbook!! *** </span></div>
 
   <div class="box xmas"><h2>❄ Merry Christmas, Anuc!! ❄</h2>
-    <p style="text-align:center">Happy holidays from me to you!! Everybody on this page got a Santa hat (I did them myself).</p>
+    <p style="text-align:center">Happy holidays from me to you!! The pictures on this page got Santa hats (I drew them myself).</p>
     <p style="text-align:center" id="xplay"></p></div>
 
   <div class="box"><h2>~ Why this page exists ~</h2>
-    <p>This page is for Anuc. His covers of <i>Komm, süsser Tod</i>, <i>Creep</i> and <i>Country Roads</i>, and a violin version, are among the most emotional things I have ever heard. I made this page so they are easy to find, and to say thank you.</p></div>
+    <p>This page is for Anuc. His covers of <i>Komm, süsser Tod</i>, <i>Creep</i> and <i>Country Roads</i> are among the most emotional things I have ever heard. I made this page so they are easy to find, and to say thank you.</p></div>
 
   <div class="box"><h2>~ Gallery ~</h2>
-    <div class="gallery" id="gallery"></div>
-    <p class="note" style="margin-top:2.2rem">To add pictures, put image files you have permission to use in <code>anuc/photos/</code> and list them in <code>anuc/anuc.js</code>.</p></div>
+    <div class="gallery" id="gallery"></div></div>
 
-  <div class="box"><h2>~ Anuc Radio ~</h2>
+  <div class="box" id="radio"><h2>~ Anuc Radio ~</h2>
     <p class="note">Press play and his songs play one after another, straight from his YouTube channel.</p>
-    <p><button type="button" class="pl-btn" data-list="favorites">&#9654; My favorites</button> <button type="button" class="pl-btn" data-list="christmas">&#10052; The Christmas set</button> <a href="https://www.youtube.com/@Anuc7777tawan/videos">everything on his channel</a></p>
+    <p style="text-align:center"><button type="button" class="pl-btn" data-list="favorites">&#9654; My favorites</button> <button type="button" class="pl-btn" data-list="loved">&#9829; Most loved</button> <button type="button" class="pl-btn" data-list="christmas">&#10052; The Christmas set</button> <a href="https://www.youtube.com/@Anuc7777tawan/videos">everything on his channel</a></p>
     <div id="player" class="player"></div><ol class="links" id="plist"></ol></div>
-  <div class="box"><h2>~ His music ~</h2><ul class="links" id="music"></ul></div>
-  <div class="box"><h2>~ Find him here ~</h2><ul class="links" id="socials"></ul></div>
 
-  <div class="box" style="text-align:center"><h2>~ Guestbook ~</h2>
-    <p>Leave a note for Anuc!!</p>
-    <p class="btns"><a class="btn" id="gb" href="#">✎ Sign the guestbook</a> <a class="btn" href="#" id="hol">❄ holiday mode</a></p></div>
+  <div class="box"><h2>~ His songs ~</h2>
+    <div class="songs-tools">
+      <label for="q">Search:</label> <input type="search" id="q" placeholder="type a song name">
+      <button type="button" class="pl-btn" id="s-views" aria-pressed="true">Most viewed</button>
+      <button type="button" class="pl-btn" id="s-az" aria-pressed="false">A to Z</button>
+    </div>
+    <p class="note" id="songs-count" style="text-align:center" aria-live="polite"></p>
+    <ul class="links" id="songs"></ul></div>
+
+  <div class="box"><h2>~ His music ~</h2><ul class="links" id="music"></ul></div>
+  <div class="box" id="socials-box"><h2>~ Find him here ~</h2><ul class="links" id="socials"></ul></div>
+
+  <div class="box" id="guestbook"><h2>~ Guestbook ~</h2>
+    <p style="text-align:center">Leave a note for Anuc!!</p>
+    <form class="gb-form" id="gb-form" autocomplete="off">
+      <label for="gb-name">Your name</label><input id="gb-name" required maxlength="60">
+      <label for="gb-from">Where from (optional)</label><input id="gb-from" maxlength="60">
+      <label for="gb-msg">Your message</label><textarea id="gb-msg" rows="4" required maxlength="600"></textarea>
+      <p style="text-align:center"><button type="submit" class="btn">&#9998; Sign</button> <a class="btn" href="#" id="hol">&#10052; holiday mode</a></p>
+    </form>
+    <p class="note">Entries go to the site owner by email and appear here once added.</p>
+    <div id="gb-pending" class="gb-pending" hidden></div>
+    <div id="gb-list"></div></div>
 
   <p><a href="../?view=homestead">&lt;&lt; back to my homepage</a> · <a href="../">myceliation</a></p>
   <p class="note">This is a fan page for Anuc Atittawan. It is not run by or affiliated with him.</p>
 </div>
 <script src="../data/hub.js"></script>
 <script src="anuc.js"></script>
+<script src="../assets/holiday-sub.js" defer></script>
 <script>
 (function () {
   'use strict';
-  var A = window.ANUC || { photos: [], socials: [], music: [] };
+  var A = window.ANUC || { photos: [], socials: [], music: [], guestbook: [] };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  /* a crude Santa hat, placed slightly wrong on purpose */
-  var HAT = '<svg class="hat" viewBox="0 0 100 70" aria-hidden="true"><path d="M8 58C20 20 55 2 82 18l10 34-10 4-6-26C60 18 38 30 24 60z" fill="#d0102a"/><rect x="2" y="52" width="70" height="14" rx="7" fill="#fff"/><circle cx="90" cy="54" r="9" fill="#fff"/></svg>';
-  var g = document.getElementById('gallery');
-  var photos = A.photos.length ? A.photos : [null, null, null, null];
-  g.innerHTML = photos.map(function (p, i) {
-    var hx = (8 + (i * 37) % 40) + '%', hy = (-26 + (i * 13) % 14) + '%', hr = (-28 + (i * 17) % 40) + 'deg', hs = (i % 3 === 0 ? 1.25 : i % 3 === 1 ? .8 : 1);
-    return '<div class="frame" style="--hx:' + hx + ';--hy:' + hy + ';--hr:' + hr + ';--hs:' + hs + '">' + HAT +
-      (p ? (p.link ? '<a href="' + esc(p.link) + '">' : '') + '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || 'Anuc') + '" loading="lazy">' + (p.link ? '</a>' : '') : '<span>your favorite<br>picture here ♥</span>') +
-      '<span class="cap">' + esc(p && p.caption || '') + '</span></div>';
-  }).join('');
-  document.getElementById('music').innerHTML = A.music.map(function (m) { return '<li><a href="' + esc(m.link) + '">' + esc(m.title) + '</a>' + (m.note ? ' <span class="note">' + esc(m.note) + '</span>' : '') + '</li>'; }).join('');
-  document.getElementById('socials').innerHTML = A.socials.length ? A.socials.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.name) + '</a></li>'; }).join('') :
-    '<li class="note">No links yet. Add his accounts to <code>anuc/anuc.js</code>.</li>';
-  var repo = (window.HUB && HUB.site.repo) || 'https://github.com/myceliation/myceliation.github.io';
-  document.getElementById('gb').href = repo + '/issues/new?title=' + encodeURIComponent('[anuc guestbook] ') + '&body=' + encodeURIComponent('Name:\nMessage for Anuc:\n');
-  var pl = window.HUB && HUB.holiday && HUB.holiday.playlist;
-  document.getElementById('xplay').innerHTML = pl ? '<a class="btn" href="' + esc(pl) + '">🎄 my Christmas playlist</a>' : '';
+  function $(id) { return document.getElementById(id); }
 
+  /* Santa hat: red felt with shading, fur band, hanging pompom. Each copy has its own gradient ids. */
+  function hat(n) {
+    var a = 'hf' + n, b = 'hb' + n, c = 'hp' + n;
+    return '<svg class="hat" viewBox="0 0 100 80" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + a + '" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#e8283f"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#8f0a20"/></linearGradient>' +
+      '<linearGradient id="' + b + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d3de"/></linearGradient>' +
+      '<radialGradient id="' + c + '" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfc8d6"/></radialGradient></defs>' +
+      '<path d="M9 62C9 34 30 8 58 9C76 10 88 22 92 40C94 48 93 55 91 62L84 66L16 66Z" fill="url(#' + a + ')"/>' +
+      '<path d="M58 9C76 10 88 22 92 40C94 48 93 55 91 62L84 66C86 50 82 30 58 9Z" fill="#7a0819" opacity=".35"/>' +
+      '<path d="M22 58C24 38 36 22 52 15C40 28 34 44 34 60Z" fill="#ff6a7d" opacity=".35"/>' +
+      '<path d="M91 40C94 52 94 60 92 66" stroke="#8f0a20" stroke-width="2" fill="none"/>' +
+      '<rect x="3" y="56" width="94" height="20" rx="10" fill="url(#' + b + ')"/>' +
+      '<g fill="#bdb5c6" opacity=".7"><circle cx="14" cy="68" r="2"/><circle cx="30" cy="70" r="2"/><circle cx="48" cy="68" r="2"/><circle cx="66" cy="70" r="2"/><circle cx="82" cy="68" r="2"/></g>' +
+      '<path d="M8 74C30 78 70 78 92 74" stroke="#a79fb0" stroke-width="1.5" fill="none" opacity=".6"/>' +
+      '<circle cx="91" cy="45" r="9" fill="url(#' + c + ')"/><circle cx="91" cy="55" r="7.5" fill="url(#' + c + ')"/>' +
+      '</svg>';
+  }
+  function hatStyle(h) {
+    return ' style="--hx:' + esc(h.x) + ';--hy:' + esc(h.y) + ';--hw:' + esc(h.w) + ';--hr:' + (+h.r || 0) + 'deg"';
+  }
+  var g = $('gallery');
+  if (A.photos && A.photos.length) {
+    g.innerHTML = A.photos.map(function (p, i) {
+      var h = p.hat ? hat(i).replace('<svg class="hat"', '<svg class="hat"' + hatStyle(p.hat)) : '';
+      return '<div class="frame">' +
+        (p.link ? '<a href="' + esc(p.link) + '">' : '') + '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || 'Anuc') + '" loading="lazy">' + (p.link ? '</a>' : '') + h +
+        '<span class="cap">' + esc(p.caption || '') + '</span></div>';
+    }).join('');
+  } else { g.closest('.box').hidden = true; }
+
+  $('music').innerHTML = (A.music || []).map(function (m) { return '<li><a href="' + esc(m.link) + '">' + esc(m.title) + '</a>' + (m.note ? ' <span class="note">' + esc(m.note) + '</span>' : '') + '</li>'; }).join('');
+  if (A.socials && A.socials.length) $('socials').innerHTML = A.socials.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(s.name) + '</a></li>'; }).join('');
+  else $('socials-box').hidden = true;
+  var pl = window.HUB && HUB.holiday && HUB.holiday.playlist;
+  $('xplay').innerHTML = pl ? '<a class="btn" href="' + esc(pl) + '">&#127876; my Christmas playlist</a>' : '';
+
+  /* ---------- holiday: snow, Santa strip, hats ---------- */
   var SANTA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M9 17c2-10 16-13 22-6l5 9-4 1-4-6c-4-3-12-3-15 4z" fill="#c8102e"/><circle cx="36" cy="21" r="3" fill="#fff"/><rect x="7" y="15" width="25" height="5" rx="2.5" fill="#fff"/><circle cx="20" cy="24" r="7" fill="#f1c9a5"/><circle cx="17.5" cy="22.5" r="1" fill="#222"/><circle cx="22.5" cy="22.5" r="1" fill="#222"/><path d="M11 26c2 11 16 11 18 0-3 3-6 4-9 4s-6-1-9-4z" fill="#fff"/></svg>';
   document.documentElement.style.setProperty('--santa', 'url("data:image/svg+xml,' + encodeURIComponent(SANTA) + '")');
   var cv, raf;
@@ -114,30 +164,98 @@
     for (var i = 0; i < 120; i++) f.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.5, s: .4 + Math.random() });
     (function fr() { c.clearRect(0, 0, W, H); c.fillStyle = '#fff'; f.forEach(function (p) { p.y += p.s; p.x += Math.sin(p.y / 40) * .5; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill(); }); raf = requestAnimationFrame(fr); })();
   }
+  /* Christmas, Yule and New Year: 1 December to 6 January */
   function inSeason() { var d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); }
   var pref = null; try { pref = JSON.parse(localStorage.getItem('myc.holiday')); } catch (e) {}
   var on = pref === null ? inSeason() : !!pref;
-  function set(v) { on = v; document.body.classList.toggle('holiday', on); snow(on); try { localStorage.setItem('myc.holiday', JSON.stringify(on)); } catch (e) {} }
-  set(on);
-  document.getElementById('hol').onclick = function (e) { e.preventDefault(); set(!on); };
-})();
-</script>
-<script>
-(function () {
-  var A = window.ANUC || {}, box = document.getElementById('player'), ol = document.getElementById('plist');
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function set(v, save) { on = v; document.body.classList.toggle('holiday', on); snow(on); if (save) { try { localStorage.setItem('myc.holiday', JSON.stringify(on)); } catch (e) {} } }
+  set(on, false);
+  $('hol').onclick = function (e) { e.preventDefault(); set(!on, true); };
+
+  /* ---------- guestbook ---------- */
+  var OWNER = 'fungicidality@proton.me', KEY = 'anuc.gb.pending';
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function entry(e, tag) { return '<div class="gb-entry"><b>' + esc(e.name) + '</b>' + (e.from ? ' from ' + esc(e.from) : '') + ' <span class="note">' + esc(e.date || '') + (tag ? ' ' + tag : '') + '</span><br>' + esc(e.msg).replace(/\n/g, '<br>') + '</div>'; }
+  function mailto(e) {
+    var body = 'Name: ' + e.name + '\nFrom: ' + (e.from || '') + '\n\nMessage for Anuc:\n' + e.msg + '\n';
+    return 'mailto:' + OWNER + '?subject=' + encodeURIComponent('Anuc guestbook entry') + '&body=' + encodeURIComponent(body);
+  }
+  function draw() {
+    var p = load(), box = $('gb-pending');
+    box.hidden = !p.length;
+    box.innerHTML = p.length ? '<b>Your entry (pending)</b>' + p.map(function (e) { return entry(e, '(pending)') + '<a href="' + esc(mailto(e)) + '" class="gb-resend">Open the email again</a>'; }).join('') : '';
+    $('gb-list').innerHTML = (A.guestbook || []).map(function (e) { return entry(e, ''); }).join('');
+  }
+  $('gb-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var e = { name: $('gb-name').value.trim(), from: $('gb-from').value.trim(), msg: $('gb-msg').value.trim(), date: new Date().toISOString().slice(0, 10) };
+    if (!e.name || !e.msg) return;
+    var p = load(); p.push(e); try { localStorage.setItem(KEY, JSON.stringify(p.slice(-5))); } catch (x) {}
+    draw(); $('gb-msg').value = '';
+    var a = document.createElement('a'); a.href = mailto(e); a.id = 'gb-mailto'; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+  });
+  draw();
+
+  /* ---------- Anuc Radio and the song list ---------- */
+  var box = $('player'), ol = $('plist'), uploads = null;
+  function embed(ids, label) {
+    ids = ids.filter(function (x, i) { return x && ids.indexOf(x) === i; }).slice(0, 50);
+    if (!ids.length) return;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ids[0]) + '?autoplay=1' + (ids.length > 1 ? '&playlist=' + ids.slice(1).map(encodeURIComponent).join(',') : '') + '" title="' + esc(label || 'Anuc Radio') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }
+  function lists() {
+    var L = { favorites: A.favorites || [], christmas: (A.christmas || []).slice(), loved: [] };
+    if (uploads) {
+      L.loved = uploads.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 30).map(function (u) { return [u.id, u.t]; });
+      var seen = {}; L.christmas.forEach(function (x) { seen[x[0]] = 1; });
+      uploads.forEach(function (u) { if (u.xmas && !seen[u.id]) { seen[u.id] = 1; L.christmas.push([u.id, u.t]); } });
+    }
+    return L;
+  }
   function show(name, start) {
-    var L = A[name] || []; if (!L.length) return;
+    var L = lists()[name] || [];
+    if (!L.length) { ol.innerHTML = '<li class="note">This list did not load. Try again later.</li>'; return; }
     ol.innerHTML = L.map(function (x, i) { return '<li><a href="#" data-i="' + i + '" data-list="' + name + '">' + esc(x[1]) + '</a></li>'; }).join('');
     if (start == null) return;
     if (name === 'christmas' && A.christmasPlaylist && start === 0) { box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(A.christmasPlaylist) + '&autoplay=1" title="Anuc Radio" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
-    var ids = L.slice(start).concat(L.slice(0, start)).map(function (x) { return x[0]; });
-    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + ids[0] + '?autoplay=1&playlist=' + ids.slice(1).join(',') + '" title="Anuc Radio" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    embed(L.slice(start).concat(L.slice(0, start)).map(function (x) { return x[0]; }), 'Anuc Radio');
   }
-  document.querySelectorAll('.pl-btn').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-list'), 0); }); });
+  document.querySelectorAll('.pl-btn[data-list]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-list'), 0); }); });
   ol.addEventListener('click', function (ev) { var a = ev.target.closest('[data-i]'); if (!a) return; ev.preventDefault(); show(a.getAttribute('data-list'), +a.getAttribute('data-i')); });
-  var m = new Date().getMonth(), d = new Date().getDate();
-  show((m === 11 || (m === 0 && d <= 6)) ? 'christmas' : 'favorites');
+
+  var sort = 'views', shown = [];
+  function fmt(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n); }
+  function drawSongs() {
+    var q = $('q').value.trim().toLowerCase();
+    shown = (uploads || []).filter(function (u) { return !q || u.t.toLowerCase().indexOf(q) > -1; });
+    shown.sort(sort === 'az' ? function (a, b) { return a.t.toLowerCase() < b.t.toLowerCase() ? -1 : a.t.toLowerCase() > b.t.toLowerCase() ? 1 : 0; } : function (a, b) { return b.views - a.views; });
+    $('songs').innerHTML = shown.map(function (u, i) { return '<li><a href="#" data-s="' + i + '">' + esc(u.t) + '</a> <span class="note">' + fmt(u.views) + ' views</span></li>'; }).join('');
+    $('songs-count').textContent = uploads ? (q ? shown.length + ' of ' + uploads.length + ' songs match' : uploads.length + ' songs') : '';
+    $('s-views').setAttribute('aria-pressed', sort === 'views'); $('s-az').setAttribute('aria-pressed', sort === 'az');
+  }
+  $('q').addEventListener('input', drawSongs);
+  $('s-views').addEventListener('click', function () { sort = 'views'; drawSongs(); });
+  $('s-az').addEventListener('click', function () { sort = 'az'; drawSongs(); });
+  $('songs').addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-s]'); if (!a) return; ev.preventDefault();
+    var i = +a.getAttribute('data-s');
+    embed(shown.slice(i).concat(shown.slice(0, i)).slice(0, 50).map(function (u) { return u.id; }), a.textContent);
+    ol.innerHTML = '';
+    if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+
+  function ready() {
+    var m = new Date().getMonth(), d = new Date().getDate();
+    show((m === 11 || (m === 0 && d <= 6)) ? 'christmas' : 'favorites');
+    drawSongs();
+  }
+  fetch('uploads.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    if (!Array.isArray(j) || !j.length) throw 0; uploads = j;
+  }).catch(function () {
+    uploads = null;
+    $('songs').innerHTML = '<li class="note">The song list did not load. <a href="https://www.youtube.com/@Anuc7777tawan/videos">See everything on his channel.</a></li>';
+    document.querySelector('[data-list="loved"]').hidden = true;
+  }).then(function () { if (uploads) ready(); else show((new Date().getMonth() === 11) ? 'christmas' : 'favorites'); });
 })();
 </script>
 </body>

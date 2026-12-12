@@ -2,46 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aquarium of small drifting things</title>
-<meta name="description" content="A small aquarium of plankton and siphonophores, drawn by code in pixels and arranged like a plate from Haeckel's Kunstformen der Natur.">
-<meta name="theme-color" content="#efe6d0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aquarium</title>
+<meta name="description" content="A descent through the sea to a whale fall.">
+<meta name="theme-color" content="#0a3a4e">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="license" href="../LICENSE">
 <link rel="stylesheet" href="aquarium.css">
+<script src="../assets/holiday-sub.js" defer></script>
 </head>
 <body>
-<header>
-<p class="back"><a href="../">myceliation</a></p>
-<h1>Aquarium of small drifting things</h1>
-<p class="lede">Radiolarians, diatoms, medusae, siphonophores and copepods, drawn by code from a random seed, so every visit is different. The layout copies the plates in Ernst Haeckel's <i>Kunstformen der Natur</i> (1899-1904), whose originals are in the public domain. The drawings here are new. Click or tap a specimen to pin it and read its card.</p>
-</header>
-
-<main>
-<div class="controls">
-<button type="button" id="mode" aria-pressed="false">Plate view</button>
-<button type="button" id="fresh">New specimens</button>
-<span id="seedinfo" class="seedinfo"></span>
+<div class="app">
+<div class="titlebar"><a class="home" href="../">myceliation</a><span class="ttl">Aquarium</span><span class="wb" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="view" id="view">
+<canvas id="sea" tabindex="0" aria-label="Deep-sea aquarium. Drag, scroll or use the arrow keys to go down. Click an animal to collect it."></canvas>
+<div class="gauge" id="gauge" role="slider" tabindex="0" aria-label="Depth in metres" aria-valuemin="0" aria-valuemax="4600" aria-valuenow="0">
+<div class="lcd" id="m">0 m</div>
+<div class="zone" id="z">SUNLIT</div>
+<div class="tube" id="tube"><b style="height:21%">SUNLIT</b><b style="height:29%">TWILIGHT</b><b style="height:37%">MIDNIGHT</b><b style="height:13%">ABYSS</b><i class="needle" id="nd"></i></div>
 </div>
-
-<div id="wrap">
-<canvas id="tank" width="300" height="200" role="img" aria-label="An aquarium of drifting plankton: radiolarians, diatoms, jellyfish, siphonophores and copepods. Use the numbered figure buttons below the picture to read about each one."></canvas>
-</div>
-
-<aside id="card" hidden aria-live="polite"></aside>
-
-<section aria-labelledby="figh">
-<h2 id="figh">Figures</h2>
-<p class="small">The same specimens as buttons, for keyboards and screen readers.</p>
-<ol id="figs" class="figs"></ol>
+<section class="tray" id="tray" hidden aria-label="Specimen tray">
+<header><span class="th">Specimen tray</span><span id="trayn" class="lcd sm">0/33</span><button type="button" id="trayx" class="bub tiny" aria-label="Close tray">x</button></header>
+<div class="plate" id="badge" hidden>COLLECTION COMPLETE</div>
+<div class="grid" id="grid"></div>
 </section>
-
-<noscript><p>This page needs JavaScript to draw the aquarium.</p></noscript>
-</main>
-
-<footer>
-<p>License: <a href="../LICENSE">Viral Public License (VPL)</a></p>
-</footer>
+<div class="plate toast" id="win" hidden>COLLECTION COMPLETE</div>
+</div>
+<div class="deck">
+<button type="button" class="bub" id="top" aria-label="Go to the surface"><span>TOP</span></button>
+<button type="button" class="bub" id="bot" aria-label="Go to the whale fall"><span>FALL</span></button>
+<button type="button" class="bub" id="tb" aria-expanded="false" aria-controls="tray"><span>TRAY <em id="count">0/33</em></span></button>
+<div class="dialbox">
+<div class="dial" id="dial" role="slider" tabindex="0" aria-label="Time-lapse speed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"><div class="knob" id="knob"><i></i></div></div>
+<div class="readout"><div class="lcd" id="yr">YR 0.0</div><div class="lcd sm" id="rate">2/s</div></div>
+<button type="button" class="bub tiny" id="rew" aria-label="Restart the whale fall"><span>|&lt;</span></button>
+<div class="leds" aria-hidden="true"><i class="led on"></i><i class="led"></i><i class="led"></i><i class="led"></i></div>
+</div>
+<a class="lic" href="../LICENSE">VPL</a>
+</div>
+</div>
+<noscript><p style="color:#fff">This page needs JavaScript.</p></noscript>
 <script src="aquarium.js"></script>
 </body>
 </html>
