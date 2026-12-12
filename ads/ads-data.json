@@ -1,0 +1,737 @@
+[
+ {
+  "id": "pompeii-signs",
+  "year": 79,
+  "yearLabel": "79 CE",
+  "title": "Pompeii shop signs",
+  "text": "Painted and carved signs in Pompeii showed what a shop sold, such as bread or wine. The city was buried by Vesuvius in 79 CE.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Roman_Fresco_Shop_sign_with_electoral_inscriptions%2C_from_Pompeii_VI%2C_13%2C_6-7_%2848452095261%29.jpg/500px-Roman_Fresco_Shop_sign_with_electoral_inscriptions%2C_from_Pompeii_VI%2C_13%2C_6-7_%2848452095261%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Roman_Fresco_Shop_sign_with_electoral_inscriptions,_from_Pompeii_VI,_13,_6-7_(48452095261).jpg",
+   "alt": "Roman shop sign painted with election notices, Pompeii"
+  }
+ },
+ {
+  "id": "pompeii-notices",
+  "year": 79,
+  "yearLabel": "79 CE",
+  "title": "Pompeii election notices",
+  "text": "Walls in Pompeii carried painted election notices naming a candidate and his backers.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Electorales.jpg/500px-Electorales.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Electorales.jpg",
+   "alt": "Painted election notices on a Pompeii wall"
+  }
+ },
+ {
+  "id": "song-needle",
+  "year": 1000,
+  "yearLabel": "c. 1000",
+  "title": "Song dynasty needle plate",
+  "text": "In Song dynasty China, a needle shop in Jinan used a bronze printing plate with a rabbit logo and a slogan.",
+  "art": {
+   "type": "mock",
+   "name": "slogan",
+   "text": "Liu family fine needles"
+  }
+ },
+ {
+  "id": "town-crier",
+  "year": 1300,
+  "yearLabel": "c. 1300",
+  "title": "Town criers and signs",
+  "text": "Town criers and hanging inn signs carried trade news in medieval towns around 1300.",
+  "art": {
+   "type": "mock",
+   "name": "slogan",
+   "text": "Oyez! Oyez!"
+  }
+ },
+ {
+  "id": "gutenberg",
+  "year": 1450,
+  "yearLabel": "c. 1450",
+  "title": "Gutenberg printing press",
+  "text": "Movable-type printing in Europe, developed by Gutenberg around 1450, made copies cheaper.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Printing_machine_of_Johanes_Gutenbrg1.jpg/500px-Printing_machine_of_Johanes_Gutenbrg1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Printing_machine_of_Johanes_Gutenbrg1.jpg",
+   "alt": "Drawing of a Gutenberg-style printing press"
+  }
+ },
+ {
+  "id": "caxton",
+  "year": 1477,
+  "yearLabel": "c. 1477",
+  "title": "Caxton printed handbill",
+  "text": "William Caxton printed a handbill in England advertising his prayer book, the Sarum Ordinal, around 1477.",
+  "art": {
+   "type": "mock",
+   "name": "slogan",
+   "text": "Pyes of Salisbury"
+  }
+ },
+ {
+  "id": "coffee-bill",
+  "year": 1652,
+  "yearLabel": "c. 1652",
+  "title": "London coffee handbill",
+  "text": "A London handbill for coffee, around 1652, claimed it cured many ills.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/60/The_Vertue_of_the_COFFEE_Drink.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Vertue_of_the_COFFEE_Drink.jpg",
+   "alt": "1652 London handbill, The Vertue of the COFFEE Drink"
+  }
+ },
+ {
+  "id": "news-letter",
+  "year": 1704,
+  "yearLabel": "1704",
+  "title": "Boston News-Letter ads",
+  "text": "The Boston News-Letter, an early US newspaper, carried advertisements from 1704.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/17040424_Boston_News-Letter_p2_-_classified_ad.jpg/500px-17040424_Boston_News-Letter_p2_-_classified_ad.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:17040424_Boston_News-Letter_p2_-_classified_ad.jpg",
+   "alt": "Page of the Boston News-Letter, April 1704, with classified ads"
+  }
+ },
+ {
+  "id": "franklin",
+  "year": 1729,
+  "yearLabel": "1729",
+  "title": "Franklin's Pennsylvania Gazette",
+  "text": "Benjamin Franklin ran the Pennsylvania Gazette from 1729 and printed advertisements in it.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/The_Pennsylvania_Gazette_-_1729-9-25_-_Project_Gutenberg_etext_20203.jpg/500px-The_Pennsylvania_Gazette_-_1729-9-25_-_Project_Gutenberg_etext_20203.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Pennsylvania_Gazette_-_1729-9-25_-_Project_Gutenberg_etext_20203.jpg",
+   "alt": "The Pennsylvania Gazette, 25 September 1729"
+  }
+ },
+ {
+  "id": "trade-cards",
+  "year": 1750,
+  "yearLabel": "1750",
+  "title": "Engraved trade cards",
+  "text": "Shops handed out engraved trade cards with their address and wares in the 1700s. William Hogarth engraved some.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/William_Hogarth_-_Mary_and_Ann_Hogarth_shop-card.jpg/500px-William_Hogarth_-_Mary_and_Ann_Hogarth_shop-card.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:William_Hogarth_-_Mary_and_Ann_Hogarth_shop-card.jpg",
+   "alt": "Trade card of Mary and Ann Hogarth"
+  }
+ },
+ {
+  "id": "la-presse",
+  "year": 1836,
+  "yearLabel": "1836",
+  "title": "La Presse price cut",
+  "text": "The French paper La Presse cut its price in 1836 and paid for it with advertising.",
+  "art": {
+   "type": "mock",
+   "name": "slogan",
+   "text": "La Presse"
+  }
+ },
+ {
+  "id": "palmer",
+  "year": 1841,
+  "yearLabel": "1841",
+  "title": "First ad agency",
+  "text": "Volney Palmer opened an advertising agency in Philadelphia in 1841, selling space in newspapers for a fee.",
+  "art": {
+   "type": "mock",
+   "name": "slogan",
+   "text": "Space for sale"
+  }
+ },
+ {
+  "id": "cheret",
+  "year": 1867,
+  "yearLabel": "c. 1867",
+  "title": "Chéret color posters",
+  "text": "Jules Chéret set up color lithograph poster printing in Paris around 1866 to 1867. Color posters spread over city walls.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Jules_Ch%C3%A9ret_-_Poster_for_Jacques_Offenbach%27s_La_Vie_parisienne_%281866%29.jpg/500px-Jules_Ch%C3%A9ret_-_Poster_for_Jacques_Offenbach%27s_La_Vie_parisienne_%281866%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jules_Ch%C3%A9ret_-_Poster_for_Jacques_Offenbach%27s_La_Vie_parisienne_(1866).jpg",
+   "alt": "Ch�ret poster for La Vie parisienne, 1866"
+  }
+ },
+ {
+  "id": "ward",
+  "year": 1872,
+  "yearLabel": "1872",
+  "title": "Mail-order catalog",
+  "text": "Montgomery Ward sent out a one-page price list in 1872. It grew into a thick catalog that sold goods by mail.",
+  "art": {
+   "type": "mock",
+   "name": "slogan",
+   "text": "Mail order catalog"
+  }
+ },
+ {
+  "id": "medicine-cards",
+  "year": 1880,
+  "yearLabel": "1880",
+  "title": "Patent medicine trade cards",
+  "text": "Patent medicine makers handed out colorful trade cards in the 1870s and 1880s with claims about cures.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Warners_Safe_Rheumatic_Cure._ca._1885_%286857386852%29.jpg/500px-Warners_Safe_Rheumatic_Cure._ca._1885_%286857386852%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Warners_Safe_Rheumatic_Cure._ca._1885_(6857386852).jpg",
+   "alt": "Trade card for a patent medicine, about 1885"
+  }
+ },
+ {
+  "id": "coca-cola-1886",
+  "year": 1886,
+  "yearLabel": "1886",
+  "title": "First Coca-Cola ad",
+  "text": "Coca-Cola's first newspaper ad ran in Atlanta in 1886. The picture is a Coca-Cola ad from the 1890s.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Cocacola-5cents-1900.jpg/500px-Cocacola-5cents-1900.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocacola-5cents-1900.jpg",
+   "alt": "Coca-Cola ad from the 1890s"
+  }
+ },
+ {
+  "id": "pears",
+  "year": 1886,
+  "yearLabel": "1886",
+  "title": "Pears Bubbles painting",
+  "text": "Pears' soap used the painting Bubbles by Millais in advertisements from about 1886.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Bubbles_by_John_Everett_Millais.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bubbles_by_John_Everett_Millais.jpg",
+   "alt": "Millais, Bubbles, used by Pears soap"
+  }
+ },
+ {
+  "id": "lautrec",
+  "year": 1891,
+  "yearLabel": "1891",
+  "title": "Moulin Rouge poster",
+  "text": "Toulouse-Lautrec's Moulin Rouge: La Goulue poster appeared in 1891.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Lautrec_moulin_rouge%2C_la_goulue_%28poster%29_1891.jpg/500px-Lautrec_moulin_rouge%2C_la_goulue_%28poster%29_1891.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lautrec_moulin_rouge,_la_goulue_(poster)_1891.jpg",
+   "alt": "Toulouse-Lautrec poster for the Moulin Rouge, 1891"
+  }
+ },
+ {
+  "id": "mucha",
+  "year": 1898,
+  "yearLabel": "1898",
+  "title": "Mucha Job poster",
+  "text": "Alphonse Mucha made posters in Paris in the 1890s, including this one for Job cigarette papers.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/JOB%2C_cigarette_paper_advertisement_by_Alfons_Mucha%2C_1898.jpg/500px-JOB%2C_cigarette_paper_advertisement_by_Alfons_Mucha%2C_1898.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:JOB,_cigarette_paper_advertisement_by_Alfons_Mucha,_1898.jpg",
+   "alt": "Mucha poster for Job cigarette papers"
+  }
+ },
+ {
+  "id": "michelin",
+  "year": 1898,
+  "yearLabel": "1898",
+  "title": "Michelin Man appears",
+  "text": "The Michelin Man, Bibendum, first appeared in 1898, drawn by O'Galop.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Michelin_Poster_1898.jpg/500px-Michelin_Poster_1898.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Michelin_Poster_1898.jpg",
+   "alt": "Michelin poster, 1898"
+  }
+ },
+ {
+  "id": "first-radio-ad",
+  "year": 1922,
+  "yearLabel": "1922",
+  "title": "First radio ad",
+  "text": "In August 1922, station WEAF in New York aired a ten-minute paid talk selling apartments.",
+  "art": {
+   "type": "image",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Early_1920s_radio_and_horn_speaker.png/500px-Early_1920s_radio_and_horn_speaker.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Early_1920s_radio_and_horn_speaker.png",
+   "alt": "An early 1920s radio with a horn speaker"
+  }
+ },
+ {
+  "id": "burma-shave",
+  "year": 1926,
+  "yearLabel": "1926",
+  "title": "Burma-Shave road signs",
+  "text": "Burma-Shave placed sets of small rhyming signs along US roads from 1926. The last ones ended in the 1960s.",
+  "art": {
+   "name": "burma",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "jingle",
+  "year": 1926,
+  "yearLabel": "1926",
+  "title": "First radio jingle",
+  "text": "The first radio jingle, Have You Tried Wheaties?, aired in 1926 in Minneapolis.",
+  "art": {
+   "name": "radio",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "coke-santa",
+  "year": 1931,
+  "yearLabel": "1931",
+  "title": "Coca-Cola Santa",
+  "text": "Artist Haddon Sundblom painted a warm Santa for Coca-Cola ads starting in 1931.",
+  "art": {
+   "name": "santa",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "bulova",
+  "year": 1941,
+  "yearLabel": "1941",
+  "title": "Bulova TV ad",
+  "text": "On 1 July 1941, a ten-second Bulova watch ad aired on New York TV before a baseball game.",
+  "art": {
+   "name": "tv",
+   "text": "10 seconds",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "eisenhower",
+  "year": 1952,
+  "yearLabel": "1952",
+  "title": "Eisenhower TV spots",
+  "text": "In 1952, Eisenhower's team ran short TV spots, an early use of TV spots in a US campaign.",
+  "art": {
+   "name": "tv",
+   "text": "1952",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "marlboro",
+  "year": 1954,
+  "yearLabel": "1954",
+  "title": "Marlboro cowboy campaign",
+  "text": "Marlboro launched its cowboy campaign in the mid-1950s with the Leo Burnett agency.",
+  "art": {
+   "name": "marlboro",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "think-small",
+  "year": 1959,
+  "yearLabel": "1959",
+  "title": "Think Small Beetle",
+  "text": "Volkswagen's Think Small print ad for the Beetle, by DDB, ran in 1959.",
+  "art": {
+   "name": "thinksmall",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "avis",
+  "year": 1962,
+  "yearLabel": "1962",
+  "title": "Avis We Try Harder",
+  "text": "Avis ran We Try Harder from 1962, stating it was number two.",
+  "art": {
+   "name": "slogan",
+   "style": "mod",
+   "text": "We try harder.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "daisy",
+  "year": 1964,
+  "yearLabel": "1964",
+  "title": "Daisy spot Johnson",
+  "text": "The 1964 Daisy spot for Lyndon Johnson aired once as a paid ad and was talked about for decades.",
+  "art": {
+   "name": "daisy",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "tv-ban",
+  "year": 1971,
+  "yearLabel": "1971",
+  "title": "Cigarette TV ban",
+  "text": "From 2 January 1971, cigarette ads were banned on US television and radio.",
+  "art": {
+   "name": "tv",
+   "text": "Off the air",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "hilltop",
+  "year": 1971,
+  "yearLabel": "1971",
+  "title": "Buy the World Coke",
+  "text": "Coca-Cola's I'd Like to Buy the World a Coke ad aired in 1971.",
+  "art": {
+   "name": "hilltop",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "spam-1978",
+  "year": 1978,
+  "yearLabel": "1978",
+  "title": "First spam message",
+  "text": "In 1978, a DEC sales representative sent a message to hundreds of ARPANET users, often called the first spam.",
+  "art": {
+   "name": "email",
+   "to": "400 network users",
+   "subject": "New computers",
+   "text": "Come and see the new machines.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "mtv",
+  "year": 1981,
+  "yearLabel": "1981",
+  "title": "MTV music videos",
+  "text": "MTV launched in 1981 and played music videos that worked as ads for records.",
+  "art": {
+   "name": "tv",
+   "text": "Music all day",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "apple-1984",
+  "year": 1984,
+  "yearLabel": "1984",
+  "title": "Apple 1984 ad",
+  "text": "Apple's 1984 ad ran in the Super Bowl in January 1984 to launch the Macintosh.",
+  "art": {
+   "name": "apple",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "nike",
+  "year": 1988,
+  "yearLabel": "1988",
+  "title": "Just do it",
+  "text": "Nike began its Just Do It campaign in 1988.",
+  "art": {
+   "name": "slogan",
+   "style": "mod",
+   "text": "Just do it.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "green-card",
+  "year": 1994,
+  "yearLabel": "1994",
+  "title": "Green Card spam",
+  "text": "In April 1994, two lawyers posted a Green Card lottery ad to thousands of Usenet groups.",
+  "art": {
+   "name": "email",
+   "to": "thousands of groups",
+   "subject": "Green Card lottery!",
+   "text": "We can help you apply.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "hotwired",
+  "year": 1994,
+  "yearLabel": "1994",
+  "title": "First banner ad",
+  "text": "On 27 October 1994, HotWired showed the first web banner ad, for AT&T.",
+  "art": {
+   "name": "banner",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "hotmail",
+  "year": 1996,
+  "yearLabel": "1996",
+  "title": "Hotmail email ads",
+  "text": "Hotmail, launched in 1996, added a line about free email to the end of every message its users sent.",
+  "art": {
+   "name": "email",
+   "to": "a friend",
+   "subject": "Hi",
+   "text": "See you soon.",
+   "foot": "Get your free email",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "popup",
+  "year": 1997,
+  "yearLabel": "1997",
+  "title": "Pop-up ad code",
+  "text": "Ethan Zuckerman wrote the pop-up ad code at Tripod in the late 1990s and later apologized.",
+  "art": {
+   "name": "popups",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "gotopc",
+  "year": 1998,
+  "yearLabel": "1998",
+  "title": "GoTo pay per click",
+  "text": "GoTo.com started selling search placement by bid in 1998, called pay per click.",
+  "art": {
+   "name": "search",
+   "q": "flowers",
+   "head": "Roses",
+   "text": "The top spot goes to the highest bid.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "flash-ads",
+  "year": 2000,
+  "yearLabel": "2000",
+  "title": "Flash animated ads",
+  "text": "Flash animated ads were common on the web around 2000. Flash was retired at the end of 2020.",
+  "art": {
+   "name": "flash",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "millionth",
+  "year": 2000,
+  "yearLabel": "2000",
+  "title": "Millionth visitor banners",
+  "text": "Banners saying You are the 1,000,000th visitor were fake prize ads in the late 1990s and 2000s.",
+  "art": {
+   "name": "millionth",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "adwords",
+  "year": 2000,
+  "yearLabel": "2000",
+  "title": "Google AdWords launch",
+  "text": "Google launched AdWords in October 2000, showing text ads next to search results.",
+  "art": {
+   "name": "search",
+   "q": "cheap shoes",
+   "head": "Shoes for less",
+   "text": "Free delivery on all orders.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "monkey",
+  "year": 2001,
+  "yearLabel": "2001",
+  "title": "Punch the monkey",
+  "text": "Punch the monkey banners, around 2001, offered a prize for hitting a dancing monkey.",
+  "art": {
+   "name": "monkey",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "adsense",
+  "year": 2003,
+  "yearLabel": "2003",
+  "title": "Google AdSense launch",
+  "text": "Google AdSense launched in 2003 and put ads on other people's sites.",
+  "art": {
+   "name": "adbox",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "can-spam",
+  "year": 2003,
+  "yearLabel": "2003",
+  "title": "CAN-SPAM Act",
+  "text": "The US passed the CAN-SPAM Act in 2003 to set rules for commercial email.",
+  "art": {
+   "name": "email",
+   "to": "you",
+   "subject": "Big sale",
+   "text": "Everything must go.",
+   "foot": "Unsubscribe | Our postal address",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "gmail",
+  "year": 2004,
+  "yearLabel": "2004",
+  "title": "Gmail text ads",
+  "text": "Gmail launched in April 2004 and showed text ads based on the words in a message.",
+  "art": {
+   "name": "email",
+   "to": "a friend",
+   "subject": "Trip next week",
+   "text": "Are we still on for Friday?",
+   "side": "Cheap flights this week",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "firefox",
+  "year": 2004,
+  "yearLabel": "2004",
+  "title": "Firefox pop-up blocking",
+  "text": "Firefox 1.0, released in 2004, blocked pop-up windows by default.",
+  "art": {
+   "name": "bar",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "adblock",
+  "year": 2006,
+  "yearLabel": "2006",
+  "title": "Adblock Plus launch",
+  "text": "Adblock Plus launched in 2006, a browser extension that hides ads.",
+  "art": {
+   "name": "blocker",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "facebook-ads",
+  "year": 2007,
+  "yearLabel": "2007",
+  "title": "Facebook ad platform",
+  "text": "Facebook launched its advertising platform in November 2007.",
+  "art": {
+   "name": "feed",
+   "who": "A shop",
+   "text": "New shoes. Look now.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "programmatic",
+  "year": 2009,
+  "yearLabel": "c. 2009",
+  "title": "Programmatic ad auctions",
+  "text": "Ad exchanges began auctioning each ad slot by computer as the page loads, called programmatic ads, around 2009.",
+  "art": {
+   "name": "auction",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "skip",
+  "year": 2010,
+  "yearLabel": "c. 2010",
+  "title": "YouTube skippable ads",
+  "text": "YouTube added skippable video ads, TrueView, around 2010. Viewers can skip after five seconds.",
+  "art": {
+   "name": "skip",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "promoted-tweets",
+  "year": 2010,
+  "yearLabel": "2010",
+  "title": "Promoted Tweets launch",
+  "text": "Twitter launched Promoted Tweets in April 2010.",
+  "art": {
+   "name": "feed",
+   "who": "A brand",
+   "text": "Our new thing is here.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "instagram-ads",
+  "year": 2013,
+  "yearLabel": "2013",
+  "title": "Instagram first ad",
+  "text": "Instagram showed its first ad in November 2013.",
+  "art": {
+   "name": "feed",
+   "who": "A cafe",
+   "text": "Come in for a coffee.",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "influencers",
+  "year": 2015,
+  "yearLabel": "c. 2015",
+  "title": "Influencer advertising",
+  "text": "Around the mid-2010s, brands paid creators to post about products. Rules now say such posts must be labeled as ads.",
+  "art": {
+   "name": "influencer",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "gdpr",
+  "year": 2018,
+  "yearLabel": "2018",
+  "title": "GDPR cookie banners",
+  "text": "The EU General Data Protection Regulation applied from 25 May 2018, and cookie consent banners spread.",
+  "art": {
+   "name": "cookie",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "att",
+  "year": 2021,
+  "yearLabel": "2021",
+  "title": "App Tracking Transparency",
+  "text": "Apple's App Tracking Transparency, April 2021, made apps ask before tracking users across other apps.",
+  "art": {
+   "name": "prompt",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "netflix-ads",
+  "year": 2022,
+  "yearLabel": "2022",
+  "title": "Netflix ads plan",
+  "text": "Netflix started a cheaper plan with ads in November 2022.",
+  "art": {
+   "name": "tv",
+   "text": "Plan with ads",
+   "type": "mock"
+  }
+ },
+ {
+  "id": "now",
+  "year": 2025,
+  "yearLabel": "2025",
+  "title": "Advertising today",
+  "text": "Today ads sit in feeds, videos, searches, podcasts, and shop pages. You can turn this page's ads off with the switch at the top.",
+  "art": {
+   "name": "blocker",
+   "type": "mock"
+  }
+ }
+]

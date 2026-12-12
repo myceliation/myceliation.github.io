@@ -395,7 +395,7 @@
     ['notebook', 'Notebook'], ['likes', 'Things I like'], ['ring', 'The mycelial ring'], ['law', 'Hypha, Hypha & Rot'],
     ['anuc', 'Anuc appreciation page'], ['zygospore', 'Zygospore'], ['semiotic', 'Semiotic index of religious signs'],
     ['genogram', 'Genogram builder'], ['natal', 'Birth chart with error bars'], ['shame', 'Beat Up the Assistant 2'],
-    ['aquarium', 'Aquarium of small drifting things'], ['radio', 'Mega Radio'], ['toys', 'Toys'], ['tree', 'Tree of this site'], ['debug', 'debug (do not open)'], ['idiot', 'you are an idiot']
+    ['aquarium', 'Aquarium of small drifting things'], ['radio', 'Mega Radio'], ['toys', 'Toys'], ['tree', 'Tree of this site'], ['ads', 'History of ads'], ['debug', 'debug (do not open)'], ['idiot', 'you are an idiot']
   ];
   M.renderBar = function () {
     var bar = document.getElementById('bar');

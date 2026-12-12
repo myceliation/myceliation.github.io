@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A short history of ads - myceliation</title>
+<meta name="description" content="Scroll from painted shop signs in Pompeii to ad blockers. About sixty stops, a few you can click.">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="ads.css">
+<script src="../assets/holiday-sub.js" defer></script>
+</head>
+<body>
+<!-- License: VPL (Viral Public License). Plain HTML, CSS and JavaScript, no tracking. -->
+<header class="bar">
+<div class="year" id="year" aria-live="off">79 CE</div>
+<div class="count" id="count"></div>
+<label class="switch"><input type="checkbox" id="blocker"> <span>Ad blocker</span></label>
+<div class="prog"><i id="prog"></i></div>
+</header>
+<main>
+<section class="intro">
+<h1>A short history of ads</h1>
+<p>Scroll down. Arrow keys jump from stop to stop.</p>
+<p class="arrow" aria-hidden="true">&#9660;</p>
+</section>
+<ol class="line" id="line"><li class="loading">Loading...</li></ol>
+<section class="outro">
+<p>That is the end of the line.</p>
+<button type="button" id="top">Back to the start</button>
+</section>
+</main>
+<div id="floor" aria-live="polite"></div>
+<footer class="foot"><a href="../">myceliation</a> <a href="../LICENSE">License: VPL</a>
+<span>Old pictures come from Wikimedia Commons. The newer ads are drawn mock-ups.</span></footer>
+<script src="ads.js"></script>
+</body>
+</html>
