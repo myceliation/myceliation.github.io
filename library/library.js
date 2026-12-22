@@ -152,41 +152,66 @@
   }
   var TH = [['', 'Cover', ''], ['title', 'Title', 'titled'], ['author', 'Author', ''], ['yeard', 'Year', 'yearo'], ['publisher', 'Publisher', ''], ['', 'Tags', ''], ['rating', 'Rating', ''], ['added', 'Added', '']];
 
+  var INF_STEP = 100, infN = INF_STEP, infLast = null, io = null;
+  function rowHtml(b, grouped) {
+    var h = '';
+    if (S.view === 'table') {
+      if (grouped && (infLast === null || b._g !== infLast)) { h += '<tr class="gr"><td colspan="8">' + gHead(b) + '</td></tr>'; infLast = b._g; }
+      return h + '<tr><td class="c">' + cover(b, false) + '</td><td>' + link(b, b.t) + '</td><td>' + esc(authors(b)) + '</td><td>' + (b.y || '') + '</td><td>' + esc(b.p || '') + '</td><td>' + tagLinks(b) + '</td><td>' + stars(b.r) + '</td><td>' + esc(b.add) + '</td></tr>';
+    }
+    if (grouped && (infLast === null || b._g !== infLast)) { h += '<h2 class="ghead">' + gHead(b) + '</h2>'; infLast = b._g; }
+    return h + '<div class="item">' + cover(b, true) + '<div class="t" title="' + esc(b.t) + '">' + link(b, b.t) + '</div><div class="au">' + esc(authors(b)) + '</div></div>';
+  }
   function render() {
-    var per = +S.per || 50, pages = Math.max(1, Math.ceil(view.length / per));
-    var p = Math.min(Math.max(1, +S.p || 1), pages);
+    var inf = S.per === 'inf';
+    var per = inf ? view.length || 1 : (+S.per || 50), pages = Math.max(1, Math.ceil(view.length / per));
+    var p = inf ? 1 : Math.min(Math.max(1, +S.p || 1), pages);
     S.p = String(p);
-    var from = (p - 1) * per, items = view.slice(from, from + per), html = '', last = null, i, b;
+    if (inf) infN = INF_STEP;
+    var from = (p - 1) * per, items = inf ? view.slice(0, infN) : view.slice(from, from + per), html = '', i;
     var grouped = S.group !== 'none';
+    infLast = null;
+    var body = '';
+    for (i = 0; i < items.length; i++) body += rowHtml(items[i], grouped);
     if (S.view === 'table') {
       html = '<div class="wrap"><table><thead><tr>' + TH.map(function (h) {
         if (!h[0]) return '<th>' + h[1] + '</th>';
         var cur = S.sort === h[0] || (h[2] && S.sort === h[2]);
         var next = h[2] && S.sort === h[0] ? h[2] : h[0];
         return '<th class="' + (cur ? 'cur' : '') + '"><a href="#sort=' + next + '" data-sort="' + next + '">' + h[1] + (cur ? (S.sort === h[2] || S.sort === 'added' ? ' ▼' : ' ▲') : '') + '</a></th>';
-      }).join('') + '</tr></thead><tbody>';
-      for (i = 0; i < items.length; i++) {
-        b = items[i];
-        if (grouped && (last === null || b._g !== last)) { html += '<tr class="gr"><td colspan="8">' + gHead(b) + '</td></tr>'; last = b._g; }
-        html += '<tr><td class="c">' + cover(b, false) + '</td><td>' + link(b, b.t) + '</td><td>' + esc(authors(b)) + '</td><td>' + (b.y || '') + '</td><td>' + esc(b.p || '') + '</td><td>' + tagLinks(b) + '</td><td>' + stars(b.r) + '</td><td>' + esc(b.add) + '</td></tr>';
-      }
-      html += '</tbody></table></div>';
-    } else {
-      html = '<div class="grid">';
-      for (i = 0; i < items.length; i++) {
-        b = items[i];
-        if (grouped && (last === null || b._g !== last)) { html += '<h2 class="ghead">' + gHead(b) + '</h2>'; last = b._g; }
-        html += '<div class="item">' + cover(b, true) + '<div class="t" title="' + esc(b.t) + '">' + link(b, b.t) + '</div><div class="au">' + esc(authors(b)) + '</div></div>';
-      }
-      html += '</div>';
-    }
+      }).join('') + '</tr></thead><tbody id="rows">' + body + '</tbody></table></div>';
+    } else html = '<div class="grid" id="rows">' + body + '</div>';
     if (!items.length) html = '<p>No books match.</p>';
+    if (inf && items.length < view.length) html += '<div id="more" style="height:40px;text-align:center;color:#8a6d4b">Loading more…</div>';
     $('results').innerHTML = html;
-    $('status').textContent = view.length ? (from + 1) + '–' + (from + items.length) + ' of ' + view.length.toLocaleString() : '0 books';
+    setStatus(inf ? 1 : from + 1, items.length);
     var pg = '<button type="button" data-p="' + (p - 1) + '"' + (p <= 1 ? ' disabled' : '') + '>« Prev</button><span>Page ' + p + ' of ' + pages + '</span><button type="button" data-p="' + (p + 1) + '"' + (p >= pages ? ' disabled' : '') + '>Next »</button>';
-    $('pagerTop').innerHTML = $('pagerBot').innerHTML = pages > 1 ? pg : '';
+    $('pagerTop').innerHTML = $('pagerBot').innerHTML = pages > 1 && !inf ? pg : '';
     syncControls();
+    watchMore();
     window.LIB_STATE = { shown: items.length, total: view.length };
+  }
+  function setStatus(from, n) {
+    $('status').textContent = view.length ? from + '–' + (from + n - 1) + ' of ' + view.length.toLocaleString() : '0 books';
+  }
+  function more() {
+    var rows = $('rows'), m = $('more');
+    if (!rows || !m) return;
+    var grouped = S.group !== 'none', next = view.slice(infN, infN + INF_STEP), h = '';
+    for (var i = 0; i < next.length; i++) h += rowHtml(next[i], grouped);
+    rows.insertAdjacentHTML('beforeend', h);
+    infN += next.length;
+    setStatus(1, infN);
+    window.LIB_STATE = { shown: infN, total: view.length };
+    if (infN >= view.length) { m.remove(); return; }
+    if (io) { io.unobserve(m); io.observe(m); }
+  }
+  function watchMore() {
+    if (io) io.disconnect();
+    var m = $('more');
+    if (!m || !('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) more(); }, { rootMargin: '800px' });
+    io.observe(m);
   }
   function syncControls() {
     $('q').value !== S.q && ($('q').value = S.q);
