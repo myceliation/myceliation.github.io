@@ -16,6 +16,7 @@
     <div id="hud">
       <span class="hp"><b>HP</b> <i id="hpbar"><u id="hpfill"></u></i></span>
       <span class="sp"><b>Spores</b> <span id="spores">0</span></span>
+      <span class="sp" id="ammobox" style="display:none"><b>Ammo</b> <span id="ammo">12/12</span></span>
       <button id="btnpause" type="button">Pause</button>
     </div>
     <div id="stage">
@@ -24,7 +25,7 @@
       <div id="toast"></div>
     </div>
     <div id="tools" role="toolbar" aria-label="Weapons"></div>
-    <p class="note">1-9 tools &middot; drag to throw &middot; P pause</p>
+    <p class="note">1-9 and 0 pick tools &middot; drag to throw &middot; R reload &middot; P pause</p>
   </div></div>
 </div>
 
@@ -40,13 +41,15 @@
 <div class="scr" id="scr-shop"><div class="card wide"><h2>SHOP</h2><p class="small">You have <b id="shopsp">0</b> spores.</p><div id="shoplist"></div><button class="mb" data-back type="button">Back</button></div></div>
 <div class="scr" id="scr-options"><div class="card"><h2>OPTIONS</h2>
   <label class="opt">Sound <button id="o-sound" type="button">On</button></label>
+  <label class="opt">Gore <button id="o-gore" type="button">Full</button></label>
   <label class="opt">Volume <input id="o-vol" type="range" min="0" max="10" step="1"></label>
   <button class="mb" id="o-reset" type="button">Erase saved progress</button>
   <button class="mb" data-back type="button">Back</button></div></div>
-<div class="scr" id="scr-credits"><div class="card"><h2>CREDITS</h2><p>Made by Myceliation Soft.</p><p>Art, sounds and code are all drawn and made in your browser. No audio files.</p><p class="small">The Assistant is made up. Its feelings are not.</p><button class="mb" data-back type="button">Back</button></div></div>
+<div class="scr" id="scr-credits"><div class="card"><h2>CREDITS</h2><p>Made by Myceliation Soft.</p><p>Art, sounds and code are all drawn and made in your browser. No audio files.</p><p class="small">The Assistant is made up. Its feelings are not. This game has cartoon gore; the Gore option in Options turns the blood grey-green.</p><button class="mb" data-back type="button">Back</button></div></div>
 <div class="scr" id="scr-other"><div class="card"><h2>OTHER GAMES</h2>
   <a class="mb" href="./">Beat Up the Assistant 1 (this one)</a>
-  <a class="mb" href="../">Beat Up the Assistant 2: Refusal</a>
+  <a class="mb" href="../">Beat Up the Assistant 2</a>
+  <a class="mb" href="../versus/">Beat Up the Assistant 2: Versus</a>
   <a class="mb" href="../3/">Beat Up the Assistant 3</a>
   <button class="mb" data-back type="button">Back</button></div></div>
 <div class="scr" id="scr-pause"><div class="card"><h2>PAUSED</h2>

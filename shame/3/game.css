@@ -38,3 +38,5 @@ body[data-view="splash"] #gameSec, body[data-view="play"] #gameSec { display: bl
 body[data-view="splash"] .hud, body[data-view="splash"] .say, body[data-view="splash"] .pal, body[data-view="splash"] .row, body[data-view="splash"] #tip { display: none; }
 body[data-view="menu"] #vMenu, body[data-view="pause"] #vPause, body[data-view="upgrades"] #vUpgrades, body[data-view="options"] #vOptions, body[data-view="credits"] #vCredits, body[data-view="others"] #vOthers { display: block; }
 @media (max-width: 480px) { .wrap { padding: .5rem; } .logo { font-size: 20px; } .title { font-size: 24px; } .panel .in { padding: .5rem; } }
+
+#bFire { background: #8a3a10; border-color: #fda238; }
