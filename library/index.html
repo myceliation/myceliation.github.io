@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibrarySpore - myceliation's library</title>
+<meta name="description" content="A catalogue of about 6,000 books with covers, tags and links.">
+<link rel="license" href="../LICENSE">
+<link rel="stylesheet" href="library.css">
+<script src="library.js" defer></script>
+<script src="../assets/holiday-sub.js" defer></script>
+</head>
+<body>
+<!-- License: VPL (Viral Public License). Plain HTML, CSS and JavaScript, no tracking. -->
+<div id="top">
+<div class="brand"><span class="logo">LibrarySpore</span> <span class="tagline">catalogue your books</span></div>
+<ul class="tabs" id="tabs">
+<li><a href="../">Home</a></li>
+<li class="on"><a href="#view=grid" data-view="grid">Covers</a></li>
+<li><a href="#view=table" data-view="table">List</a></li>
+</ul>
+</div>
+<div id="page">
+<h1 id="name">myceliation's library</h1>
+<p class="counts" id="counts">Loading...</p>
+<div class="cloud" id="cloud" aria-label="Tags"></div>
+
+<form class="controls" id="controls" onsubmit="return false">
+<label>Search <input type="search" id="q" placeholder="title, author, tag" autocomplete="off"></label>
+<label>Sort <select id="sort">
+<option value="title">Title A–Z</option>
+<option value="titled">Title Z–A</option>
+<option value="author">Author</option>
+<option value="yeard">Year newest</option>
+<option value="yearo">Year oldest</option>
+<option value="added">Recently added</option>
+<option value="rating">Rating</option>
+<option value="publisher">Publisher</option>
+<option value="random">Random</option>
+</select></label>
+<label>Group <select id="group">
+<option value="none">none</option>
+<option value="author">author</option>
+<option value="decade">decade</option>
+<option value="tag">first tag</option>
+<option value="publisher">publisher</option>
+<option value="series">series</option>
+</select></label>
+<label>Language <select id="lang"><option value="">any</option></select></label>
+<label>Per page <select id="per"><option>50</option><option>100</option><option>250</option></select></label>
+<label class="chk"><input type="checkbox" id="cov"> Covers only</label>
+</form>
+<p class="active" id="active" hidden></p>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="pager" id="pagerTop"></div>
+<div id="results"></div>
+<div class="pager" id="pagerBot"></div>
+</div>
+<div id="pop" class="pop" hidden role="dialog" aria-modal="true" aria-label="Book details"></div>
+<footer>
+<a href="../">Home</a> · <a href="../LICENSE">License</a>
+<p>Covers are thumbnails; links go to each book's public listing.</p>
+</footer>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</body>
+</html>
